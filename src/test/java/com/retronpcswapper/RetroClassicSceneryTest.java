@@ -25,31 +25,41 @@
 package com.retronpcswapper;
 
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
+import net.runelite.api.GameObject;
+import net.runelite.api.GroundObject;
+import net.runelite.api.WallObject;
 import net.runelite.api.gameval.ObjectID;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
-/** The scenery SceneryGenerator writes: its three groups, their toggles, and what stays live. */
+/** The scenery SceneryGenerator writes: its five groups, their toggles, how each placement is told apart, and what stays live. */
 public class RetroClassicSceneryTest
 {
 	private static final RetroNpcConfig DEFAULTS = new RetroNpcConfig()
 	{
 	};
 
+	private static final List<Set<RetroScenery>> GROUPS = List.of(RetroScenery.CLASSIC_FURNITURE,
+		RetroScenery.CLASSIC_ACCESS, RetroScenery.CLASSIC_NATURE, RetroScenery.CLASSIC_WALLS, RetroScenery.CLASSIC_DECOR);
+
 	@Test
 	public void testTheGroupsAreFilledAndApart()
 	{
 		assertTrue(RetroScenery.CLASSIC_FURNITURE.size() > 50);
-		assertTrue(RetroScenery.CLASSIC_ACCESS.size() > 10);
+		assertTrue(RetroScenery.CLASSIC_ACCESS.size() > 5);
 		assertTrue(RetroScenery.CLASSIC_NATURE.size() > 10);
+		assertTrue(RetroScenery.CLASSIC_WALLS.size() > 20);
+		assertTrue(RetroScenery.CLASSIC_DECOR.size() > 3);
 
 		Set<RetroScenery> seen = EnumSet.noneOf(RetroScenery.class);
-		for (Set<RetroScenery> group : java.util.List.of(RetroScenery.CLASSIC_FURNITURE,
-			RetroScenery.CLASSIC_ACCESS, RetroScenery.CLASSIC_NATURE))
+		for (Set<RetroScenery> group : GROUPS)
 		{
 			for (RetroScenery scenery : group)
 			{
@@ -64,14 +74,13 @@ public class RetroClassicSceneryTest
 	@Test
 	public void testEveryGeneratedObjectResolvesToItsEntry()
 	{
-		for (Set<RetroScenery> group : java.util.List.of(RetroScenery.CLASSIC_FURNITURE,
-			RetroScenery.CLASSIC_ACCESS, RetroScenery.CLASSIC_NATURE))
+		for (Set<RetroScenery> group : GROUPS)
 		{
 			for (RetroScenery scenery : group)
 			{
 				for (int id : scenery.getObjectIds())
 				{
-					assertEquals("object " + id, scenery, RetroScenery.forObject(id));
+					assertEquals("object " + id, scenery, RetroScenery.forObject(id, scenery.placement));
 				}
 			}
 		}
@@ -83,11 +92,15 @@ public class RetroClassicSceneryTest
 		assertTrue(DEFAULTS.swapClassicFurniture());
 		assertTrue(DEFAULTS.swapClassicAccess());
 		assertTrue(DEFAULTS.swapClassicNature());
+		assertTrue(DEFAULTS.swapClassicWalls());
+		assertTrue(DEFAULTS.swapClassicDecor());
 
 		Set<RetroScenery> wanted = RetroNpcSwapperPlugin.wantedScenery(DEFAULTS);
 		assertTrue(wanted.containsAll(RetroScenery.CLASSIC_FURNITURE));
 		assertTrue(wanted.containsAll(RetroScenery.CLASSIC_ACCESS));
 		assertTrue(wanted.containsAll(RetroScenery.CLASSIC_NATURE));
+		assertTrue(wanted.containsAll(RetroScenery.CLASSIC_WALLS));
+		assertTrue(wanted.containsAll(RetroScenery.CLASSIC_DECOR));
 
 		RetroNpcConfig noFurniture = new RetroNpcConfig()
 		{
@@ -113,5 +126,95 @@ public class RetroClassicSceneryTest
 		assertEquals(RetroScenery.PICNIC_BENCH, RetroScenery.forObject(ObjectID.PICNICBENCH));
 		assertNull(RetroScenery.forObject(ObjectID.OAKTREE_STUMP));
 		assertNull(RetroScenery.forObject(ObjectID.MAGIC_TREE_STUMP));
+	}
+
+	@Test
+	public void testTheGroupsHoldTheirPlacements()
+	{
+		for (RetroScenery scenery : RetroScenery.CLASSIC_WALLS)
+		{
+			assertTrue(scenery.name(), scenery.placement == RetroScenery.Placement.WALL
+				|| scenery.placement == RetroScenery.Placement.DIAGONAL_WALL);
+		}
+		for (RetroScenery scenery : RetroScenery.CLASSIC_DECOR)
+		{
+			assertTrue(scenery.name(), scenery.placement == RetroScenery.Placement.WALL_DECORATION
+				|| scenery.placement == RetroScenery.Placement.GROUND_DECORATION);
+		}
+	}
+
+	/** A straight wall is hidden; its corner pieces, drawn from models of their own, are not. */
+	@Test
+	public void testADoorIsHiddenOnlyAsAStraightWall()
+	{
+		RetroScenery door = first(RetroScenery.Placement.WALL);
+		int id = door.getObjectIds()[0];
+		Set<RetroScenery> active = EnumSet.of(door);
+		assertTrue(RetroScenerySwapper.shouldHide(wall(id, config(0, 0)), active));
+		assertTrue(RetroScenerySwapper.shouldHide(wall(id, config(0, 3)), active));
+		assertFalse(RetroScenerySwapper.shouldHide(wall(id, config(2, 0)), active));
+		assertFalse(RetroScenerySwapper.shouldHide(wall(id, config(1, 0)), active));
+	}
+
+	@Test
+	public void testADiagonalWallIsAGameObjectOfType9()
+	{
+		RetroScenery diagonal = first(RetroScenery.Placement.DIAGONAL_WALL);
+		int id = diagonal.getObjectIds()[0];
+		Set<RetroScenery> active = EnumSet.of(diagonal);
+		assertTrue(RetroScenerySwapper.shouldHide(gameObject(id, config(9, 1)), active));
+		// A stand-in is a game object with no placement bits, and must never hide itself
+		assertFalse(RetroScenerySwapper.shouldHide(gameObject(id, 0), active));
+	}
+
+	@Test
+	public void testAGroundDecorationIsHiddenOnlyOnTheGround()
+	{
+		RetroScenery ground = first(RetroScenery.Placement.GROUND_DECORATION);
+		int id = ground.getObjectIds()[0];
+		Set<RetroScenery> active = EnumSet.of(ground);
+		assertTrue(RetroScenerySwapper.shouldHide(groundObject(id, config(22, 2)), active));
+		assertFalse(RetroScenerySwapper.shouldHide(gameObject(id, config(10, 0)), active));
+	}
+
+	private static RetroScenery first(RetroScenery.Placement placement)
+	{
+		for (RetroScenery scenery : RetroScenery.values())
+		{
+			if (scenery.placement == placement && scenery.name().startsWith("CLASSIC_"))
+			{
+				return scenery;
+			}
+		}
+		throw new AssertionError("No generated scenery placed as " + placement);
+	}
+
+	private static int config(int type, int orientation)
+	{
+		return orientation << 6 | type;
+	}
+
+	private static WallObject wall(int id, int config)
+	{
+		WallObject wall = mock(WallObject.class);
+		when(wall.getId()).thenReturn(id);
+		when(wall.getConfig()).thenReturn(config);
+		return wall;
+	}
+
+	private static GameObject gameObject(int id, int config)
+	{
+		GameObject gameObject = mock(GameObject.class);
+		when(gameObject.getId()).thenReturn(id);
+		when(gameObject.getConfig()).thenReturn(config);
+		return gameObject;
+	}
+
+	private static GroundObject groundObject(int id, int config)
+	{
+		GroundObject ground = mock(GroundObject.class);
+		when(ground.getId()).thenReturn(id);
+		when(ground.getConfig()).thenReturn(config);
+		return ground;
 	}
 }

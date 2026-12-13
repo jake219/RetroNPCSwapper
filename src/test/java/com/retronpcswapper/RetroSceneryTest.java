@@ -216,7 +216,8 @@ public class RetroSceneryTest
 			assertTrue(scenery + " restores no objects", scenery.getObjectIds().length > 0);
 			for (int objectId : scenery.getObjectIds())
 			{
-				assertEquals(scenery, RetroScenery.forObject(objectId));
+				// One id can be restored once per placement - a door's straight and diagonal models
+				assertEquals(scenery, RetroScenery.forObject(objectId, scenery.placement));
 			}
 		}
 	}

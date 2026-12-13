@@ -77,8 +77,10 @@ Under **Scenery**:
 - **Furniture & objects** — tables, chests, crates, beds, drawers, bookcases, cabinets, signposts, market stalls, anvils, ranges and the other household and town objects 2005 drew differently
 - **Ladders, stairs & levers** — ladders, staircases, levers, manholes and cave entrances
 - **Trees, plants & rocks** — dead trees, stumps, jungle plants, mushrooms, ferns, crops and rocks
+- **Doors, gates & walls** — the flat 2005 doors, gates, railings, fences and stretches of wall
+- **Floor & wall decorations** — a handful of trophies, shelves, planks and drains 2005 drew differently
 
-The last three are found by `./gradlew generateScenery`: every 2005 object whose live namesake, at the same id, is now drawn from a different mesh, kept to the ones a stand-in can reproduce exactly - one model, the same footprint, no animation and no varbit switching.
+The last five are found by `./gradlew generateScenery`: every 2005 object whose live namesake, at the same id, now looks different, kept to the ones a stand-in can reproduce exactly - no animation, scaling or varbit switching. Most trees, bushes, flowers and rocks are not among them because they still use their 2005 models.
 
 ![config](img/retronpcswapperconfig.png)
 

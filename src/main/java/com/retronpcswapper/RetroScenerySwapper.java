@@ -56,6 +56,7 @@ import net.runelite.api.Constants;
 import net.runelite.api.DecorativeObject;
 import net.runelite.api.GameObject;
 import net.runelite.api.GameState;
+import net.runelite.api.GroundObject;
 import net.runelite.api.Model;
 import net.runelite.api.ModelData;
 import net.runelite.api.Perspective;
@@ -64,6 +65,7 @@ import net.runelite.api.RuneLiteObjectController;
 import net.runelite.api.Scene;
 import net.runelite.api.Tile;
 import net.runelite.api.TileObject;
+import net.runelite.api.WallObject;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.hooks.DrawCallbacks;
@@ -348,6 +350,17 @@ public class RetroScenerySwapper implements RenderCallback
 				controllers.add(new RetroDecorController(decoration, model, second));
 			}
 		}
+		else if (!(object instanceof GameObject))
+		{
+			// A wall or a ground decoration: one model at its tile's center, turned to its placement
+			int quarterTurns = (ObjectPlacement.orientation(configOf(object)) + scenery.turn.quarters()) % QUARTER_TURNS;
+			Model model = carrier(scenery, quarterTurns);
+			if (model == null)
+			{
+				return;
+			}
+			controllers.add(new RetroGameObjectController(object, model));
+		}
 		else
 		{
 			GameObject gameObject = (GameObject) object;
@@ -460,6 +473,18 @@ public class RetroScenerySwapper implements RenderCallback
 					if (decoration != null)
 					{
 						onSpawned(decoration);
+					}
+
+					WallObject wall = tile.getWallObject();
+					if (wall != null)
+					{
+						onSpawned(wall);
+					}
+
+					GroundObject ground = tile.getGroundObject();
+					if (ground != null)
+					{
+						onSpawned(ground);
 					}
 
 					// An object bigger than a tile is on every tile it covers; onSpawned skips the repeats
@@ -750,6 +775,14 @@ public class RetroScenerySwapper implements RenderCallback
 		if (object instanceof DecorativeObject)
 		{
 			return ((DecorativeObject) object).getConfig();
+		}
+		if (object instanceof WallObject)
+		{
+			return ((WallObject) object).getConfig();
+		}
+		if (object instanceof GroundObject)
+		{
+			return ((GroundObject) object).getConfig();
 		}
 		return object instanceof GameObject ? ((GameObject) object).getConfig() : -1;
 	}

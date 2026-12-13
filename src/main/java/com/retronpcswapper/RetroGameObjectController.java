@@ -28,6 +28,7 @@ import net.runelite.api.GameObject;
 import net.runelite.api.Model;
 import net.runelite.api.Perspective;
 import net.runelite.api.RuneLiteObjectController;
+import net.runelite.api.TileObject;
 import net.runelite.api.coords.LocalPoint;
 
 /**
@@ -62,6 +63,20 @@ class RetroGameObjectController extends RuneLiteObjectController
 		setZ(object.getZ());
 		setOrientation(orientation(object.getConfig()));
 		setRadius(radius(object.sizeX(), object.sizeY()));
+	}
+
+	/**
+	 * A stand-in for a wall, a diagonal wall or a ground decoration: one model at the center of the
+	 * object's tile, already turned to its placement as the client turns it.
+	 */
+	RetroGameObjectController(TileObject object, Model carrier)
+	{
+		this.carrier = carrier;
+		this.animation = null;
+		setLocation(new LocalPoint(object.getX(), object.getY(), object.getWorldView()), object.getPlane());
+		setZ(object.getZ());
+		setOrientation(0);
+		setRadius(radius(1, 1));
 	}
 
 	@Override

@@ -54,19 +54,21 @@ import net.runelite.cache.fs.Store;
 
 /**
  * Dev-only tool that writes the generated part of {@code RetroScenery} and the meshes
- * {@link RetroAssetGenerator} bundles for it: every Feb-2005 scenery object whose live object, at
- * the same id and of the same name, is now drawn from a different mesh.
+ * {@link RetroAssetGenerator} bundles for it: every Feb-2005 scenery model whose live object, at
+ * the same id and of the same name, now draws something that looks different.
  *
- * <p>Kept to the objects a stand-in reproduces faithfully: one model placed as a centrepiece in
- * both caches, the same footprint, no scale, offset, mirroring or animation in 2005, and no
- * varbit or varp switching it live - a switching object is known by its placed id, not the child
- * the client draws. "Changed" means the vertex counts differ by more than a tenth or fewer than
- * 60% of the 2005 positions survive; a touched-up mesh is left live. The quarter turn is whichever
- * best lays the 2005 mesh over the live one, and only taken when it is clearly better than none.
+ * <p>Each placement type a definition has a model for is its own candidate: a door's straight
+ * model (type 0) and its diagonal one (type 9) are separate entries. Kept to the ones a stand-in
+ * reproduces faithfully: straight walls, diagonal walls, wall decorations, centrepieces and ground
+ * decorations, not the wall corners or the roofs; no scale, offset, mirroring, ground contouring or
+ * animation in 2005; and no varbit or varp switching it live - a switching object is known by its
+ * placed id, not the child the client draws.
  *
- * <p>Untinted live copies - another id of the same name, models, recolours, scale and footprint,
- * with no 2005 namesake of its own - follow, as the hand-written entries' copies do. Objects the
- * hand-written entries above the generated block already claim are left to them.
+ * <p>"Looks different" is {@link #looksDifferent}, on top of a first cut by vertex data - many live
+ * meshes are the 2005 one re-exported, and a stand-in for one of those costs a draw for nothing.
+ * The quarter turn is only taken on exact-match evidence. Untinted named live copies follow, as
+ * the hand-written entries' copies do. Objects the hand-written entries already claim, and the
+ * {@link #LEFT_LIVE} ones, are left alone.
  *
  * <p>Run with {@code ./gradlew generateScenery} from the repo root, with the Feb-2005 cache in
  * {@code retrocache/2005cache} and the live cache where {@link RetroAssetGenerator} looks for it,
@@ -95,18 +97,32 @@ public class SceneryGenerator
 	 * Elemental Workshop stairs top (black boxes), the haunted fountain (a plain basin), the statue
 	 * base (steps twice the size), the open manhole (an upright pillar) and the watchtower lever (a
 	 * wall switch where a floor lever stands).
+	 *
+	 * <p>Every candidate was drawn beside its live object to find these; regenerating against a
+	 * newer live cache is worth the same look.
 	 */
 	private static final Set<Integer> LEFT_LIVE = Set.of(ObjectID.OAKTREE_STUMP, ObjectID.MAGIC_TREE_STUMP,
 		ObjectID.TROLL_STRONGHOLD_DOOR, ObjectID.TUNNELSTAIRS, ObjectID.TUNNELSTAIRSTOP, ObjectID.PUZZLE_LADDER_TOP,
 		ObjectID.ELEMENTAL_WORKSHOP_SPIRALSTAIRSTOP, ObjectID.HAUNTEDFOUNTAIN, ObjectID.STATUE_BASE,
-		ObjectID.MANHOLEOPEN, ObjectID.WATCHLEVERUP);
+		ObjectID.MANHOLEOPEN, ObjectID.WATCHLEVERUP,
+		// The same check over walls and decorations: a 2005 cell door where a wooden door stands (two
+		// of them), a stone wall drawn as a plain panel (the dragon secret door), a
+		// plain door where a curtain hangs and the reverse, a post where a shanty wall stands, the
+		// Black Knights' secret door (a plain panel where rock stands), a scatter where Toban's
+		// block lies, and three decorations whose 2005 shape is another thing - the ceiling web,
+		// the wall bench and the large ivy
+		ObjectID.POSHDOOR, ObjectID.ELFDOOR, ObjectID.DRAGONSECRETDOOR, ObjectID.DESERTDOOR_INACTIVE, ObjectID.INACCASTLEDOUBLEDOORL,
+		ObjectID.FAI_VARROCK_SHANTY_WALL_STRONGER_SHARELIGHT, ObjectID.BKSECRETDOOR, ObjectID.TOBANBLOCK,
+		ObjectID.CEILINGWEB, ObjectID.WALLBENCH, ObjectID.FAI_VARROCK_IVY_LARGE);
 
 	/** The config groups, in the order their constants are written. */
 	enum Group
 	{
 		FURNITURE("CLASSIC_FURNITURE"),
 		ACCESS("CLASSIC_ACCESS"),
-		NATURE("CLASSIC_NATURE");
+		NATURE("CLASSIC_NATURE"),
+		WALLS("CLASSIC_WALLS"),
+		DECOR("CLASSIC_DECOR");
 
 		final String setName;
 
@@ -159,6 +175,7 @@ public class SceneryGenerator
 		short[] find;
 		short[] replace;
 		int turn;
+		String placement;
 		Group group;
 		ObjectDefinition primary;
 		final List<Integer> objectIds = new ArrayList<>();
@@ -190,47 +207,67 @@ public class SceneryGenerator
 					continue;
 				}
 
-				int mesh = def.getModels()[0];
-				ModelDefinition old = RetroRigVerifier.decodeRetroModel(retro, mesh);
-				ModelDefinition liveMesh = load(store, live.getObjectModels()[0]);
-				// A rigged 2005 mesh was animated by something the stand-in does not reproduce
-				if (old == null || old.vertexCount == 0 || (old.getVertexGroups() != null && old.getVertexGroups().length > 0)
-					|| liveMesh == null || liveMesh.vertexCount == 0)
+				int[] febTypes = def.getModelTypes() == null ? new int[]{TYPE_CENTREPIECE} : def.getModelTypes();
+				for (int index = 0; index < febTypes.length; index++)
 				{
-					continue;
+					int type = febTypes[index];
+					String placement = placementOf(type);
+					int liveModel = liveModelFor(live, type);
+					if (placement == null || liveModel == -1 || index >= def.getModels().length)
+					{
+						continue;
+					}
+
+					int mesh = def.getModels()[index];
+					ModelDefinition old = RetroRigVerifier.decodeRetroModel(retro, mesh);
+					ModelDefinition liveMesh = load(store, liveModel);
+					// A rigged 2005 mesh was animated by something the stand-in does not reproduce
+					if (old == null || old.vertexCount == 0 || (old.getVertexGroups() != null && old.getVertexGroups().length > 0)
+						|| liveMesh == null || liveMesh.vertexCount == 0)
+					{
+						continue;
+					}
+
+					boolean intactAtId = identical(old, load(store, mesh));
+					if (!hasChanged(old, liveMesh) || (liveModel == mesh && intactAtId))
+					{
+						continue;
+					}
+
+					int turn = bestTurn(old, liveMesh, live);
+					if (!looksDifferent(old, liveMesh, live, turn))
+					{
+						continue;
+					}
+
+					Entry entry = new Entry();
+					entry.name = def.getName() == null || "null".equals(def.getName()) ? "Unnamed" : def.getName();
+					entry.definition = def.getId();
+					entry.mesh = mesh;
+					entry.liveCache = intactAtId;
+					entry.ambient = def.getAmbient();
+					entry.contrast = def.getContrast();
+					entry.find = def.getOriginalColors() == null ? new short[0] : def.getOriginalColors();
+					entry.replace = def.getReplacementColors() == null ? new short[0] : def.getReplacementColors();
+					entry.turn = turn;
+					entry.placement = placement;
+					entry.group = groupOf(entry.name, placement);
+					entry.primary = live;
+
+					String key = placement + "|" + mesh + "|" + entry.ambient + "|" + entry.contrast + "|" + Arrays.toString(entry.find)
+						+ "|" + Arrays.toString(entry.replace) + "|" + entry.turn + "|" + live.getSizeX() + "x" + live.getSizeY()
+						+ "|" + entry.name.toLowerCase(Locale.ROOT);
+					Entry existing = byKey.putIfAbsent(key, entry);
+					(existing != null ? existing : entry).objectIds.add(def.getId());
 				}
-
-				boolean intactAtId = identical(old, load(store, mesh));
-				if (!hasChanged(old, liveMesh) || (live.getObjectModels()[0] == mesh && intactAtId))
-				{
-					continue;
-				}
-
-				Entry entry = new Entry();
-				entry.name = def.getName();
-				entry.definition = def.getId();
-				entry.mesh = mesh;
-				entry.liveCache = intactAtId;
-				entry.ambient = def.getAmbient();
-				entry.contrast = def.getContrast();
-				entry.find = def.getOriginalColors() == null ? new short[0] : def.getOriginalColors();
-				entry.replace = def.getReplacementColors() == null ? new short[0] : def.getReplacementColors();
-				entry.turn = bestTurn(old, liveMesh, live);
-				entry.group = groupOf(def.getName());
-				entry.primary = live;
-
-				String key = mesh + "|" + entry.ambient + "|" + entry.contrast + "|" + Arrays.toString(entry.find)
-					+ "|" + Arrays.toString(entry.replace) + "|" + entry.turn + "|" + live.getSizeX() + "x" + live.getSizeY()
-					+ "|" + entry.name.toLowerCase(Locale.ROOT);
-				Entry existing = byKey.putIfAbsent(key, entry);
-				(existing != null ? existing : entry).objectIds.add(def.getId());
 				taken.add(def.getId());
 			}
 
 			// The untinted live copies, which 2005 never had, follow the entry their live twin takes
 			for (ObjectDefinition live : objects.getObjects())
 			{
-				if (taken.contains(live.getId()) || live.getName() == null)
+				// Unnamed copies are left alone: with no name, a shared model says too little about the object
+				if (taken.contains(live.getId()) || live.getName() == null || "null".equals(live.getName()))
 				{
 					continue;
 				}
@@ -239,13 +276,14 @@ public class SceneryGenerator
 				{
 					continue;
 				}
+				ObjectDefinition twin = null;
 				for (Entry entry : byKey.values())
 				{
-					if (isCopy(live, entry.primary))
+					if ((twin == null && isCopy(live, entry.primary)) || entry.primary == twin)
 					{
+						twin = entry.primary;
 						entry.objectIds.add(live.getId());
 						taken.add(live.getId());
-						break;
 					}
 				}
 			}
@@ -265,7 +303,8 @@ public class SceneryGenerator
 		{
 			entry.objectIds.sort(Integer::compare);
 			String base = "CLASSIC_" + entry.name.toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]+", "_")
-				.replaceAll("^_|_$", "") + "_" + entry.mesh;
+				.replaceAll("^_|_$", "") + "_" + entry.mesh
+				+ ("GAME_OBJECT".equals(entry.placement) ? "" : "_" + entry.placement);
 			int seen = used.merge(base, 1, Integer::sum);
 			entry.constant = seen == 1 ? base : base + "_" + seen;
 		}
@@ -275,18 +314,18 @@ public class SceneryGenerator
 	/** One centrepiece model, the same footprint, nothing the stand-in leaves out, and no switching live. */
 	static boolean isReproducible(RetroLocDefinition def, ObjectDefinition live)
 	{
-		if (def.getName() == null || "null".equals(def.getName()) || def.getModels() == null || def.getModels().length != 1
-			|| (def.getModelTypes() != null && !(def.getModelTypes().length == 1 && def.getModelTypes()[0] == TYPE_CENTREPIECE)))
+		// With no placement types, a definition's models are merged into one centrepiece; only one is kept
+		if (def.getModels() == null || (def.getModelTypes() == null && def.getModels().length != 1))
 		{
 			return false;
 		}
 		if (def.getAnimation() != -1 || def.getScaleX() != 128 || def.getScaleY() != 128 || def.getScaleZ() != 128
 			|| def.getOffsetX() != 0 || def.getOffsetY() != 0 || def.getOffsetZ() != 0 || def.isMirrored()
-			|| def.getChildren() != null || def.getVarbit() != -1 || def.getVarp() != -1)
+			|| def.isContouredGround() || def.getChildren() != null || def.getVarbit() != -1 || def.getVarp() != -1)
 		{
 			return false;
 		}
-		if (live == null || live.getName() == null || !live.getName().equalsIgnoreCase(def.getName()))
+		if (live == null || !String.valueOf(live.getName()).equalsIgnoreCase(String.valueOf(def.getName())))
 		{
 			return false;
 		}
@@ -297,16 +336,59 @@ public class SceneryGenerator
 	{
 		int[] models = live.getObjectModels();
 		int[] types = live.getObjectTypes();
-		return models != null && models.length == 1
-			&& (types == null || (types.length == 1 && types[0] == TYPE_CENTREPIECE))
+		return models != null && (types != null || models.length == 1)
 			&& live.getConfigChangeDest() == null && live.getVarbitID() == -1 && live.getVarpID() == -1
 			&& !live.isRotated();
 	}
 
+	/**
+	 * The RetroScenery placement a 2005 model of a placement type is restored as, or null for one
+	 * the stand-ins cannot reproduce - the wall corners, types 1 to 3, and the roofs. Types 4 to 8
+	 * share the wall decoration model, filed under 4; 11 shares the centrepiece's, under 10.
+	 */
+	static String placementOf(int type)
+	{
+		switch (type)
+		{
+			case 0:
+				return "WALL";
+			case 4:
+				return "WALL_DECORATION";
+			case 9:
+				return "DIAGONAL_WALL";
+			case TYPE_CENTREPIECE:
+				return "GAME_OBJECT";
+			case 22:
+				return "GROUND_DECORATION";
+			default:
+				return null;
+		}
+	}
+
+	/** The live object's model for a placement type, or -1 when it has none or several merged. */
+	static int liveModelFor(ObjectDefinition live, int type)
+	{
+		int[] models = live.getObjectModels();
+		int[] types = live.getObjectTypes();
+		if (types == null)
+		{
+			return type == TYPE_CENTREPIECE && models.length == 1 ? models[0] : -1;
+		}
+		for (int i = 0; i < types.length; i++)
+		{
+			if (types[i] == type && i < models.length)
+			{
+				return models[i];
+			}
+		}
+		return -1;
+	}
+
 	static boolean isCopy(ObjectDefinition live, ObjectDefinition twin)
 	{
-		return isPlainLive(live) && live.getName().equalsIgnoreCase(twin.getName())
+		return isPlainLive(live) && String.valueOf(live.getName()).equalsIgnoreCase(String.valueOf(twin.getName()))
 			&& Arrays.equals(live.getObjectModels(), twin.getObjectModels())
+			&& Arrays.equals(live.getObjectTypes(), twin.getObjectTypes())
 			&& Arrays.equals(live.getRecolorToFind(), twin.getRecolorToFind())
 			&& Arrays.equals(live.getRecolorToReplace(), twin.getRecolorToReplace())
 			&& Arrays.equals(live.getRetextureToFind(), twin.getRetextureToFind())
@@ -320,6 +402,132 @@ public class SceneryGenerator
 	{
 		int slack = Math.max(2, old.vertexCount / 10);
 		return Math.abs(old.vertexCount - live.vertexCount) > slack || overlapPercent(old, live) < 60;
+	}
+
+	/**
+	 * Whether the 2005 mesh would look different in game, not just differ in its data. Many live
+	 * meshes are the 2005 one re-exported - a vertex split, a point nudged - and a stand-in for one
+	 * of those costs a draw and shows nothing. Different means any of:
+	 * <ul>
+	 *   <li>the shapes stand apart: the mean distance from each mesh's vertices to the other's
+	 *       nearest, both ways, is at least 7% of the larger mesh's diagonal;</li>
+	 *   <li>under 70% of the 2005 faces keep a colour the live mesh still uses;</li>
+	 *   <li>the share of textured faces moved by more than a fifth - a textured 2005 door;</li>
+	 *   <li>one mesh has at least twice the vertices of the other - a flat panel rebuilt in detail.</li>
+	 * </ul>
+	 * The thresholds were set by drawing every candidate beside its live mesh and checking where
+	 * "the same object" ended.
+	 */
+	static boolean looksDifferent(ModelDefinition old, ModelDefinition live, ObjectDefinition def, int turn)
+	{
+		int few = Math.min(old.vertexCount, live.vertexCount);
+		int many = Math.max(old.vertexCount, live.vertexCount);
+		if (many >= few * 2)
+		{
+			return true;
+		}
+		if (Math.abs(texturedShare(old) - texturedShare(live)) > 0.2)
+		{
+			return true;
+		}
+
+		Set<Long> liveColours = new HashSet<>();
+		for (int face = 0; face < live.faceCount; face++)
+		{
+			liveColours.add(colourKey(live, face));
+		}
+		int kept = 0;
+		for (int face = 0; face < old.faceCount; face++)
+		{
+			kept += liveColours.contains(colourKey(old, face)) ? 1 : 0;
+		}
+		if (old.faceCount > 0 && kept < old.faceCount * 0.7)
+		{
+			return true;
+		}
+
+		float[][] a = positions(old, turn, 128, 128, 128);
+		float[][] b = positions(live, 0, def.getModelSizeX(), def.getModelSizeHeight(), def.getModelSizeY());
+		double diagonal = Math.max(Math.max(diagonal(a), diagonal(b)), 1);
+		double apart = (meanNearest(a, b) + meanNearest(b, a)) / 2;
+		return apart / diagonal >= 0.07;
+	}
+
+	private static double texturedShare(ModelDefinition mesh)
+	{
+		if (mesh.faceCount == 0)
+		{
+			return 0;
+		}
+		int textured = 0;
+		for (int face = 0; face < mesh.faceCount; face++)
+		{
+			textured += isTextured(mesh, face) ? 1 : 0;
+		}
+		return textured / (double) mesh.faceCount;
+	}
+
+	private static boolean isTextured(ModelDefinition mesh, int face)
+	{
+		return (mesh.faceTextures != null && mesh.faceTextures[face] >= 0)
+			|| (mesh.faceRenderTypes != null && (mesh.faceRenderTypes[face] & 3) >= 2);
+	}
+
+	private static long colourKey(ModelDefinition mesh, int face)
+	{
+		return (mesh.faceColors[face] & 0xFFFFL) << 1 | (isTextured(mesh, face) ? 1 : 0);
+	}
+
+	/** The mesh's vertices, at the given scale and turned as ObjectPlacement.turn turns them. */
+	private static float[][] positions(ModelDefinition mesh, int turn, int scaleX, int scaleY, int scaleZ)
+	{
+		float[][] out = new float[mesh.vertexCount][];
+		for (int v = 0; v < mesh.vertexCount; v++)
+		{
+			float x = mesh.vertexX[v] * scaleX / 128f;
+			float y = mesh.vertexY[v] * scaleY / 128f;
+			float z = mesh.vertexZ[v] * scaleZ / 128f;
+			float tx = turn == 1 ? z : turn == 2 ? -x : turn == 3 ? -z : x;
+			float tz = turn == 1 ? -x : turn == 2 ? -z : turn == 3 ? x : z;
+			out[v] = new float[]{tx, y, tz};
+		}
+		return out;
+	}
+
+	private static double diagonal(float[][] points)
+	{
+		float[] min = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE};
+		float[] max = {-Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
+		for (float[] p : points)
+		{
+			for (int k = 0; k < 3; k++)
+			{
+				min[k] = Math.min(min[k], p[k]);
+				max[k] = Math.max(max[k], p[k]);
+			}
+		}
+		double dx = max[0] - min[0];
+		double dy = max[1] - min[1];
+		double dz = max[2] - min[2];
+		return Math.sqrt(dx * dx + dy * dy + dz * dz);
+	}
+
+	private static double meanNearest(float[][] from, float[][] to)
+	{
+		double total = 0;
+		for (float[] p : from)
+		{
+			double best = Double.MAX_VALUE;
+			for (float[] q : to)
+			{
+				double dx = p[0] - q[0];
+				double dy = p[1] - q[1];
+				double dz = p[2] - q[2];
+				best = Math.min(best, dx * dx + dy * dy + dz * dz);
+			}
+			total += Math.sqrt(best);
+		}
+		return from.length == 0 ? 0 : total / from.length;
 	}
 
 	static int overlapPercent(ModelDefinition old, ModelDefinition live)
@@ -393,8 +601,16 @@ public class SceneryGenerator
 		return best != 0 && bestPercent >= 40 && bestPercent >= nonePercent + 25 ? best : 0;
 	}
 
-	static Group groupOf(String name)
+	static Group groupOf(String name, String placement)
 	{
+		if ("WALL".equals(placement) || "DIAGONAL_WALL".equals(placement))
+		{
+			return Group.WALLS;
+		}
+		if ("WALL_DECORATION".equals(placement) || "GROUND_DECORATION".equals(placement))
+		{
+			return Group.DECOR;
+		}
 		String lower = name.toLowerCase(Locale.ROOT);
 		for (String word : ACCESS_WORDS)
 		{
@@ -441,7 +657,7 @@ public class SceneryGenerator
 				.append("\", mesh ").append(e.mesh).append(e.liveCache ? ", intact in the live cache" : "")
 				.append(". */\n");
 			constants.append('\t').append(e.constant).append("(Source.").append(e.liveCache ? "LIVE_CACHE" : "BUNDLE")
-				.append(", Placement.GAME_OBJECT, new int[]{").append(e.mesh).append("}, ")
+				.append(", Placement.").append(e.placement).append(", new int[]{").append(e.mesh).append("}, ")
 				.append(e.ambient).append(", ").append(e.contrast).append(", -1, Turn.")
 				.append(new String[]{"NONE", "QUARTER", "HALF", "THREE_QUARTERS"}[e.turn])
 				.append(",\n\t\t").append(shorts(e.find)).append(", ").append(shorts(e.replace));

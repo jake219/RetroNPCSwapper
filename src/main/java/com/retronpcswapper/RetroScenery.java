@@ -25,13 +25,16 @@
 package com.retronpcswapper;
 
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import net.runelite.api.DecorativeObject;
 import net.runelite.api.GameObject;
+import net.runelite.api.GroundObject;
 import net.runelite.api.TileObject;
+import net.runelite.api.WallObject;
 import net.runelite.api.gameval.AnimationID;
 import net.runelite.api.gameval.ObjectID;
 
@@ -148,41 +151,6 @@ enum RetroScenery
 	// Everything below, to the end marker, is written by SceneryGenerator - see its class comment.
 	// Regenerate rather than edit by hand: ./gradlew generateScenery, then generateRetroAssets
 	// BEGIN GENERATED SCENERY
-	/** 2005 def 2672 "An experimental anvil", mesh 1251. */
-	CLASSIC_AN_EXPERIMENTAL_ANVIL_1251(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1251}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.EXPERIMENTAL_ANVIL),
-
-	/** 2005 def 4306 "Anvil", mesh 1251. */
-	CLASSIC_ANVIL_1251(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1251}, 0, 0, -1, Turn.NONE,
-		new short[]{28}, new short[]{5272},
-		ObjectID.VIKING_ANVIL),
-
-	/** 2005 def 837 "Axe cabinet", mesh 1160. */
-	CLASSIC_AXE_CABINET_1160(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1160}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CABINET_AXES),
-
-	/** 2005 def 838 "Axe cabinet", mesh 1160. */
-	CLASSIC_AXE_CABINET_1160_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1160}, 0, 0, -1, Turn.NONE,
-		new short[]{8860}, new short[]{6080},
-		ObjectID.ORANGECABINET_AXES),
-
-	/** 2005 def 4483 "Bank chest", mesh 1226. */
-	CLASSIC_BANK_CHEST_1226(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.THBANKCHEST, ObjectID.CASTLEWARS_BANKCHEST, ObjectID.BLAST_BANK_CHEST),
-
-	/** 2005 def 591 "Bank table", mesh 1229. */
-	CLASSIC_BANK_TABLE_1229(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1229}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BANKTABLE2),
-
-	/** 2005 def 590 "Bank table", mesh 1262. */
-	CLASSIC_BANK_TABLE_1262(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1262}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BANKTABLE),
-
 	/** 2005 def 2619 "Barrel", mesh 1460, intact in the live cache. */
 	CLASSIC_BARREL_1460(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1460}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -193,45 +161,10 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.BATH, 47956),
 
-	/** 2005 def 871 "Bath pipes", mesh 1264. */
-	CLASSIC_BATH_PIPES_1264(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1264}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BATHPIPES),
-
-	/** 2005 def 423 "Bed", mesh 1239. */
-	CLASSIC_BED_1239(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1239}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.POORBED2, ObjectID.SHAMAN_POOR_BED),
-
-	/** 2005 def 4288 "Bed", mesh 1239. */
-	CLASSIC_BED_1239_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1239}, 0, 0, -1, Turn.NONE,
-		new short[]{8286, 115, 4882}, new short[]{6484, 6364, 7446},
-		ObjectID.VIKING_POORBED),
-
-	/** 2005 def 422 "Bed", mesh 1277. */
-	CLASSIC_BED_1277(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1277}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.POORBED, 48777, 48778),
-
-	/** 2005 def 424 "Bed", mesh 1288. */
-	CLASSIC_BED_1288(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1288}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BIGBED, ObjectID.FEUD_MAYORS_BED, ObjectID.VC_BIGBED),
-
-	/** 2005 def 425 "Bed", mesh 1288. */
-	CLASSIC_BED_1288_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1288}, 0, 0, -1, Turn.NONE,
-		new short[]{924, 8770}, new short[]{6080, 21283},
-		ObjectID.BIGBED_ORANGE),
-
 	/** 2005 def 432 "Bed", mesh 1955. */
 	CLASSIC_BED_1955(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1955}, 0, 0, -1, Turn.QUARTER,
 		new short[]{}, new short[]{},
 		ObjectID.SPOOKYBED),
-
-	/** 2005 def 1106 "Bench", mesh 1496. */
-	CLASSIC_BENCH_1496(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1496}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BENCH),
 
 	/** 2005 def 4121 "Black Chest", mesh 1249. */
 	CLASSIC_BLACK_CHEST_1249(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
@@ -258,32 +191,15 @@ enum RetroScenery
 		new short[]{22, 41, 11171}, new short[]{16, 0, -13418},
 		ObjectID.SHADECHEST_BLACK_PURPLE),
 
-	/** 2005 def 381 "Bookcase", mesh 1245. */
-	CLASSIC_BOOKCASE_1245(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1245}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BOOKCASE2),
-
-	/** 2005 def 380 "Bookcase", mesh 1263. */
+	/** 2005 def 2678 "Bookcase", mesh 1263. */
 	CLASSIC_BOOKCASE_1263(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1263}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.BOOKCASE, ObjectID.BOOKCASE_WATERFALL_QUEST, ObjectID.DIGBOOKCASE,
-		ObjectID.CAPT_SIAD_BOOKCASE, ObjectID.HORROR_BOOKCASE, ObjectID.TWOCATS_BOOKCASE, 61302,
-		61303, 61304, 61305, 61306),
+		ObjectID.CAPT_SIAD_BOOKCASE, ObjectID.SLUG2_BOOKCASE, ObjectID.FAI_FALADOR_BOOKCASE_WIDE),
 
 	/** 2005 def 157 "Bookcase", mesh 1764, intact in the live cache. */
 	CLASSIC_BOOKCASE_1764(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1764}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{23, 9098},
 		ObjectID.HAUNTEDBOOKCASEOPEN),
-
-	/** 2005 def 836 "Bow cabinet", mesh 1243. */
-	CLASSIC_BOW_CABINET_1243(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1243}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CABINET_BOWS),
-
-	/** 2005 def 839 "Bow cabinet", mesh 1243. */
-	CLASSIC_BOW_CABINET_1243_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1243}, 0, 0, -1, Turn.NONE,
-		new short[]{5772, 8860}, new short[]{70, -22431},
-		ObjectID.CABINET_BOWS_WHITE, ObjectID.CABINET_BOWS_OFFSET_FOR_FALADOR_CASTLE_WALL),
 
 	/** 2005 def 3396 "Boxes", mesh 2138, intact in the live cache. */
 	CLASSIC_BOXES_2138(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{2138}, 0, 0, -1, Turn.NONE,
@@ -320,26 +236,6 @@ enum RetroScenery
 		new short[]{22, 41, 11171}, new short[]{16, 5652, -13418},
 		ObjectID.SHADECHEST_BRONZE_PURPLE),
 
-	/** 2005 def 347 "Cabinet", mesh 1187. */
-	CLASSIC_CABINET_1187(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1187}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CABINET2),
-
-	/** 2005 def 397 "Cabinet", mesh 1187. */
-	CLASSIC_CABINET_1187_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1187}, 0, 0, -1, Turn.NONE,
-		new short[]{7952, 5772, 8860, 70}, new short[]{-22266, -22266, -22266, -22266},
-		ObjectID.CABINET2_DARK),
-
-	/** 2005 def 346 "Cabinet", mesh 1274. */
-	CLASSIC_CABINET_1274(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1274}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CABINET, 58925),
-
-	/** 2005 def 2379 "Campsite bed", mesh 1277. */
-	CLASSIC_CAMPSITE_BED_1277(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1277}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CAMPSITE_BED),
-
 	/** 2005 def 307 "Cart", mesh 1480. */
 	CLASSIC_CART_1480(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1480}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -350,76 +246,27 @@ enum RetroScenery
 		new short[]{7582, 7830, 33}, new short[]{10776, 11024, 21526},
 		ObjectID.AHOY_CART),
 
-	/** 2005 def 76 "Chest", mesh 1226. */
+	/** 2005 def 2194 "Chest", mesh 1226. */
 	CLASSIC_CHEST_1226(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.ARENA_GUARD_CHEST_OPEN, ObjectID.OPENDUNGEONCHEST, ObjectID.DIGCHESTOPEN,
-		ObjectID.BROKENSAMPLECHESTCLOSED, ObjectID.ORACLECHESTOPEN, ObjectID.FUNCHESTOPEN,
-		ObjectID.OPENCANDLECHEST, ObjectID.TOTEMOPENCHEST, ObjectID.CAVEWITCHCHESTOPEN,
-		ObjectID.FENK_CHEST_OPEN, ObjectID.MACRO_MAZE_CHESTEMPTY, ObjectID.MM2_AGILITY_CHEST_OPEN,
-		ObjectID.MM2_THIEVING_CHEST_OPEN, ObjectID.PISCQUEST_CHEST_OPEN, 35849),
+		ObjectID.OPENDUNGEONCHEST, ObjectID.BROKENSAMPLECHESTCLOSED,
+		ObjectID.QIP_OBS_DUNGEON_CHEST_OPEN, ObjectID.QIP_OBS_DUNGEON_CHEST_OPEN2,
+		ObjectID.QIP_OBS_DUNGEON_CHEST_OPEN3, ObjectID.QIP_OBS_KEEP_CHEST_OPEN),
 
 	/** 2005 def 2404 "Chest", mesh 1226. */
 	CLASSIC_CHEST_1226_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
 		new short[]{41}, new short[]{11173},
 		ObjectID.PHOENIXOPENCHEST),
 
-	/** 2005 def 4168 "Chest", mesh 1226. */
-	CLASSIC_CHEST_1226_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
-		new short[]{41, 11171}, new short[]{3350, 7326},
-		ObjectID.VIKING_SEER_CHEST_OPEN, ObjectID.VIKING_CHEST_OPEN),
-
-	/** 2005 def 75 "Chest", mesh 1249. */
+	/** 2005 def 2079 "Chest", mesh 1249. */
 	CLASSIC_CHEST_1249(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.ARENA_GUARD_CHEST_SHUT, ObjectID.PIRATECHEST, ObjectID.SHUTDUNGEONCHEST,
-		ObjectID.DIGCHESTCLOSED, ObjectID.ORACLECHESTSHUT, ObjectID.FUNCHESTSHUT,
-		ObjectID.SHUTCANDLECHEST, ObjectID.CAPTAIN_SIADS_CHEST_CLOSED, ObjectID.TOTEMSHUTCHEST,
-		ObjectID.TOBANCHEST, ObjectID.SHUTTANOTHCHEST1, ObjectID.SHUTTANOTHCHEST2,
-		ObjectID.CAVEWITCHCHEST, ObjectID.UPASSSHUTCHEST1, ObjectID.FENK_CHEST_CLOSED,
-		ObjectID.LOST_TRIBE_CHEST, ObjectID.TRAPCHEST1, ObjectID.TRAPCHEST2, ObjectID.TRAPCHEST3,
-		ObjectID.TRAPCHEST4, ObjectID.TRAPCHEST5, ObjectID.EMPTYTRAPCHEST, ObjectID.EMPTYPICKCHEST,
-		ObjectID.PICKCHEST3, ObjectID.MACRO_MAZE_CHEST, ObjectID.WILDERNESS_ROGUE_CHEST,
-		ObjectID.MM2_AGILITY_CHEST_CLOSED, ObjectID.MM2_THIEVING_CHEST_CLOSED, 34941, 35848, 41760,
-		41761, 41762),
+		ObjectID.PIRATECHEST, ObjectID.SHUTDUNGEONCHEST, ObjectID.CAPTAIN_SIADS_CHEST_CLOSED),
 
 	/** 2005 def 2403 "Chest", mesh 1249. */
 	CLASSIC_CHEST_1249_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
 		new short[]{41}, new short[]{11173},
 		ObjectID.PHOENIXSHUTCHEST),
-
-	/** 2005 def 4167 "Chest", mesh 1249. */
-	CLASSIC_CHEST_1249_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
-		new short[]{41, 11171}, new short[]{3350, 7326},
-		ObjectID.VIKING_SEER_CHEST_CLOSED, ObjectID.VIKING_CHEST_CLOSED),
-
-	/** 2005 def 103 "Closed chest", mesh 1249. */
-	CLASSIC_CLOSED_CHEST_1249(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.IKOV_CHESTCLOSED, ObjectID.CHESTCLOSED, ObjectID.SHUTTWISTEDCHEST,
-		ObjectID.CHESTCLOSED_KHAZARD, ObjectID.GRANDTREE_CHESTCLOSED, ObjectID.CHESTLOCKED,
-		ObjectID.ICS_CHESTCLOSED, ObjectID.MOURNING_OFFICE_CHEST_CLOSED,
-		ObjectID.MOURNING_INACTIVE_CHEST_CLOSED, ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_2_CLOSED,
-		ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_3_CLOSED,
-		ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_4_CLOSED,
-		ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_5_CLOSED,
-		ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_6_CLOSED, ObjectID.KR_CAM_CHESTCLOSED,
-		ObjectID.DS2_OGRE_CORSAIR_CHEST_LOCKED, ObjectID.TWOCATS_CHEST, 35835, 35961),
-
-	/** 2005 def 170 "Closed chest", mesh 1249. */
-	CLASSIC_CLOSED_CHEST_1249_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
-		new short[]{41}, new short[]{3625},
-		ObjectID.MUDDY_CHESTCLOSED),
-
-	/** 2005 def 172 "Closed chest", mesh 1249. */
-	CLASSIC_CLOSED_CHEST_1249_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
-		new short[]{41}, new short[]{-22467},
-		ObjectID.CRYSTAL_CHESTCLOSED),
-
-	/** 2005 def 376 "Closed chest", mesh 1249. */
-	CLASSIC_CLOSED_CHEST_1249_4(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
-		new short[]{41}, new short[]{11173},
-		ObjectID.CHESTCLOSEDGOLD, ObjectID.CHESTLOCKEDGOLD),
 
 	/** 2005 def 2615 "Coffin", mesh 1362, intact in the live cache. */
 	CLASSIC_COFFIN_1362(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1362}, 0, 0, -1, Turn.NONE,
@@ -431,45 +278,10 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.SHUTGHOSTCOFFIN),
 
-	/** 2005 def 4172 "Cooking range", mesh 1219. */
-	CLASSIC_COOKING_RANGE_1219(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1219}, 0, 0, -1, Turn.NONE,
-		new short[]{2, 12}, new short[]{22, 5388},
-		ObjectID.VIKING_SEER_RANGE),
-
-	/** 2005 def 1013 "Cooking shelves", mesh 1271. */
-	CLASSIC_COOKING_SHELVES_1271(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1271}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.COOKINGSHELVES, 40024, 46589, 46852),
-
-	/** 2005 def 661 "Corpse", mesh 1079. */
-	CLASSIC_CORPSE_1079(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1079}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CORPSE2, ObjectID.CORPSE2_NOBLOCK),
-
-	/** 2005 def 665 "Corpse", mesh 1079. */
-	CLASSIC_CORPSE_1079_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1079}, 0, 0, -1, Turn.NONE,
-		new short[]{6241}, new short[]{28},
-		ObjectID.CORPSE2_BURNT),
-
-	/** 2005 def 3798 "Corpse", mesh 1079. */
-	CLASSIC_CORPSE_1079_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1079}, 0, 0, -1, Turn.NONE,
-		new short[]{6241}, new short[]{7500},
-		ObjectID.TROLL_CORPSE2, ObjectID.ROGUESDEN_CORPSE2),
-
-	/** 2005 def 3972 "Corpse", mesh 1079. */
-	CLASSIC_CORPSE_1079_4(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1079}, 0, 0, -1, Turn.NONE,
-		new short[]{6241}, new short[]{21646},
-		ObjectID.REGICIDE_CORPSE2),
-
 	/** 2005 def 2791 "Counter", mesh 723, intact in the live cache. */
 	CLASSIC_COUNTER_723(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{723}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.ROCKCOUNTER, ObjectID.EMPTY_ROCK_CAKE_COUNTER),
-
-	/** 2005 def 612 "Counter", mesh 1148. */
-	CLASSIC_COUNTER_1148(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1148}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.COUNTER),
 
 	/** 2005 def 3399 "Crate", mesh 2138, intact in the live cache. */
 	CLASSIC_CRATE_2138(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{2138}, 0, 0, -1, Turn.NONE,
@@ -522,41 +334,6 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.DRAWERS1OPEN),
 
-	/** 2005 def 348 "Drawers", mesh 1154. */
-	CLASSIC_DRAWERS_1154(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1154}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DRAWERS1, 34939),
-
-	/** 2005 def 350 "Drawers", mesh 1155. */
-	CLASSIC_DRAWERS_1155(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1155}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DRAWERS2, ObjectID.SITHIKS_DRAWERS, 46848),
-
-	/** 2005 def 352 "Drawers", mesh 1156. */
-	CLASSIC_DRAWERS_1156(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1156}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DRAWERS3),
-
-	/** 2005 def 353 "Drawers", mesh 1167. */
-	CLASSIC_DRAWERS_1167(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1167}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DRAWERS3OPEN),
-
-	/** 2005 def 351 "Drawers", mesh 1236. */
-	CLASSIC_DRAWERS_1236(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1236}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DRAWERS2OPEN),
-
-	/** 2005 def 373 "Dresser", mesh 1206. */
-	CLASSIC_DRESSER_1206(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1206}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DRESSER),
-
-	/** 2005 def 254 "Figurehead", mesh 1880, intact in the live cache. */
-	CLASSIC_FIGUREHEAD_1880(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1880}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.STERN_BUST),
-
 	/** 2005 def 5397 "Figurehead", mesh 5290. */
 	CLASSIC_FIGUREHEAD_5290(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{5290}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -592,99 +369,15 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.GALLOWS),
 
-	/** 2005 def 683 "Grandfather clock", mesh 1947, intact in the live cache. */
-	CLASSIC_GRANDFATHER_CLOCK_1947(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1947}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.GRANDFATHERCLOCK),
-
-	/** 2005 def 3183 "Hospital shelves", mesh 2133. */
-	CLASSIC_HOSPITAL_SHELVES_2133(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2133}, 15, 15, -1, Turn.NONE,
-		new short[]{8076}, new short[]{99},
-		ObjectID.ARENA_HOSPITAL_SHELVES1),
-
-	/** 2005 def 3184 "Hospital shelves", mesh 2134. */
-	CLASSIC_HOSPITAL_SHELVES_2134(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2134}, 15, 15, -1, Turn.NONE,
-		new short[]{8076}, new short[]{99},
-		ObjectID.ARENA_HOSPITAL_SHELVES2),
-
-	/** 2005 def 3185 "Hospital shelves", mesh 2135. */
-	CLASSIC_HOSPITAL_SHELVES_2135(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2135}, 15, 15, -1, Turn.NONE,
-		new short[]{8076}, new short[]{99},
-		ObjectID.ARENA_HOSPITAL_SHELVES3),
-
-	/** 2005 def 634 "Market stall", mesh 1421. */
-	CLASSIC_MARKET_STALL_1421(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1421}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MARKET, ObjectID.RAG_MARKET_STALL_EMPTY, 51932),
-
-	/** 2005 def 4276 "Market stall", mesh 1421. */
-	CLASSIC_MARKET_STALL_1421_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1421}, 0, 0, -1, Turn.NONE,
-		new short[]{127, -25532, 20, 5002}, new short[]{7357, 7473, 5392, 5392},
-		ObjectID.VIKING_MARKET),
-
-	/** 2005 def 5431 "Market stall", mesh 1421. */
-	CLASSIC_MARKET_STALL_1421_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1421}, 0, 0, -1, Turn.NONE,
-		new short[]{6932, 6684, 6371, 78, -25532}, new short[]{12698, 12818, 19660, 17575, 17575},
-		ObjectID.AHOY_OLD_MARKET_2),
-
 	/** 2005 def 1778 "Millstones", mesh 1378, intact in the live cache. */
 	CLASSIC_MILLSTONES_1378(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1378}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.MILL),
 
-	/** 2005 def 104 "Open chest", mesh 1226. */
-	CLASSIC_OPEN_CHEST_1226(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.IKOV_CHESTOPEN, ObjectID.CHESTOPEN, ObjectID.CHESTOPEN_KHAZARD,
-		ObjectID.DUEL_CHESTOPEN, ObjectID.ICS_CHESTOPEN, ObjectID.MOURNING_OFFICE_CHEST_OPEN,
-		ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_2_OPEN, ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_3_OPEN,
-		ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_4_OPEN, ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_5_OPEN,
-		ObjectID.MOURNING_TEMPLE_LIGHT_PARTS_6_OPEN, ObjectID.TWOCATS_CHEST_OPEN, 35836, 35962),
-
-	/** 2005 def 171 "Open chest", mesh 1226. */
-	CLASSIC_OPEN_CHEST_1226_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
-		new short[]{41}, new short[]{3625},
-		ObjectID.MUDDY_CHESTOPEN),
-
-	/** 2005 def 173 "Open chest", mesh 1226. */
-	CLASSIC_OPEN_CHEST_1226_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
-		new short[]{41}, new short[]{-22467},
-		ObjectID.CRYSTAL_CHESTOPEN),
-
-	/** 2005 def 379 "Open chest", mesh 1226. */
-	CLASSIC_OPEN_CHEST_1226_4(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
-		new short[]{41}, new short[]{11173},
-		ObjectID.CHESTOPENGOLD),
-
-	/** 2005 def 4949 "Points settings", mesh 4885. */
-	CLASSIC_POINTS_SETTINGS_4885(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4885}, 0, 0, -1, Turn.NONE,
-		new short[]{6689}, new short[]{7851},
-		ObjectID.HAUNTEDMINE_POINTS_INFO),
-
-	/** 2005 def 2859 "Range", mesh 1219. */
-	CLASSIC_RANGE_1219(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1219}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CARNILLEANRANGE, ObjectID.NEWBIERANGE, ObjectID.RANGE, 36699, 37728),
-
-	/** 2005 def 1609 "Scaffold", mesh 2211. */
-	CLASSIC_SCAFFOLD_2211(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2211}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.TIMBER_SCAFOLD),
-
 	/** 2005 def 1014 "Shelves", mesh 1150. */
 	CLASSIC_SHELVES_1150(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1150}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.COOKINGSHELVESEMPTY),
-
-	/** 2005 def 1011 "Shelves", mesh 1177. */
-	CLASSIC_SHELVES_1177(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1177}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BARSHELF_FULL1),
-
-	/** 2005 def 1012 "Shelves", mesh 1178. */
-	CLASSIC_SHELVES_1178(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1178}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BARSHELF_FULL2),
 
 	/** 2005 def 1010 "Shelves", mesh 1225. */
 	CLASSIC_SHELVES_1225(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1225}, 0, 0, -1, Turn.NONE,
@@ -749,11 +442,6 @@ enum RetroScenery
 		new short[]{22, 103, 90, 1, 960, -21568}, new short[]{16, 6439, 5537, 0, -4817, -25299},
 		ObjectID.MORTTON_SINK),
 
-	/** 2005 def 5359 "Skeleton", mesh 1079. */
-	CLASSIC_SKELETON_1079(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1079}, 0, 0, -1, Turn.NONE,
-		new short[]{6241}, new short[]{17587},
-		ObjectID.AHOY_SKELETON_2),
-
 	/** 2005 def 2375 "Specimen tray", mesh 1504, intact in the live cache. */
 	CLASSIC_SPECIMEN_TRAY_1504(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1504}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -788,51 +476,6 @@ enum RetroScenery
 	CLASSIC_STEEL_CHEST_1249_5(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
 		new short[]{22, 11171}, new short[]{16, -13418},
 		ObjectID.SHADECHEST_STEEL_PURPLE),
-
-	/** 2005 def 608 "Study desk", mesh 1291. */
-	CLASSIC_STUDY_DESK_1291(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1291}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.STUDYDESK, ObjectID.FEUD_MAYORS_DESK),
-
-	/** 2005 def 817 "Suit of armour", mesh 1214. */
-	CLASSIC_SUIT_OF_ARMOUR_1214(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1214}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.SUITOFARMOUR),
-
-	/** 2005 def 818 "Suit of armour", mesh 1214. */
-	CLASSIC_SUIT_OF_ARMOUR_1214_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1214}, 0, 0, -1, Turn.NONE,
-		new short[]{61, 10153}, new short[]{18, 801},
-		ObjectID.SUITOFARMOUR_DARKKNIGHT),
-
-	/** 2005 def 819 "Suit of armour", mesh 1214. */
-	CLASSIC_SUIT_OF_ARMOUR_1214_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1214}, 0, 0, -1, Turn.NONE,
-		new short[]{61, 41, 926, 10153}, new short[]{-22431, 70, -25053, -25053},
-		ObjectID.SUITOFARMOUR_WHITEKNIGHT),
-
-	/** 2005 def 820 "Suit of armour", mesh 1214. */
-	CLASSIC_SUIT_OF_ARMOUR_1214_4(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1214}, 0, 0, -1, Turn.NONE,
-		new short[]{926, 10153}, new short[]{6080, 20382},
-		ObjectID.SUITOFARMOUR_VARROCK),
-
-	/** 2005 def 3696 "Suit of armour", mesh 1214. */
-	CLASSIC_SUIT_OF_ARMOUR_1214_5(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1214}, 0, 0, -1, Turn.NONE,
-		new short[]{926, 61, 41, 10153, 70, 49}, new short[]{33, 0, 8, 666, 0, 0},
-		ObjectID.DEATH_SUITOFARMOUR),
-
-	/** 2005 def 834 "Sword cabinet", mesh 1232. */
-	CLASSIC_SWORD_CABINET_1232(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1232}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CABINET_SWORDS),
-
-	/** 2005 def 835 "Sword cabinet", mesh 1232. */
-	CLASSIC_SWORD_CABINET_1232_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1232}, 0, 0, -1, Turn.NONE,
-		new short[]{8860}, new short[]{6080},
-		ObjectID.ORANGECABINET_SWORDS),
-
-	/** 2005 def 598 "Table", mesh 1157. */
-	CLASSIC_TABLE_1157(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1157}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.ROUNDTABLE),
 
 	/** 2005 def 601 "Table", mesh 1195. */
 	CLASSIC_TABLE_1195(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1195}, 0, 0, -1, Turn.NONE,
@@ -889,15 +532,135 @@ enum RetroScenery
 		new short[]{3998, 61}, new short[]{2452, 33},
 		ObjectID.W_ARDOUGNEFOODTROUGH),
 
-	/** 2005 def 1028 "Vat", mesh 1295. */
-	CLASSIC_VAT_1295(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1295}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.TANNINGVAT),
+	/** 2005 def 3421 "Unnamed", mesh 338. */
+	CLASSIC_UNNAMED_338(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{338}, 20, 0, -1, Turn.NONE,
+		new short[]{5429, 61}, new short[]{6682, 7566},
+		ObjectID.ELEMENTAL_FLOORPIPE_FLOAT),
 
-	/** 2005 def 3402 "Workbench", mesh 3462. */
-	CLASSIC_WORKBENCH_3462(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{3462}, 0, 0, -1, Turn.NONE,
-		new short[]{61}, new short[]{7566},
-		ObjectID.ELEMENTAL_WORKSHOP_WORKBENCH),
+	/** 2005 def 3420 "Unnamed", mesh 350. */
+	CLASSIC_UNNAMED_350(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{350}, 20, 0, -1, Turn.NONE,
+		new short[]{5429, 61}, new short[]{6682, 7566},
+		ObjectID.ELEMENTAL_PIPING_CORNER),
+
+	/** 2005 def 816 "Unnamed", mesh 1077. */
+	CLASSIC_UNNAMED_1077(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1077}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.PIER_SHADOW_ON_WATER),
+
+	/** 2005 def 3369 "Unnamed", mesh 1145. */
+	CLASSIC_UNNAMED_1145(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1145}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.DRAWERS1OPEN_INACTIVE),
+
+	/** 2005 def 1870 "Unnamed", mesh 1209. */
+	CLASSIC_UNNAMED_1209(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1209}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.WOODENSUPPORT1),
+
+	/** 2005 def 2080 "Unnamed", mesh 1226. */
+	CLASSIC_UNNAMED_1226(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.PIRATECHESTOPEN),
+
+	/** 2005 def 1783 "Unnamed", mesh 1379. */
+	CLASSIC_UNNAMED_1379(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1379}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.MILLTOP1),
+
+	/** 2005 def 1784 "Unnamed", mesh 1380, intact in the live cache. */
+	CLASSIC_UNNAMED_1380(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1380}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.MILLTOP2),
+
+	/** 2005 def 1785 "Unnamed", mesh 1381. */
+	CLASSIC_UNNAMED_1381(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1381}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.MILLTOP3),
+
+	/** 2005 def 2021 "Unnamed", mesh 1716. */
+	CLASSIC_UNNAMED_1716(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1716}, 0, 0, -1, Turn.NONE,
+		new short[]{7054, 6028}, new short[]{5388, 5388},
+		ObjectID.OVERHANGING_TREE2_WATERFALL_QUEST),
+
+	/** 2005 def 5036 "Unnamed", mesh 1716. */
+	CLASSIC_UNNAMED_1716_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1716}, 0, 0, -1, Turn.NONE,
+		new short[]{7054}, new short[]{5235},
+		ObjectID.TROLL_ROMANCE_TREENOBLOCK),
+
+	/** 2005 def 281 "Unnamed", mesh 1845, intact in the live cache. */
+	CLASSIC_UNNAMED_1845(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1845}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_BROKEN),
+
+	/** 2005 def 234 "Unnamed", mesh 1846, intact in the live cache. */
+	CLASSIC_UNNAMED_1846(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1846}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL),
+
+	/** 2005 def 243 "Unnamed", mesh 1849, intact in the live cache. */
+	CLASSIC_UNNAMED_1849(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1849}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_PORTHOLE),
+
+	/** 2005 def 238 "Unnamed", mesh 1850, intact in the live cache. */
+	CLASSIC_UNNAMED_1850(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1850}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_DIAG),
+
+	/** 2005 def 286 "Unnamed", mesh 1857, intact in the live cache. */
+	CLASSIC_UNNAMED_1857(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1857}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_DAMAGED_PORTHOLE),
+
+	/** 2005 def 253 "Unnamed", mesh 1861, intact in the live cache. */
+	CLASSIC_UNNAMED_1861(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1861}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.STERN),
+
+	/** 2005 def 235 "Unnamed", mesh 1864, intact in the live cache. */
+	CLASSIC_UNNAMED_1864(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1864}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_FILLEDL),
+
+	/** 2005 def 240 "Unnamed", mesh 1867, intact in the live cache. */
+	CLASSIC_UNNAMED_1867(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1867}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_FILLER),
+
+	/** 2005 def 237 "Unnamed", mesh 1874, intact in the live cache. */
+	CLASSIC_UNNAMED_1874(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1874}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIP_FULLWALL),
+
+	/** 2005 def 285 "Unnamed", mesh 1879, intact in the live cache. */
+	CLASSIC_UNNAMED_1879(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1879}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_DAMAGED_MID),
+
+	/** 2005 def 257 "Unnamed", mesh 1888, intact in the live cache. */
+	CLASSIC_UNNAMED_1888(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1888}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.FRONTMAST_SUPPORTL),
+
+	/** 2005 def 295 "Unnamed", mesh 1895, intact in the live cache. */
+	CLASSIC_UNNAMED_1895(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1895}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIP_LADDER_NOCLIMB),
+
+	/** 2005 def 283 "Unnamed", mesh 1903, intact in the live cache. */
+	CLASSIC_UNNAMED_1903(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1903}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_DAMAGED_L),
+
+	/** 2005 def 3639 "Unnamed", mesh 3687, intact in the live cache. */
+	CLASSIC_UNNAMED_3687(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{3687}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.FAI_VARROCK_ROCKSLIDE_4),
+
+	/** 2005 def 4941 "Unnamed", mesh 4898. */
+	CLASSIC_UNNAMED_4898(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4898}, 0, 0, -1, Turn.NONE,
+		new short[]{6689}, new short[]{7851},
+		ObjectID.LIFT_BACK_R),
 
 	/** 2005 def 4920 "Cart tunnel", mesh 4887, intact in the live cache. */
 	CLASSIC_CART_TUNNEL_4887(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{4887}, 0, 0, -1, Turn.NONE,
@@ -912,59 +675,25 @@ enum RetroScenery
 		ObjectID.SKAVID_CAVE3, ObjectID.SKAVID_CAVE4, ObjectID.SKAVID_CAVE5, ObjectID.SKAVID_CAVE6,
 		ObjectID.ENCLAVECAVE),
 
-	/** 2005 def 4872 "Exit Sign", mesh 4732, intact in the live cache. */
-	CLASSIC_EXIT_SIGN_4732(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{4732}, 0, 0, -1, Turn.NONE,
-		new short[]{61}, new short[]{7566},
-		ObjectID.BUNKER_EXITSIGN),
-
 	/** 2005 def 2589 "Hole", mesh 1845, intact in the live cache. */
 	CLASSIC_HOLE_1845(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1845}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.SHIPHOLE),
 
-	/** 2005 def 4412 "Iron ladder", mesh 4566. */
-	CLASSIC_IRON_LADDER_4566(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4566}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.HORROR_LADDER_BASE, ObjectID.HORROR_LADDER_BASE2, ObjectID.DAGANNOTH_LADDER_BASE),
-
-	/** 2005 def 2408 "Ladder", mesh 1203. */
+	/** 2005 def 4648 "Ladder", mesh 1203. */
 	CLASSIC_LADDER_1203(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1203}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.ENTRANALADDERTOP, ObjectID.TOBANLADDERDOWN, ObjectID.AGILITYARENA_LADDERDOWN,
-		ObjectID.BOARDGAMES_LADDERDOWN, ObjectID.ROGUESDEN_PASSAGE_DOWN, ObjectID.NEWBIELADDERTOP1,
-		ObjectID.NEWBIELADDERTOP2, ObjectID.VC_LADDER_DOWN, ObjectID.LADDER_CELLAR_INSIDE_DOWN,
-		ObjectID.MGUILD_LADDER, 37942, 37956),
-
-	/** 2005 def 2871 "Ladder", mesh 1203. */
-	CLASSIC_LADDER_1203_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1203}, 0, 0, -1, Turn.NONE,
-		new short[]{5660, 5784, 5908, 6032, 5006, 3980}, new short[]{33, 28, 24, 20, 16, 12},
-		ObjectID.MAGEARENA_LADDER_TO_CELLAR),
-
-	/** 2005 def 11 "Ladder", mesh 1208. */
-	CLASSIC_LADDER_1208(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1208}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MCANNONLADDER, ObjectID.JEWELLERSLADDER, ObjectID.IKOV_TRAPLADDER,
-		ObjectID.PUZZLE_LADDER, ObjectID.GNOME_CAVELADDER, ObjectID.WIZARDS_TOWER_LADDER,
-		ObjectID.PARAMAYALADDERUP, ObjectID.PHOENIXLADDER, ObjectID.ZANARISLADDEROUT,
-		ObjectID.SLUGLADDER, ObjectID.MONASTERYLADDER, ObjectID.WATCHLADDERUP,
-		ObjectID.TOWERLADDER, ObjectID.MAGEARENA_LADDER_FROM_CELLAR,
-		ObjectID.AGILITYARENA_LADDERUP, ObjectID.GRANDTREE_LADDERBOTTOM,
-		ObjectID.BOARDGAMES_RUNELINK_LADDERUP_EXPERIENCED,
-		ObjectID.BOARDGAMES_DRAUGHTS_LADDERUP_EXPERIENCED, ObjectID.BOARDGAMES_LADDERUP,
-		ObjectID.HAUNTEDMINE_LADDER, ObjectID.HAUNTEDMINE_LADDER_1W,
-		ObjectID.HAUNTEDMINE_LADDER_1NE, ObjectID.THRTTAVERNBASEMENTLADDER,
-		ObjectID.ROVING_GOLRIE_LADDER_FROM_CELLAR, ObjectID.ZANARISLADDEROUT2, 53347, 56233),
-
-	/** 2005 def 10 "Ladder", mesh 1215. */
-	CLASSIC_LADDER_1215(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1215}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MCANNONLADDER2, ObjectID.PARAMAYALADDERDOWN, ObjectID.VT_MAZELADDERTOPENTRANCE,
-		ObjectID.BOARDGAMES_RUNELINK_LADDERDOWN_EXPERIENCED,
-		ObjectID.BOARDGAMES_DRAUGHTS_LADDERDOWN_EXPERIENCED, ObjectID.CASTLEWARS_LADDERTOP,
-		ObjectID.FAVOUR_SEER_LADDERTOP, ObjectID.VC_LADDERTOP,
+		ObjectID.BOARDGAMES_LADDERDOWN, ObjectID.FAVOUR_SEER_LADDERTOP, ObjectID.VC_LADDERTOP,
 		ObjectID.BOARDGAMES_RUNEVERSI_LADDERDOWN_EXPERIENCED,
 		ObjectID.BOARDGAMES_RUNESQUARES_LADDERDOWN_EXPERIENCED, ObjectID.LADDERTOP,
 		ObjectID.LADDERTOP_DIRECTIONAL, ObjectID.DRAGONSLAYER_MELZAR_EXIT_LADDERTOP, 53348, 56229),
+
+	/** 2005 def 132 "Ladder", mesh 1208. */
+	CLASSIC_LADDER_1208(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1208}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.PUZZLE_LADDER, ObjectID.PHOENIXLADDER, ObjectID.WATCHLADDERUP,
+		ObjectID.TOWERLADDER, ObjectID.HAUNTEDMINE_LADDER, ObjectID.HAUNTEDMINE_LADDER_1W,
+		ObjectID.HAUNTEDMINE_LADDER_1NE),
 
 	/** 2005 def 2797 "Ladder", mesh 1231, intact in the live cache. */
 	CLASSIC_LADDER_1231(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1231}, 0, 0, -1, Turn.NONE,
@@ -983,48 +712,15 @@ enum RetroScenery
 		ObjectID.SHIP_LADDERTOP_NOCLIMB, ObjectID.DRAGONSHIPLADDERTOP,
 		ObjectID.MYARM_SHIPLADDERTOP),
 
-	/** 2005 def 3241 "Lever", mesh 1774. */
+	/** 2005 def 3406 "Lever", mesh 1774. */
 	CLASSIC_LEVER_1774(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1774}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.UPASS_LEVER_UP, ObjectID.PORTCULLIS_LEVER_UP,
-		ObjectID.ELEMENTAL_WORKSHOP_WATER_LEVER, ObjectID.ELEMENTAL_WORKSHOP_AIR_LEVER,
-		ObjectID.MM_BUNKER_LEVER, ObjectID.HAUNTEDMINE_POINT_LEVER1,
-		ObjectID.HAUNTEDMINE_POINT_LEVER2, ObjectID.HAUNTEDMINE_POINT_LEVER3,
-		ObjectID.HAUNTEDMINE_POINT_LEVER4, ObjectID.HAUNTEDMINE_POINT_LEVER5,
-		ObjectID.HAUNTEDMINE_POINT_LEVER6, ObjectID.HAUNTEDMINE_POINT_LEVER7,
-		ObjectID.HAUNTEDMINE_POINT_LEVER8, ObjectID.HAUNTEDMINE_POINT_LEVER_FLOODED9,
-		ObjectID.HAUNTEDMINE_POINT_LEVER_FLOODED10, ObjectID.HAUNTEDMINE_POINT_LEVER_FLOODED11,
-		34846),
-
-	/** 2005 def 3242 "Lever", mesh 1796. */
-	CLASSIC_LEVER_1796(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1796}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.UPASS_LEVER_DOWN, ObjectID.HAUNTEDMINE_POINT_LEVER_INACTIVE, 34845),
-
-	/** 2005 def 4940 "Lift", mesh 4896. */
-	CLASSIC_LIFT_4896(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4896}, 0, 0, -1, Turn.NONE,
-		new short[]{6689}, new short[]{7851},
-		ObjectID.LIFT_BACK),
+		ObjectID.ELEMENTAL_WORKSHOP_WATER_LEVER, ObjectID.ELEMENTAL_WORKSHOP_AIR_LEVER),
 
 	/** 2005 def 881 "Manhole", mesh 1507. */
 	CLASSIC_MANHOLE_1507(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1507}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.MANHOLECLOSED, ObjectID.PLAGUEMANHOLECLOSED, ObjectID.PISCQUEST_MANHOLE_CLOSED),
-
-	/** 2005 def 2545 "Manhole cover", mesh 1507. */
-	CLASSIC_MANHOLE_COVER_1507(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1507}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.PLAGUEMANHOLECOVER),
-
-	/** 2005 def 1998 "Rope", mesh 1760. */
-	CLASSIC_ROPE_1760(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1760}, 0, 0, -1, Turn.HALF,
-		new short[]{}, new short[]{},
-		ObjectID.CROSSING_ROPE_WATERFALL_QUEST),
-
-	/** 2005 def 3762 "Secret Door", mesh 3806. */
-	CLASSIC_SECRET_DOOR_3806(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{3806}, 40, 40, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.TROLL_STRONGHOLD_ENTRANCE),
+		ObjectID.MANHOLECLOSED, ObjectID.PISCQUEST_MANHOLE_CLOSED),
 
 	/** 2005 def 272 "Ship's ladder", mesh 1895, intact in the live cache. */
 	CLASSIC_SHIP_S_LADDER_1895(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1895}, 0, 0, -1, Turn.NONE,
@@ -1041,33 +737,10 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.ELEMENTAL_WORKSHOP_SPIRALSTAIRS, 62255),
 
-	/** 2005 def 4414 "Staircase", mesh 4428. */
-	CLASSIC_STAIRCASE_4428(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4428}, 0, 0, -1, Turn.NONE,
-		new short[]{10334}, new short[]{49},
-		ObjectID.CASTLEWARS_OUTSIDESTAIRS),
-
-	/** 2005 def 4417 "Staircase", mesh 4428. */
-	CLASSIC_STAIRCASE_4428_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4428}, 0, 0, -1, Turn.NONE,
-		new short[]{23, 8076}, new short[]{35, 7717},
-		ObjectID.CASTLEWARS_OUTSIDESTAIRS_SARADOMIN,
-		ObjectID.CASTLEWARS_OUTSIDESTAIRS_SARADOMIN_LINKED,
-		ObjectID.CASTLEWARS_AREANA_STAIRENTRANCE_SARADOMIN),
-
-	/** 2005 def 4418 "Staircase", mesh 4428. */
-	CLASSIC_STAIRCASE_4428_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4428}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.CASTLEWARS_OUTSIDESTAIRS_ZAMORAK,
-		ObjectID.CASTLEWARS_OUTSIDESTAIRS_ZAMORAK_LINKED),
-
 	/** 2005 def 56 "Stairs", mesh 1176. */
 	CLASSIC_STAIRS_1176(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1176}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.TUNNELSTAIRS2, ObjectID.TOTEMTRAPSTAIRS, ObjectID.HAZEELCULTSTAIRS),
-
-	/** 2005 def 96 "Stairs", mesh 1176. */
-	CLASSIC_STAIRS_1176_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1176}, 0, 0, -1, Turn.NONE,
-		new short[]{49, 37, 7064}, new short[]{8, 24, 7050},
-		ObjectID.IKOV_DARKSTAIRS),
+		ObjectID.TUNNELSTAIRS2),
 
 	/** 2005 def 57 "Stairs", mesh 1268, intact in the live cache. */
 	CLASSIC_STAIRS_1268(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1268}, 0, 0, -1, Turn.NONE,
@@ -1113,16 +786,6 @@ enum RetroScenery
 	CLASSIC_CURLING_PLANT_1617(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1617}, 0, 0, -1, Turn.NONE,
 		new short[]{17304}, new short[]{22449},
 		ObjectID.GREENER_JUNGLE1),
-
-	/** 2005 def 2449 "Daconia rocks", mesh 1390. */
-	CLASSIC_DACONIA_ROCKS_1390(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1390}, 0, 0, -1, Turn.NONE,
-		new short[]{24}, new short[]{-24296},
-		ObjectID.GRANDTREE_DACONIAROCKS1),
-
-	/** 2005 def 2450 "Daconia rocks", mesh 1391. */
-	CLASSIC_DACONIA_ROCKS_1391(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1391}, 0, 0, -1, Turn.NONE,
-		new short[]{24}, new short[]{-24296},
-		ObjectID.GRANDTREE_DACONIAROCKS2),
 
 	/** 2005 def 1287 "Dead tree", mesh 1621. */
 	CLASSIC_DEAD_TREE_1621(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1621}, 0, 0, -1, Turn.NONE,
@@ -1176,35 +839,10 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.FERN2),
 
-	/** 2005 def 300 "Haystack", mesh 1455. */
-	CLASSIC_HAYSTACK_1455(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1455}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.HAYSTACK3, ObjectID.DRILL_HAYSTACK3, 51661),
-
 	/** 2005 def 1322 "Hollow tree", mesh 1583. */
 	CLASSIC_HOLLOW_TREE_1583(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1583}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.HOLLOWTREE),
-
-	/** 2005 def 2892 "Jungle Bush", mesh 1618. */
-	CLASSIC_JUNGLE_BUSH_1618(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1618}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.KHARAZI_JUNGLE_PLANT1, ObjectID.MM_PLANT_KHARAZI_JUNGLE_PLANT1),
-
-	/** 2005 def 2893 "Jungle Bush", mesh 1618. */
-	CLASSIC_JUNGLE_BUSH_1618_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1618}, 0, 0, -1, Turn.NONE,
-		new short[]{17304}, new short[]{22447},
-		ObjectID.KHARAZI_JUNGLE_PLANT2, ObjectID.MM_PLANT_KHARAZI_JUNGLE_PLANT2),
-
-	/** 2005 def 1398 "Jungle plant", mesh 1618. */
-	CLASSIC_JUNGLE_PLANT_1618(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1618}, 0, 0, -1, Turn.NONE,
-		new short[]{17304}, new short[]{22447},
-		ObjectID.GREENER_JUNGLE2, ObjectID.ZQ_DOORBLOCK_JUNGLE2),
-
-	/** 2005 def 2244 "Jungle plant", mesh 1618. */
-	CLASSIC_JUNGLE_PLANT_1618_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1618}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.ZQ_DOORBLOCK_JUNGLE1, ObjectID.MM_JUNGLE_PLANT_MISC2),
 
 	/** 2005 def 1401 "Jungle plant", mesh 1678, intact in the live cache. */
 	CLASSIC_JUNGLE_PLANT_1678(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1678}, 0, 0, -1, Turn.NONE,
@@ -1235,31 +873,6 @@ enum RetroScenery
 	CLASSIC_MAPLE_TREE_1591(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1591}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.MISC_DUMMY_MAPLETREE, ObjectID.MAPLETREE),
-
-	/** 2005 def 1165 "Mushroom", mesh 1579. */
-	CLASSIC_MUSHROOM_1579(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1579}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MUSHROOM2),
-
-	/** 2005 def 1167 "Mushroom", mesh 1579. */
-	CLASSIC_MUSHROOM_1579_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1579}, 0, 0, -1, Turn.NONE,
-		new short[]{2857, 7283, 6371}, new short[]{2332, 8381, 9641},
-		ObjectID.MUSHROOM2_DARK),
-
-	/** 2005 def 3912 "Mushroom", mesh 1579. */
-	CLASSIC_MUSHROOM_1579_3(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1579}, 0, 0, -1, Turn.NONE,
-		new short[]{2857, 10378}, new short[]{-32323, -22405},
-		ObjectID.REGICIDE_MUSHROOM2),
-
-	/** 2005 def 1169 "Mushroom", mesh 1646. */
-	CLASSIC_MUSHROOM_1646(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1646}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MUSHROOM2_LARGE),
-
-	/** 2005 def 3914 "Mushroom", mesh 1646. */
-	CLASSIC_MUSHROOM_1646_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1646}, 0, 0, -1, Turn.NONE,
-		new short[]{2857, 10378}, new short[]{-32323, -22405},
-		ObjectID.REGICIDE_MUSHROOM2_LARGE),
 
 	/** 2005 def 3366 "Onion", mesh 2750. */
 	CLASSIC_ONION_2750(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2750}, 0, 0, -1, Turn.NONE,
@@ -1312,49 +925,6 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.POTATO),
 
-	/** 2005 def 2835 "Rock", mesh 1390. */
-	CLASSIC_ROCK_1390(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1390}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DARKCAVEROCK),
-
-	/** 2005 def 2694 "Rock", mesh 1391. */
-	CLASSIC_ROCK_1391(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1391}, 0, 0, -1, Turn.NONE,
-		new short[]{24}, new short[]{7721},
-		ObjectID.TTCELLCLIMBROCK1, ObjectID.TTCELLCLIMBROCK3, ObjectID.TOURTRAP_QIP_CLIMB_ROCK_2,
-		ObjectID.TOURTRAP_QIP_CLIMB_ROCK_3),
-
-	/** 2005 def 2836 "Rock", mesh 1391. */
-	CLASSIC_ROCK_1391_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1391}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DARKCAVEROCK2),
-
-	/** 2005 def 12 "Rock pile", mesh 1391. */
-	CLASSIC_ROCK_PILE_1391(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1391}, 0, 0, -1, Turn.NONE,
-		new short[]{24}, new short[]{7721},
-		ObjectID.MCANNONROCK),
-
-	/** 2005 def 1185 "Rockery", mesh 1711. */
-	CLASSIC_ROCKERY_1711(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1711}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.ROCKERY, ObjectID.TREASUREFLOWER),
-
-	/** 2005 def 2257 "Rocks", mesh 1390. */
-	CLASSIC_ROCKS_1390(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1390}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.ZQ_RASHROCKS, ObjectID.NEWBIEROCKS1, ObjectID.ROCKS1, ObjectID.PUNISHROCKS_NO_ORE,
-		37946),
-
-	/** 2005 def 2962 "Rocks", mesh 1391. */
-	CLASSIC_ROCKS_1391(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1391}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.VIYCAVES_CLIMBROCK1, ObjectID.VIYCAVES_CLIMBROCK2, ObjectID.VIYCAVES_CLIMBROCK3,
-		ObjectID.ROCKS2),
-
-	/** 2005 def 2959 "Rocky Ledge", mesh 1391. */
-	CLASSIC_ROCKY_LEDGE_1391(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1391}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.ROCKY_LEDGE, ObjectID.ROCKY_LEDGE1, ObjectID.ROCKY_LEDGE2),
-
 	/** 2005 def 1174 "Thistle", mesh 1724. */
 	CLASSIC_THISTLE_1724(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1724}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -1374,21 +944,6 @@ enum RetroScenery
 	CLASSIC_TREE_1702(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1702}, 0, 0, -1, Turn.NONE,
 		new short[]{4626}, new short[]{6699},
 		ObjectID.JUNGLETREE2_KARAMJA),
-
-	/** 2005 def 2447 "Tree", mesh 2013. */
-	CLASSIC_TREE_2013(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2013}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.GRANDTREE_CLIMBTREE, ObjectID.MM2_GLOUGH_BRANCH_DOWN),
-
-	/** 2005 def 2448 "Tree", mesh 2024. */
-	CLASSIC_TREE_2024(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2024}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.GRANDTREE_DOWNTREE, ObjectID.MM2_DOWNTREE_SEARCHABLE),
-
-	/** 2005 def 3892 "Tree", mesh 3943. */
-	CLASSIC_TREE_3943(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{3943}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.REGICIDE_TREE_FALLEN),
 
 	/** 2005 def 1347 "Tree stump", mesh 1629. */
 	CLASSIC_TREE_STUMP_1629(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1629}, 0, 0, -1, Turn.NONE,
@@ -1430,51 +985,380 @@ enum RetroScenery
 		new short[]{5388}, new short[]{5404},
 		ObjectID.VIKING_TREESTUMP2),
 
-	/** 2005 def 1329 "Tropical leaves", mesh 1706. */
-	CLASSIC_TROPICAL_LEAVES_1706(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1706}, 0, 0, -1, Turn.NONE,
+	/** 2005 def 2786 "City gate", mesh 1509, intact in the live cache. */
+	CLASSIC_CITY_GATE_1509_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{1509}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.BAMBOO_TREE_TOP),
+		ObjectID.OGREGUARDGATE1, ObjectID.OGREGUARDGATE2),
 
-	/** 2005 def 4848 "Tropical Leaves", mesh 1706. */
-	CLASSIC_TROPICAL_LEAVES_1706_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1706}, 0, 0, -1, Turn.NONE,
-		new short[]{6707, 6585, 15919}, new short[]{6703, 5673, 14876},
-		ObjectID.MM_BAMBOO_TREE_TOP),
+	/** 2005 def 3 "Door", mesh 576, intact in the live cache. */
+	CLASSIC_DOOR_576_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{0, 4762},
+		ObjectID.MCANNONDOOR, ObjectID.MCANNONDOOR1, ObjectID.FIGHTARENA_DOOR1,
+		ObjectID.FIGHTARENA_DOOR2, ObjectID.IKOV_TRAPLEVERDOOR, ObjectID.IKOV_FIREWARRIORDOOR,
+		ObjectID.IKOV_SHINYKEYDOOR, ObjectID.POORDOOR, ObjectID.LOCKEDDOOR1, ObjectID.MEMBERDOOR,
+		ObjectID.POORDOOROPEN_PERM, ObjectID.MOURNERSTEWDOORUP, ObjectID.MOURNERSTEWDOORUPOPEN,
+		ObjectID.MOURNERSTEWDOOR, ObjectID.MOURNERSTEWDOOROPEN, ObjectID.ELENADOOR2,
+		ObjectID.KHAZARD_STRONGHOLD_DOOR, ObjectID.BKFORTRESSDOOR2, ObjectID.ELENAGATESHUT,
+		ObjectID.ELENAGATEOPEN, ObjectID.BRAVEKDOORSHUT, ObjectID.BRAVEKDOOROPEN,
+		ObjectID.REHNISONDOORSHUT, ObjectID.REHNISONDOOROPEN, ObjectID.WITCHSHEDDOOR,
+		ObjectID.CAVEWITCH_DOOR, ObjectID.WITCHDOOR, ObjectID.DEATH_SHERPA_DOOR,
+		ObjectID.DEATH_SHERPA_BACKDOOR, ObjectID.CASTLEWARS_ZAMORAK_SIDEDOOR,
+		ObjectID.CASTLEWARS_ZAMORAK_SIDEDOOR_OPEN, ObjectID.HAUNTEDMINE_BOSS_DOOR,
+		ObjectID.ROGUESDEN_GALLERY_DOOR, ObjectID.ROGUESDEN_GALLERY_DOOR_INACTIVE,
+		ObjectID.ROGUESDEN_DOOR_TO_PUB, ObjectID.ROGUESDEN_DOOR_TO_PUB_OPEN,
+		ObjectID.MOURNER_HIDEOUT_DOOR1, ObjectID.MOURNER_HIDEOUT_DOOR2,
+		ObjectID.MOURNER_HIDEOUT_DOOR4, ObjectID.MOURNER_HIDEOUT_DOOR1_OPEN,
+		ObjectID.MOURNER_HIDEOUT_DOOR2_OPEN, ObjectID.MOURNER_HIDEOUT_DOOR4_OPEN,
+		ObjectID.MOURNING_POORDOOR, ObjectID.MOURNING_POORDOOROPEN, ObjectID.NEWBIE_DOOR1,
+		ObjectID.NEWBIE_DOOR2, ObjectID.NEWBIE_DOOR3, ObjectID.NEWBIE_DOOR4, ObjectID.NEWBIE_DOOR6,
+		ObjectID.NEWBIE_DOOR7, ObjectID.NEWBIE_DOOR8, ObjectID.NEWBIE_DOOR9, ObjectID.PICKLOCK1,
+		ObjectID.PICKLOCK2, ObjectID.PICKLOCK4, ObjectID.PICKLOCK6, ObjectID.TOOLLOCK3,
+		ObjectID.TOOLLOCK5, ObjectID.DTTD_HAM_DOOR, ObjectID.TUT2_SURVIVAL_ENTRY,
+		ObjectID.TUT2_NAV_ENTRY, ObjectID.MGUILD_DOOR, ObjectID.MGUILD_DOOR_INNER1,
+		ObjectID.MGUILD_DOOR_INNER2, 34927, 34929, 34932, 35932, 35934, 37940, 37941, 37961, 40178,
+		40325, 46563, 54053, 63347),
 
-	/** 2005 def 1175 "Waterlily", mesh 1703. */
-	CLASSIC_WATERLILY_1703(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1703}, 50, 0, -1, Turn.NONE,
+	/** 2005 def 24 "Door", mesh 576, intact in the live cache. */
+	CLASSIC_DOOR_576_DIAGONAL_WALL_2(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.MERLINWORKSHOP, ObjectID.JEWELLERSDOOR, ObjectID.BRASSKEYDOOR, ObjectID.WYDINDOOR,
+		ObjectID.BLACKARMDOOR, ObjectID.FAMCREST_DOORH2, ObjectID.FAMCREST_DOORH2I2,
+		ObjectID.FAMCREST_DOORG2H1, ObjectID.FAMCREST_DOORI2H1, ObjectID.FAMCREST_DOORH2G1,
+		ObjectID.MELZARDOOR, ObjectID.PETE_TREASUREDOOR, ObjectID.PETE_SIDEDOOR,
+		ObjectID.GRUBORDOOR, ObjectID.GARVDOOR, ObjectID.HEROKITCHENDOOR, ObjectID.COMBODOOR,
+		ObjectID.TRIBALTOTEMDOOR, ObjectID.DEATH_HAROLD_DOOR),
+
+	/** 2005 def 102 "Door", mesh 576, intact in the live cache. */
+	CLASSIC_DOOR_576_DIAGONAL_WALL_3(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{4, 4762},
+		ObjectID.IKOV_LUCIENDOOR, ObjectID.POORDOOROPEN, ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR,
+		ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR_OPEN, ObjectID.FAI_VARROCK_COOK_GUILD_DOOR,
+		ObjectID.FAI_VARROCK_DOOR_OPEN, ObjectID.FAI_VARROCK_DOOR,
+		ObjectID.FAI_VARROCK_BANK_LOCKED_DOOR, ObjectID.BLACKARMDOOR_OPEN, ObjectID.CHEFDOOR),
+
+	/** 2005 def 3 "Door", mesh 634, intact in the live cache. */
+	CLASSIC_DOOR_634_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{0, 4762},
+		ObjectID.MCANNONDOOR, ObjectID.MCANNONDOOR1, ObjectID.FIGHTARENA_DOOR1,
+		ObjectID.FIGHTARENA_DOOR2, ObjectID.IKOV_TRAPLEVERDOOR, ObjectID.IKOV_FIREWARRIORDOOR,
+		ObjectID.IKOV_SHINYKEYDOOR, ObjectID.CLOSET_DOOR, ObjectID.HAUNTEDBACKDOOR,
+		ObjectID.POORDOOR, ObjectID.LOCKEDDOOR1, ObjectID.MEMBERDOOR, ObjectID.POORDOOROPEN_PERM,
+		ObjectID.MOURNERSTEWDOORUP, ObjectID.MOURNERSTEWDOORUPOPEN, ObjectID.MOURNERSTEWDOOR,
+		ObjectID.MOURNERSTEWDOOROPEN, ObjectID.ELENADOOR2, ObjectID.SLAYERTOWER_DOOR_OPEN,
+		ObjectID.KHAZARD_STRONGHOLD_DOOR, ObjectID.BKFORTRESSDOOR2, ObjectID.ZANARISDOOR,
+		ObjectID.ELENAGATESHUT, ObjectID.ELENAGATEOPEN, ObjectID.BRAVEKDOORSHUT,
+		ObjectID.BRAVEKDOOROPEN, ObjectID.REHNISONDOORSHUT, ObjectID.REHNISONDOOROPEN,
+		ObjectID.WITCHSHEDDOOR, ObjectID.CAVEWITCH_DOOR, ObjectID.WITCHDOOR,
+		ObjectID.DEATH_SHERPA_DOOR, ObjectID.DEATH_SHERPA_BACKDOOR,
+		ObjectID.CASTLEWARS_ZAMORAK_SIDEDOOR, ObjectID.CASTLEWARS_ZAMORAK_SIDEDOOR_OPEN,
+		ObjectID.HAUNTEDMINE_BOSS_DOOR, ObjectID.ROGUESDEN_GALLERY_DOOR,
+		ObjectID.ROGUESDEN_GALLERY_DOOR_INACTIVE, ObjectID.ROGUESDEN_DOOR_TO_PUB,
+		ObjectID.ROGUESDEN_DOOR_TO_PUB_OPEN, ObjectID.MOURNER_HIDEOUT_DOOR1,
+		ObjectID.MOURNER_HIDEOUT_DOOR2, ObjectID.MOURNER_HIDEOUT_DOOR4,
+		ObjectID.MOURNER_HIDEOUT_DOOR1_OPEN, ObjectID.MOURNER_HIDEOUT_DOOR2_OPEN,
+		ObjectID.MOURNER_HIDEOUT_DOOR4_OPEN, ObjectID.MOURNING_POORDOOR,
+		ObjectID.MOURNING_POORDOOROPEN, ObjectID.NEWBIE_DOOR1, ObjectID.NEWBIE_DOOR2,
+		ObjectID.NEWBIE_DOOR3, ObjectID.NEWBIE_DOOR4, ObjectID.NEWBIE_DOOR6, ObjectID.NEWBIE_DOOR7,
+		ObjectID.NEWBIE_DOOR8, ObjectID.NEWBIE_DOOR9, ObjectID.PICKLOCK1, ObjectID.PICKLOCK2,
+		ObjectID.PICKLOCK4, ObjectID.PICKLOCK6, ObjectID.TOOLLOCK3, ObjectID.TOOLLOCK5,
+		ObjectID.DTTD_HAM_DOOR, ObjectID.TUT2_SURVIVAL_ENTRY, ObjectID.TUT2_NAV_ENTRY,
+		ObjectID.MGUILD_DOOR, ObjectID.MGUILD_DOOR_INNER1, ObjectID.MGUILD_DOOR_INNER2, 34927,
+		34929, 34932, 35932, 35934, 37940, 37941, 37961, 40178, 40325, 46563, 54053, 63347),
+
+	/** 2005 def 22 "Door", mesh 634, intact in the live cache. */
+	CLASSIC_DOOR_634_WALL_2(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.WHISTLEDOOR, ObjectID.MERLINWORKSHOP, ObjectID.JEWELLERSDOOR,
+		ObjectID.BRASSKEYDOOR, ObjectID.CHAMPIONDOOR, ObjectID.WYDINDOOR, ObjectID.PHOENIXDOOR,
+		ObjectID.PHOENIXDOOR2, ObjectID.BLACKARMDOOR, ObjectID.FAMCREST_DOORH2,
+		ObjectID.FAMCREST_DOORH2I2, ObjectID.FAMCREST_DOORG2H1, ObjectID.FAMCREST_DOORI2H1,
+		ObjectID.FAMCREST_DOORH2G1, ObjectID.MELZARDOOR, ObjectID.PETE_TREASUREDOOR,
+		ObjectID.PETE_SIDEDOOR, ObjectID.GRUBORDOOR, ObjectID.GARVDOOR, ObjectID.HEROKITCHENDOOR,
+		ObjectID.COMBODOOR, ObjectID.TRIBALTOTEMDOOR, ObjectID.WITCHHOUSEDOOR,
+		ObjectID.WITCHBACKDOOR, ObjectID.DEATH_HAROLD_DOOR),
+
+	/** 2005 def 102 "Door", mesh 634, intact in the live cache. */
+	CLASSIC_DOOR_634_WALL_3(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{4, 4762},
+		ObjectID.IKOV_LUCIENDOOR, ObjectID.POORDOOROPEN, ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR,
+		ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR_OPEN, ObjectID.FAI_VARROCK_COOK_GUILD_DOOR,
+		ObjectID.FAI_VARROCK_DOOR_OPEN, ObjectID.FAI_VARROCK_DOOR,
+		ObjectID.FAI_VARROCK_BANK_LOCKED_DOOR, ObjectID.BLACKARMDOOR_OPEN, ObjectID.CHEFDOOR),
+
+	/** 2005 def 2546 "Door", mesh 639. */
+	CLASSIC_DOOR_639_WALL(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 3, 7089}, new short[]{23, 16, 61},
+		ObjectID.W_ARDOUGNEDOUBLEDOORL, ObjectID.W_ARDOUGNEDOUBLEDOORLOPEN, 35935, 37963),
+
+	/** 2005 def 2624 "Door", mesh 639. */
+	CLASSIC_DOOR_639_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.HERODOOR_L),
+
+	/** 2005 def 2068 "Fence", mesh 969. */
+	CLASSIC_FENCE_969_WALL(Source.BUNDLE, Placement.WALL, new int[]{969}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.WATERLILY1),
+		ObjectID.MOURNERSTEWFENCE),
 
-	/** 2005 def 1176 "Waterlily", mesh 1704. */
-	CLASSIC_WATERLILY_1704(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1704}, 50, 0, -1, Turn.NONE,
+	/** 2005 def 2050 "Gate", mesh 966, intact in the live cache. */
+	CLASSIC_GATE_966_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{966}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.WATERLILY2),
+		ObjectID.GUIDORGATELCLOSED, ObjectID.II_FENCEGATE_L, ObjectID.II_FENCEGATE_LC,
+		ObjectID.FAI_VARROCK_GATE_L, ObjectID.FAI_VARROCK_GATE_LC, ObjectID.VM_FENCEGATE_L, 33155),
 
-	/** 2005 def 1177 "Waterlily", mesh 1705. */
-	CLASSIC_WATERLILY_1705(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1705}, 50, 0, -1, Turn.NONE,
+	/** 2005 def 52 "Gate", mesh 1509, intact in the live cache. */
+	CLASSIC_GATE_1509_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{1509}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.WATERLILY3),
+		ObjectID.MCGRUBORGATEL, ObjectID.UNDERGROUNDCELLGATEL, ObjectID.UNDERGROUNDNICEMINEL,
+		ObjectID.WCGUILD_GATEL),
 
-	/** 2005 def 2234 "Well stacked rocks", mesh 1390. */
-	CLASSIC_WELL_STACKED_ROCKS_1390(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1390}, 0, 0, -1, Turn.NONE,
+	/** 2005 def 1513 "Large door", mesh 616, intact in the live cache. */
+	CLASSIC_LARGE_DOOR_616_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{616}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.ZQROCKS),
+		ObjectID.BANKDOOR_L),
 
-	/** 2005 def 313 "Wheat", mesh 1586. */
-	CLASSIC_WHEAT_1586(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1586}, 10, 100, -1, Turn.NONE,
+	/** 2005 def 3743 "Large door", mesh 638, intact in the live cache. */
+	CLASSIC_LARGE_DOOR_638_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{638}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.DEATH_CASTLEDOOR),
+
+	/** 2005 def 71 "Large door", mesh 639. */
+	CLASSIC_LARGE_DOOR_639_WALL(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.WHEAT);
+		ObjectID.LEFAYEUNOPENABLEDOORL, ObjectID.INACLEFAYEUNOPENABLEDOORL, ObjectID.HAUNTEDDOORL,
+		ObjectID.OPENBANKDOOR_L, ObjectID.CASTLEDOOR, ObjectID.CASTLEDOUBLEDOORL,
+		ObjectID.OPENCASTLEDOUBLEDOORL, ObjectID.CASTLEWARS_SARADOMIN_MAINDOORL,
+		ObjectID.CASTLEWARS_SARADOMIN_MAINDOORL_OPEN, ObjectID.CASTLEWARS_ZAMORAK_MAINDOORL,
+		ObjectID.CASTLEWARS_ZAMORAK_MAINDOORL_OPEN, ObjectID.HAUNTEDMINE_REWARDDOOR_L,
+		ObjectID.HUNDRED_LUMBRIDGE_DOUBLEDOORL, ObjectID.CASTLEWARS_DOUBLEDOORL, 46860),
+
+	/** 2005 def 3743 "Large door", mesh 678, intact in the live cache. */
+	CLASSIC_LARGE_DOOR_678_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{678}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.DEATH_CASTLEDOOR),
+
+	/** 2005 def 2407 "Magic door", mesh 576, intact in the live cache. */
+	CLASSIC_MAGIC_DOOR_576_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.ZANARISMAGICDOOR),
+
+	/** 2005 def 2407 "Magic door", mesh 634, intact in the live cache. */
+	CLASSIC_MAGIC_DOOR_634_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.ZANARISMAGICDOOR),
+
+	/** 2005 def 2675 "Mine door entrance", mesh 639. */
+	CLASSIC_MINE_DOOR_ENTRANCE_639_WALL(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.THTTMINEENTRANCEL, ObjectID.THTTMINEEXITL),
+
+	/** 2005 def 4108 "Solid black door", mesh 4133, intact in the live cache. */
+	CLASSIC_SOLID_BLACK_DOOR_4133_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{4133}, 0, 0, -1, Turn.NONE,
+		new short[]{24, 12, 61}, new short[]{0, 0, 0},
+		ObjectID.SHADELAIR_BLACKDOOR),
+
+	/** 2005 def 4106 "Solid bronze door", mesh 4133, intact in the live cache. */
+	CLASSIC_SOLID_BRONZE_DOOR_4133_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{4133}, 0, 0, -1, Turn.NONE,
+		new short[]{24, 12, 61}, new short[]{5652, 5652, 5652},
+		ObjectID.SHADELAIR_BRONZEDOOR),
+
+	/** 2005 def 4109 "Solid silver door", mesh 4133, intact in the live cache. */
+	CLASSIC_SOLID_SILVER_DOOR_4133_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{4133}, 0, 0, -1, Turn.NONE,
+		new short[]{24, 12, 61}, new short[]{-22450, -22450, -22450},
+		ObjectID.SHADELAIR_SILVERDOOR),
+
+	/** 2005 def 4107 "Solid steel door", mesh 4133, intact in the live cache. */
+	CLASSIC_SOLID_STEEL_DOOR_4133_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{4133}, 0, 0, -1, Turn.NONE,
+		new short[]{24, 12}, new short[]{61, 61},
+		ObjectID.SHADELAIR_STEELDOOR),
+
+	/** 2005 def 2411 "Sturdy door", mesh 576, intact in the live cache. */
+	CLASSIC_STURDY_DOOR_576_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.ZANARISMARKETDOOR),
+
+	/** 2005 def 2411 "Sturdy door", mesh 634, intact in the live cache. */
+	CLASSIC_STURDY_DOOR_634_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.ZANARISMARKETDOOR),
+
+	/** 2005 def 2337 "Sturdy door", mesh 638, intact in the live cache. */
+	CLASSIC_STURDY_DOOR_638_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{638}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.BKFORTRESSDOOR1, ObjectID.BKFORTRESSDOOR3),
+
+	/** 2005 def 2337 "Sturdy door", mesh 678, intact in the live cache. */
+	CLASSIC_STURDY_DOOR_678_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{678}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.BKFORTRESSDOOR1, ObjectID.BKFORTRESSDOOR3),
+
+	/** 2005 def 4672 "Throne Room Door", mesh 638, intact in the live cache. */
+	CLASSIC_THRONE_ROOM_DOOR_638_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{638}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.MISC_ULBY_THRONEROOMDOOR),
+
+	/** 2005 def 4672 "Throne Room Door", mesh 678, intact in the live cache. */
+	CLASSIC_THRONE_ROOM_DOOR_678_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{678}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.MISC_ULBY_THRONEROOMDOOR),
+
+	/** 2005 def 2055 "Unnamed", mesh 576, intact in the live cache. */
+	CLASSIC_UNNAMED_576_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{0, 4762},
+		ObjectID.ELENADOOR2OPEN),
+
+	/** 2005 def 2070 "Unnamed", mesh 576, intact in the live cache. */
+	CLASSIC_UNNAMED_576_DIAGONAL_WALL_2(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.WYDINDOOROPEN),
+
+	/** 2005 def 2055 "Unnamed", mesh 634, intact in the live cache. */
+	CLASSIC_UNNAMED_634_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{0, 4762},
+		ObjectID.ELENADOOR2OPEN),
+
+	/** 2005 def 2070 "Unnamed", mesh 634, intact in the live cache. */
+	CLASSIC_UNNAMED_634_WALL_2(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.WYDINDOOROPEN),
+
+	/** 2005 def 3744 "Unnamed", mesh 638, intact in the live cache. */
+	CLASSIC_UNNAMED_638_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{638}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.CASTLEDOOR_INACTIVE, ObjectID.MISC_ULBY_THRONEROOMDOOR_INACTIVE),
+
+	/** 2005 def 3744 "Unnamed", mesh 678, intact in the live cache. */
+	CLASSIC_UNNAMED_678_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{678}, 0, 0, -1, Turn.NONE,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.CASTLEDOOR_INACTIVE, ObjectID.MISC_ULBY_THRONEROOMDOOR_INACTIVE),
+
+	/** 2005 def 2052 "Unnamed", mesh 966, intact in the live cache. */
+	CLASSIC_UNNAMED_966_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{966}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.GUIDORGATELOPEN),
+
+	/** 2005 def 994 "Unnamed", mesh 972. */
+	CLASSIC_UNNAMED_972_WALL(Source.BUNDLE, Placement.WALL, new int[]{972}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.WOODENRAILING),
+
+	/** 2005 def 996 "Unnamed", mesh 972. */
+	CLASSIC_UNNAMED_972_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{972}, 0, 0, -1, Turn.NONE,
+		new short[]{5012}, new short[]{8103},
+		ObjectID.GOLDENRAILING),
+
+	/** 2005 def 1009 "Unnamed", mesh 972. */
+	CLASSIC_UNNAMED_972_WALL_3(Source.BUNDLE, Placement.WALL, new int[]{972}, 0, 0, -1, Turn.NONE,
+		new short[]{5012}, new short[]{-25532},
+		ObjectID.WOODENRAILING_BLUE),
+
+	/** 2005 def 994 "Unnamed", mesh 976. */
+	CLASSIC_UNNAMED_976_DIAGONAL_WALL(Source.BUNDLE, Placement.DIAGONAL_WALL, new int[]{976}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.WOODENRAILING),
+
+	/** 2005 def 996 "Unnamed", mesh 976. */
+	CLASSIC_UNNAMED_976_DIAGONAL_WALL_2(Source.BUNDLE, Placement.DIAGONAL_WALL, new int[]{976}, 0, 0, -1, Turn.NONE,
+		new short[]{5012}, new short[]{8103},
+		ObjectID.GOLDENRAILING),
+
+	/** 2005 def 1009 "Unnamed", mesh 976. */
+	CLASSIC_UNNAMED_976_DIAGONAL_WALL_3(Source.BUNDLE, Placement.DIAGONAL_WALL, new int[]{976}, 0, 0, -1, Turn.NONE,
+		new short[]{5012}, new short[]{-25532},
+		ObjectID.WOODENRAILING_BLUE),
+
+	/** 2005 def 232 "Unnamed", mesh 1881, intact in the live cache. */
+	CLASSIC_UNNAMED_1881_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{1881}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHIGHERWALL_BACKEDGEL),
+
+	/** 2005 def 230 "Unnamed", mesh 1896, intact in the live cache. */
+	CLASSIC_UNNAMED_1896_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{1896}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHIGHERWALL_LOW),
+
+	/** 2005 def 231 "Unnamed", mesh 1907, intact in the live cache. */
+	CLASSIC_UNNAMED_1907_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{1907}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHIGHERWALL_BACK),
+
+	/** 2005 def 4110 "Unnamed", mesh 4133, intact in the live cache. */
+	CLASSIC_UNNAMED_4133_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{4133}, 0, 0, -1, Turn.NONE,
+		new short[]{24, 12, 61}, new short[]{5652, 5652, 5652},
+		ObjectID.SHADELAIR_DOORINAC),
+
+	/** 2005 def 5401 "Unnamed", mesh 5302. */
+	CLASSIC_UNNAMED_5302_WALL(Source.BUNDLE, Placement.WALL, new int[]{5302}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.AHOY_GHOSTSHIPHIGHERWALL_BACKEDGEL),
+
+	/** 2005 def 5440 "Unnamed", mesh 5334, intact in the live cache. */
+	CLASSIC_UNNAMED_5334_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{5334}, 0, 0, -1, Turn.NONE,
+		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
+		ObjectID.AHOY_HARBOURWALLS),
+
+	/** 2005 def 5440 "Unnamed", mesh 5338, intact in the live cache. */
+	CLASSIC_UNNAMED_5338_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{5338}, 0, 0, -1, Turn.NONE,
+		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
+		ObjectID.AHOY_HARBOURWALLS),
+
+	/** 2005 def 5442 "Unnamed", mesh 5339, intact in the live cache. */
+	CLASSIC_UNNAMED_5339_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{5339}, 0, 0, -1, Turn.NONE,
+		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
+		ObjectID.AHOY_HARBOURWALL_CRUMBLY_2),
+
+	/** 2005 def 5441 "Unnamed", mesh 5340, intact in the live cache. */
+	CLASSIC_UNNAMED_5340_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{5340}, 0, 0, -1, Turn.NONE,
+		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
+		ObjectID.AHOY_HARBOURWALL_CRUMBLY_1),
+
+	/** 2005 def 904 "Dragon's head", mesh 2076, intact in the live cache. */
+	CLASSIC_DRAGON_S_HEAD_2076_WALL_DECORATION(Source.LIVE_CACHE, Placement.WALL_DECORATION, new int[]{2076}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.DRAGONMOUNTEDHEAD),
+
+	/** 2005 def 905 "Dragon's head", mesh 2076, intact in the live cache. */
+	CLASSIC_DRAGON_S_HEAD_2076_WALL_DECORATION_2(Source.LIVE_CACHE, Placement.WALL_DECORATION, new int[]{2076}, 0, 0, -1, Turn.NONE,
+		new short[]{61}, new short[]{926},
+		ObjectID.DRAGONMOUNTEDHEAD_RED, ObjectID.DRAGONMOUNTEDHEAD_RED_HEIGHT_OFFSET),
+
+	/** 2005 def 3570 "Plank", mesh 3637. */
+	CLASSIC_PLANK_3637_GROUND_DECORATION(Source.BUNDLE, Placement.GROUND_DECORATION, new int[]{3637}, 0, 0, -1, Turn.NONE,
+		new short[]{61}, new short[]{6449},
+		ObjectID.AGILITYARENA_PLANK, ObjectID.AGILITYARENA_PLANK_MIDDLE,
+		ObjectID.ROOFTOPS_ARDY_PLANK),
+
+	/** 2005 def 4370 "Shelf", mesh 4317, intact in the live cache. */
+	CLASSIC_SHELF_4317_WALL_DECORATION(Source.LIVE_CACHE, Placement.WALL_DECORATION, new int[]{4317}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.VIKING_SHELF_BUCKET),
+
+	/** 2005 def 2652 "Sinclair mansion drain", mesh 2027, intact in the live cache. */
+	CLASSIC_SINCLAIR_MANSION_DRAIN_2027_WALL_DECORATION(Source.LIVE_CACHE, Placement.WALL_DECORATION, new int[]{2027}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.MURDERDRAIN),
+
+	/** 2005 def 706 "Unnamed", mesh 2109. */
+	CLASSIC_UNNAMED_2109_WALL_DECORATION(Source.BUNDLE, Placement.WALL_DECORATION, new int[]{2109}, 0, 0, -1, Turn.NONE,
+		new short[]{}, new short[]{},
+		ObjectID.FLOORWEB);
 	// END GENERATED SCENERY
 
 	// BEGIN GENERATED SCENERY SETS
 	/** The generated furniture scenery. */
-	static final Set<RetroScenery> CLASSIC_FURNITURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_AN_EXPERIMENTAL_ANVIL_1251, CLASSIC_WORKBENCH_3462));
+	static final Set<RetroScenery> CLASSIC_FURNITURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BARREL_1460, CLASSIC_UNNAMED_4898));
 
 	/** The generated access scenery. */
 	static final Set<RetroScenery> CLASSIC_ACCESS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CART_TUNNEL_4887, CLASSIC_STAIRS_4878_2));
 
 	/** The generated nature scenery. */
-	static final Set<RetroScenery> CLASSIC_NATURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BANANA_TREE_1630, CLASSIC_WHEAT_1586));
+	static final Set<RetroScenery> CLASSIC_NATURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BANANA_TREE_1630, CLASSIC_TREE_STUMP_1695_4));
+
+	/** The generated walls scenery. */
+	static final Set<RetroScenery> CLASSIC_WALLS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CITY_GATE_1509_WALL, CLASSIC_UNNAMED_5340_WALL));
+
+	/** The generated decor scenery. */
+	static final Set<RetroScenery> CLASSIC_DECOR = Collections.unmodifiableSet(EnumSet.range(CLASSIC_DRAGON_S_HEAD_2076_WALL_DECORATION, CLASSIC_UNNAMED_2109_WALL_DECORATION));
 
 	// END GENERATED SCENERY SETS
 
@@ -1506,10 +1390,23 @@ enum RetroScenery
 		/** On a wall, placement types 4-8. */
 		WALL_DECORATION,
 		/** Standing on its tiles, placement types 10 and 11. */
-		GAME_OBJECT
+		GAME_OBJECT,
+		/**
+		 * A straight wall on a tile's edge, placement type 0 - a door, a gate, a stretch of fence.
+		 * Its corner pieces, types 1 to 3, are models of their own and stay as they are.
+		 */
+		WALL,
+		/** A wall across a tile's diagonal, placement type 9, which the client places as a game object. */
+		DIAGONAL_WALL,
+		/** Flat on the ground, placement type 22. */
+		GROUND_DECORATION
 	}
 
-	private static final Map<Integer, RetroScenery> BY_OBJECT_ID = new HashMap<>();
+	/**
+	 * Each object id's scenery, by placement: a door's straight model and its diagonal one are
+	 * different meshes, so one id can be claimed once per placement and no more.
+	 */
+	private static final Map<Integer, Map<Placement, RetroScenery>> BY_OBJECT_ID = new HashMap<>();
 
 	static
 	{
@@ -1517,7 +1414,8 @@ enum RetroScenery
 		{
 			for (int objectId : scenery.objectIds)
 			{
-				RetroScenery previous = BY_OBJECT_ID.put(objectId, scenery);
+				RetroScenery previous = BY_OBJECT_ID.computeIfAbsent(objectId, id -> new EnumMap<>(Placement.class))
+					.put(scenery.placement, scenery);
 				if (previous != null)
 				{
 					throw new IllegalStateException("Object " + objectId + " is claimed by both "
@@ -1659,7 +1557,15 @@ enum RetroScenery
 	/** The scenery a live object id stands for, or null. */
 	static RetroScenery forObject(int objectId)
 	{
-		return BY_OBJECT_ID.get(objectId);
+		Map<Placement, RetroScenery> placements = BY_OBJECT_ID.get(objectId);
+		return placements == null ? null : placements.values().iterator().next();
+	}
+
+	/** The scenery an object id is restored as when placed the given way, or null. */
+	static RetroScenery forObject(int objectId, Placement placement)
+	{
+		Map<Placement, RetroScenery> placements = BY_OBJECT_ID.get(objectId);
+		return placements == null ? null : placements.get(placement);
 	}
 
 	/**
@@ -1672,28 +1578,35 @@ enum RetroScenery
 	 */
 	static RetroScenery forObject(TileObject object)
 	{
-		RetroScenery scenery = forObject(object.getId());
-		if (scenery == null)
+		if (BY_OBJECT_ID.get(object.getId()) == null)
 		{
 			return null;
 		}
 
-		switch (scenery.placement)
+		if (object instanceof DecorativeObject)
 		{
-			case WALL_DECORATION:
-				return object instanceof DecorativeObject
-					&& RetroDecorController.isSupportedType(ObjectPlacement.type(((DecorativeObject) object).getConfig()))
-					? scenery : null;
-			case GAME_OBJECT:
-				if (!(object instanceof GameObject))
-				{
-					return null;
-				}
-				int type = ObjectPlacement.type(((GameObject) object).getConfig());
-				return type == ObjectPlacement.TYPE_CENTREPIECE || type == ObjectPlacement.TYPE_DIAGONAL_CENTREPIECE
-					? scenery : null;
-			default:
-				return null;
+			return RetroDecorController.isSupportedType(ObjectPlacement.type(((DecorativeObject) object).getConfig()))
+				? forObject(object.getId(), Placement.WALL_DECORATION) : null;
 		}
+		if (object instanceof WallObject)
+		{
+			return ObjectPlacement.type(((WallObject) object).getConfig()) == ObjectPlacement.TYPE_WALL
+				? forObject(object.getId(), Placement.WALL) : null;
+		}
+		if (object instanceof GroundObject)
+		{
+			return ObjectPlacement.type(((GroundObject) object).getConfig()) == ObjectPlacement.TYPE_GROUND_DECORATION
+				? forObject(object.getId(), Placement.GROUND_DECORATION) : null;
+		}
+		if (object instanceof GameObject)
+		{
+			int type = ObjectPlacement.type(((GameObject) object).getConfig());
+			if (type == ObjectPlacement.TYPE_CENTREPIECE || type == ObjectPlacement.TYPE_DIAGONAL_CENTREPIECE)
+			{
+				return forObject(object.getId(), Placement.GAME_OBJECT);
+			}
+			return type == ObjectPlacement.TYPE_DIAGONAL_WALL ? forObject(object.getId(), Placement.DIAGONAL_WALL) : null;
+		}
+		return null;
 	}
 }

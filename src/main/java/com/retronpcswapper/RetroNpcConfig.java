@@ -996,6 +996,30 @@ public interface RetroNpcConfig extends Config
 		return true;
 	}
 
+	@ConfigItem(
+		keyName = "swapClassicWalls",
+		name = "Doors, gates & walls",
+		description = "Doors, gates, railings and stretches of wall as 2005 drew them - the flat 2005 doors among them.",
+		section = scenerySection,
+		position = 12
+	)
+	default boolean swapClassicWalls()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapClassicDecor",
+		name = "Floor & wall decorations",
+		description = "Rugs, floor markings, signs, plaques, wall levers and the other flat decorations 2005 drew differently.",
+		section = scenerySection,
+		position = 13
+	)
+	default boolean swapClassicDecor()
+	{
+		return true;
+	}
+
 	@ConfigSection(
 			name = "Misc",
 			description = "Plugin-meta settings",

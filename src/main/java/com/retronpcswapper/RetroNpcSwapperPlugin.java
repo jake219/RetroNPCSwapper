@@ -87,6 +87,8 @@ import net.runelite.api.events.GameObjectDespawned;
 import net.runelite.api.events.GameObjectSpawned;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.events.GroundObjectDespawned;
+import net.runelite.api.events.GroundObjectSpawned;
 import net.runelite.api.events.GraphicChanged;
 import net.runelite.api.events.GraphicsObjectCreated;
 import net.runelite.api.events.InteractingChanged;
@@ -97,6 +99,8 @@ import net.runelite.api.events.NpcSpawned;
 import net.runelite.api.events.PlayerDespawned;
 import net.runelite.api.events.PostItemComposition;
 import net.runelite.api.events.VarbitChanged;
+import net.runelite.api.events.WallObjectDespawned;
+import net.runelite.api.events.WallObjectSpawned;
 import net.runelite.api.events.WorldChanged;
 import net.runelite.api.hooks.DrawCallbacks;
 import net.runelite.client.callback.ClientThread;
@@ -715,6 +719,30 @@ public class RetroNpcSwapperPlugin extends Plugin
 	public void onDecorativeObjectDespawned(DecorativeObjectDespawned event)
 	{
 		scenerySwapper.onDespawned(event.getDecorativeObject());
+	}
+
+	@Subscribe
+	public void onWallObjectSpawned(WallObjectSpawned event)
+	{
+		scenerySwapper.onSpawned(event.getWallObject());
+	}
+
+	@Subscribe
+	public void onWallObjectDespawned(WallObjectDespawned event)
+	{
+		scenerySwapper.onDespawned(event.getWallObject());
+	}
+
+	@Subscribe
+	public void onGroundObjectSpawned(GroundObjectSpawned event)
+	{
+		scenerySwapper.onSpawned(event.getGroundObject());
+	}
+
+	@Subscribe
+	public void onGroundObjectDespawned(GroundObjectDespawned event)
+	{
+		scenerySwapper.onDespawned(event.getGroundObject());
 	}
 
 	@Subscribe
@@ -1362,6 +1390,14 @@ public class RetroNpcSwapperPlugin extends Plugin
 		if (config.swapClassicNature())
 		{
 			wanted.addAll(RetroScenery.CLASSIC_NATURE);
+		}
+		if (config.swapClassicWalls())
+		{
+			wanted.addAll(RetroScenery.CLASSIC_WALLS);
+		}
+		if (config.swapClassicDecor())
+		{
+			wanted.addAll(RetroScenery.CLASSIC_DECOR);
 		}
 		// Disables the modern KQ legs from appearing when Kalphites are enabled
 		if (isCategoryEnabled(RetroNpcCategory.KALPHITES, config))

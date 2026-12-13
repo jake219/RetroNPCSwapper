@@ -31,6 +31,7 @@ package com.retronpcswapper;
 final class ObjectPlacement
 {
 	// Placement types, as the client numbers them
+	static final int TYPE_WALL = 0;
 	static final int TYPE_STRAIGHT = 4;
 	static final int TYPE_STRAIGHT_OFFSET = 5;
 	static final int TYPE_DIAGONAL_OFFSET = 6;
@@ -38,6 +39,8 @@ final class ObjectPlacement
 	static final int TYPE_DIAGONAL_BOTH = 8;
 	static final int TYPE_CENTREPIECE = 10;
 	static final int TYPE_DIAGONAL_CENTREPIECE = 11;
+	static final int TYPE_DIAGONAL_WALL = 9;
+	static final int TYPE_GROUND_DECORATION = 22;
 
 	/** Jagex angle units in the eighth turn a diagonal placement adds. */
 	static final int EIGHTH_TURN = 256;

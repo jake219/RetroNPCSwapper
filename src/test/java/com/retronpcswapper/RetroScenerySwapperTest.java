@@ -104,7 +104,8 @@ public class RetroScenerySwapperTest
 	@Test
 	public void testOtherDecorationsAreLeftAlone()
 	{
-		assertFalse(RetroScenerySwapper.shouldHide(decoration(ObjectID.WITCHESWALLCHART + 1, config(4, 0)), ALL));
+		// Not the chart's neighbouring id: that is the plaque, which the generated scenery restores
+		assertFalse(RetroScenerySwapper.shouldHide(decoration(ObjectID.GNOME_WELL, config(4, 0)), ALL));
 	}
 
 	/** Every wall decoration placement is handled now, the diagonal ones included. */
