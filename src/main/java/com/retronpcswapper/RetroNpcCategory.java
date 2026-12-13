@@ -115,7 +115,10 @@ public enum RetroNpcCategory
 	MOUNTAIN_GOATS(RetroNpcConfig::swapMountainGoats, Geometry.CACHE, Trait.ID_ONLY),
 	KITTENS(RetroNpcConfig::swapKittens, Geometry.CACHE, Trait.ID_ONLY),
 	// Live keeps the troll kit at its 2005 ids but redrew five of its parts in place
-	TROLLS(RetroNpcConfig::swapTrolls, Geometry.BUNDLE_ONLY, Trait.ID_ONLY);
+	TROLLS(RetroNpcConfig::swapTrolls, Geometry.BUNDLE_ONLY, Trait.ID_ONLY),
+	// Every other human a Feb-2005 definition still describes, from retro-humans.json. Human kit is
+	// the guards' case: live re-bound the parts and edited many of them, so kit and clips are bundled
+	HUMANS(RetroNpcConfig::swapHumans, Geometry.BUNDLE_ONLY, Trait.ID_ONLY);
 
 	/** Where a category's 2005 geometry and clips come from. */
 	enum Geometry

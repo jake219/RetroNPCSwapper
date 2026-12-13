@@ -124,6 +124,30 @@ public class RetroAssetGenerator
 	static final int[] GOBLIN_CHAT_EMOTES = {
 		AnimationID.CHATGOBLIN1, AnimationID.CHATGOBLIN2, AnimationID.CHATGOBLIN3, AnimationID.CHATGOBLIN4};
 
+	/**
+	 * Every Feb-2005 part a human in retro-humans.json wears. HumanMappingGenerator writes that file;
+	 * {@code RetroHumansTest} fails when a part it names is missing here, so regenerate both together.
+	 */
+	static final int[] HUMAN_PARTS = {
+		150, 151, 152, 156, 157, 159, 160, 162, 163, 164, 165, 167, 168, 169, 170, 173, 174, 176, 179,
+		181, 182, 183, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 196, 198, 199, 201, 202, 203,
+		206, 207, 208, 210, 211, 212, 213, 214, 215, 217, 218, 219, 220, 221, 223, 225, 226, 227, 230,
+		231, 232, 233, 235, 236, 238, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253,
+		254, 256, 257, 258, 259, 260, 261, 262, 263, 265, 267, 268, 269, 271, 273, 274, 275, 276, 277,
+		278, 279, 280, 281, 282, 283, 284, 286, 287, 288, 290, 291, 292, 293, 294, 295, 296, 297, 298,
+		299, 301, 302, 303, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 317, 318, 319, 320,
+		321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 332, 339, 341, 343, 346, 347, 348, 351, 352,
+		353, 354, 356, 358, 360, 361, 363, 364, 368, 370, 374, 376, 377, 378, 379, 382, 383, 384, 387,
+		388, 390, 391, 393, 396, 398, 399, 401, 404, 405, 408, 412, 414, 417, 418, 419, 421, 422, 426,
+		428, 429, 430, 431, 432, 433, 435, 436, 437, 438, 440, 444, 445, 446, 447, 453, 454, 456, 457,
+		462, 465, 466, 467, 468, 469, 470, 471, 473, 474, 475, 478, 479, 480, 481, 482, 483, 484, 486,
+		490, 491, 495, 496, 499, 501, 502, 509, 510, 517, 518, 519, 520, 521, 523, 526, 529, 533, 534,
+		536, 539, 540, 541, 542, 544, 546, 550, 552, 553, 554, 555, 561, 562, 563, 565, 566, 567, 730,
+		1808, 3189, 3190, 3191, 3193, 3329, 3330, 3378, 3379, 3381, 3599, 3615, 3675, 3706, 3707, 3708,
+		3780, 3873, 3877, 4014, 4016, 4017, 4018, 4019, 4020, 4022, 4023, 4024, 4025, 4218, 4219, 4220,
+		4221, 4222, 4226, 4235, 4236, 4391, 4843, 4844, 5114, 5209, 5216, 5219, 5225, 5226, 5227, 5228,
+		5398};
+
 	private static final int[] MUMMY_CLIPS = {
 		AnimationID.DESERTTREASURE_MUMMY_WALK, AnimationID.DESERTTREASURE_MUMMY_ATTACK,
 		AnimationID.DESERTTREASURE_MUMMY_BLOCK, AnimationID.DESERTTREASURE_MUMMY_READY,
@@ -277,6 +301,21 @@ public class RetroAssetGenerator
 				393, 394, 395, 396, 397, 398, 399,
 				400, 401, 402, 403, 404,
 				422, 423, 424}),
+		// Every other human a Feb-2005 definition still describes - townsfolk, monks, knights, pirates,
+		// shopkeepers - drawn by HumanMappingGenerator from both caches into retro-humans.json. The
+		// guards' reason holds for all of them: the kit was re-bound onto live framemap 0 and much of
+		// it edited, so parts and clips are both Feb-2005. A human's combat follows what it holds, so
+		// every weapon family is bundled whole: 386-392 sword, 393-399 axe, 400-404 blunt, 422-424
+		// unarmed, 426 bow, 428-431 spear, 435-440 halberd, 711 and 716-718 casting, 1156 shield block
+		new Spec("Humans", Source.RETRO, Source.RETRO, HUMAN_PARTS,
+			new int[]{808, 813, 819, 836, 1156,
+				386, 387, 388, 389, 390, 391, 392,
+				393, 394, 395, 396, 397, 398, 399,
+				400, 401, 402, 403, 404,
+				422, 423, 424, 426,
+				428, 429, 430, 431,
+				435, 436, 437, 438, 439, 440,
+				711, 716, 717, 718}),
 		new Spec("Skeleton mages", Source.RETRO, Source.RETRO,
 			new int[]{209, 251, 292, 170, 256, 325},
 			new int[]{808, 819, 836, 711, 422, 423, 424,

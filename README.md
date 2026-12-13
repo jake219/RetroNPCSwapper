@@ -61,6 +61,7 @@ Also in **NPC Toggles**, gated behind *Use Converted 2005 Assets*:
 - **Dark Wizards**
 - **Cave Bugs**
 - **Trolls** — mountain, thrower and ice trolls, the troll generals and spectators, and the troll families
+- **Other Humans** — about 1,100 townsfolk, monks, knights, pirates, shopkeepers and other humans, each drawn as the Feb-2005 definition it still matches, in 2005 kit with 2005 animations
 - **Chatheads** — Swaps chatheads for NPCs with dialogue. Follows each NPC's own toggle.
 
 Under **Scenery**:

@@ -390,6 +390,20 @@ public class RetroNpcSwapperPlugin extends Plugin
 			RetroNpcMapping.load(entries);
 			log.info("Loaded {} retro NPC mappings", entries.size());
 		}
+
+		try (InputStream in = RetroNpcSwapperPlugin.class.getResourceAsStream("retro-humans.json"))
+		{
+			if (in == null)
+			{
+				throw new IOException("retro-humans.json resource is missing");
+			}
+
+			List<RetroHumanEntry> humans = gson.fromJson(
+				new InputStreamReader(in, StandardCharsets.UTF_8),
+				new TypeToken<List<RetroHumanEntry>>() {}.getType());
+			RetroNpcMapping.loadHumans(humans);
+			log.debug("Loaded {} retro human definitions", humans == null ? 0 : humans.size());
+		}
 	}
 
 	@Provides

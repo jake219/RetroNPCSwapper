@@ -4769,6 +4769,7 @@ public class RetroNpcCategoryTest
 		assertTrue("swapMountainGoats must default to true", config.swapMountainGoats());
 		assertTrue("swapKittens must default to true", config.swapKittens());
 		assertTrue("swapTrolls must default to true", config.swapTrolls());
+		assertTrue("swapHumans must default to true", config.swapHumans());
 		assertEquals("werewolfMode must default to All", WerewolfMode.ALL, config.werewolfMode());
 		assertEquals("frostDragons must default to Variant 1", FrostDragonLook.VARIANT_1, config.frostDragons());
 		assertTrue("swapLavaDragons must default to true", config.swapLavaDragons());

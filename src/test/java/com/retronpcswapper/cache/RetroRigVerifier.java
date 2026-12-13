@@ -1024,7 +1024,7 @@ public class RetroRigVerifier
 		}
 	}
 
-	private static ModelDefinition decodeRetroModel(RetroCacheReader retro, int modelId)
+	static ModelDefinition decodeRetroModel(RetroCacheReader retro, int modelId)
 	{
 		try
 		{

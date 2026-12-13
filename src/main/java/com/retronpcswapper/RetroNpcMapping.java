@@ -3730,6 +3730,51 @@ public class RetroNpcMapping
 		.build();
 
 	/**
+	 * Registers the humans from the bundled retro-humans.json, each its Feb-2005 definition part for
+	 * part. Runs after {@link #load}, and never over an id that already resolves, so every hand-built
+	 * human above keeps its own archetype.
+	 */
+	public static void loadHumans(List<RetroHumanEntry> entries)
+	{
+		if (entries == null)
+		{
+			return;
+		}
+
+		for (RetroHumanEntry entry : entries)
+		{
+			RetroNpcData data = human(entry);
+			for (int id : entry.getNpcIds())
+			{
+				if (!ID_MAPPINGS.containsKey(id) && !EXCLUDED_IDS.contains(id))
+				{
+					ID_MAPPINGS.put(id, data);
+				}
+			}
+		}
+	}
+
+	// The server sends a human's combat as the same sequence ids 2005 used - punches, kicks and each
+	// weapon's family - and the bundle holds the 2005 frames under every one of them, so nothing but
+	// the pose needs choosing here.
+	static RetroNpcData human(RetroHumanEntry entry)
+	{
+		RetroNpcData.Builder builder = RetroNpcData.builder()
+			.category(RetroNpcCategory.HUMANS)
+			.retroModelIds(entry.getModelIds())
+			.idleAnimationId(entry.getIdleAnim() != -1 ? entry.getIdleAnim() : AnimationID.HUMAN_READY)
+			.walkAnimationId(entry.getWalkAnim() != -1 ? entry.getWalkAnim() : AnimationID.HUMAN_WALK_F)
+			.deathAnimationId(AnimationID.HUMAN_DEATH)
+			.scaleXZ(entry.getScaleXZ())
+			.scaleY(entry.getScaleY());
+		if (entry.getOriginalColors() != null && entry.getOriginalColors().length > 0)
+		{
+			builder.recolors(entry.getOriginalColors(), entry.getReplacementColors());
+		}
+		return builder.build();
+	}
+
+	/**
 	 * Populates mappings from the bundled npc-mappings.json entries (generated
 	 * from the 2005 cache by the dev-only NpcMappingGenerator tool), while
 	 * preserving explicit static archetype overrides and modern OSRS ID mappings.
@@ -5172,6 +5217,12 @@ public class RetroNpcMapping
 			.chathead(entry.getChatheadModelIds())
 			.chatheadKeyBase(category == RetroNpcCategory.GOBLINS ? RetroAssetBundle.GOBLIN_CHATHEAD_KEY_BASE : 0)
 			.build();
+	}
+
+	/** True for an NPC that must never be swapped, by id or by name. */
+	public static boolean isExcluded(int npcId)
+	{
+		return EXCLUDED_IDS.contains(npcId);
 	}
 
 	public static RetroNpcData get(int npcId, String npcName)

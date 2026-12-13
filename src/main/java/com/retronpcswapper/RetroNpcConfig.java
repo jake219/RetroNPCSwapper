@@ -719,6 +719,20 @@ public interface RetroNpcConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "swapHumans",
+		name = "Other Humans",
+		description = "<html><body style='width:170px'>Swap townsfolk, monks, knights, pirates, shopkeepers "
+			+ "and the other humans a 2005 definition still describes to their 2005 kit and animations.<br><br>"
+			+ "Needs <b>Use Converted 2005 Assets</b>, which is on by default.</body></html>",
+		section = npcTogglesSection,
+		position = 45
+	)
+	default boolean swapHumans()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 			keyName = "swapChatheads",
 			name = "Chatheads",
 			description = "<html><body style='width:170px'>Show a swapped NPC's 2004/2005 dialogue head in "
@@ -727,7 +741,7 @@ public interface RetroNpcConfig extends Config
 					+ "others.<br><br>Follows each NPC's own toggle, and needs <b>Use Converted 2005 Assets</b>, "
 					+ "which is on by default.</body></html>",
 			section = npcTogglesSection,
-			position = 45
+			position = 46
 	)
 	default boolean swapChatheads()
 	{
