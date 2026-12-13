@@ -113,7 +113,9 @@ public enum RetroNpcCategory
 	PENGUINS(RetroNpcConfig::swapPenguins, Geometry.CACHE, Trait.ID_ONLY),
 	// The 2005 goats are the sheep's surviving body and legs with their own head, on the sheep clips
 	MOUNTAIN_GOATS(RetroNpcConfig::swapMountainGoats, Geometry.CACHE, Trait.ID_ONLY),
-	KITTENS(RetroNpcConfig::swapKittens, Geometry.CACHE, Trait.ID_ONLY);
+	KITTENS(RetroNpcConfig::swapKittens, Geometry.CACHE, Trait.ID_ONLY),
+	// Live keeps the troll kit at its 2005 ids but redrew five of its parts in place
+	TROLLS(RetroNpcConfig::swapTrolls, Geometry.BUNDLE_ONLY, Trait.ID_ONLY);
 
 	/** Where a category's 2005 geometry and clips come from. */
 	enum Geometry

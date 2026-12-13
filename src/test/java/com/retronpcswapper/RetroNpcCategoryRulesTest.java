@@ -57,7 +57,7 @@ public class RetroNpcCategoryRulesTest
 		RetroNpcConfig::swapDarkBeasts, RetroNpcConfig::swapDarkWizards, RetroNpcConfig::swapBats,
 		RetroNpcConfig::swapOomlieBirds, RetroNpcConfig::swapOgres, RetroNpcConfig::swapSkavids,
 		RetroNpcConfig::swapRats, RetroNpcConfig::swapPenguins, RetroNpcConfig::swapMountainGoats,
-		RetroNpcConfig::swapKittens);
+		RetroNpcConfig::swapKittens, RetroNpcConfig::swapTrolls);
 
 	/** Every toggle stubbed on: a bare mock answers false, and a null era reads as not Modern. */
 	private static RetroNpcConfig allOn()
@@ -153,6 +153,7 @@ public class RetroNpcCategoryRulesTest
 		assertOwns(RetroNpcConfig::swapPenguins, PENGUINS);
 		assertOwns(RetroNpcConfig::swapMountainGoats, MOUNTAIN_GOATS);
 		assertOwns(RetroNpcConfig::swapKittens, KITTENS);
+		assertOwns(RetroNpcConfig::swapTrolls, TROLLS);
 	}
 
 	@Test
@@ -197,13 +198,15 @@ public class RetroNpcCategoryRulesTest
 			ADULT_DRAGONS, BABY_DRAGONS, LESSER_DEMONS, GREATER_DEMONS, BLACK_DEMONS, IMPS,
 			FIRE_GIANTS, ICE_GIANTS, MOSS_GIANTS, CYCLOPS, GUARDS, SKELETON_MAGES, COWS, SCORPIONS,
 			ELVES, KALPHITES, ROUND_TABLE, VARROCK, BARBARIANS, SHEEP, UNICORNS, CAVE_GOBLINS,
-			MISC_BIRD_DUCKS, CANIFIS_CITIZENS, FROST_DRAGONS, LAVA_DRAGONS, CHOMPY_BIRDS, DARK_WIZARDS, CAVE_BUGS);
+			MISC_BIRD_DUCKS, CANIFIS_CITIZENS, FROST_DRAGONS, LAVA_DRAGONS, CHOMPY_BIRDS, DARK_WIZARDS, CAVE_BUGS,
+			TROLLS);
 	}
 	private static final Set<RetroNpcCategory> BUNDLE_ONLY = EnumSet.of(
 		ADULT_DRAGONS, BABY_DRAGONS, LESSER_DEMONS, GREATER_DEMONS, BLACK_DEMONS, IMPS,
 		FIRE_GIANTS, ICE_GIANTS, MOSS_GIANTS, CYCLOPS, GUARDS, SKELETON_MAGES, COWS, SCORPIONS,
 		ELVES, KALPHITES, ROUND_TABLE, VARROCK, BARBARIANS, SHEEP, UNICORNS, CAVE_GOBLINS,
-		MISC_BIRD_DUCKS, CANIFIS_CITIZENS, FROST_DRAGONS, LAVA_DRAGONS, CHOMPY_BIRDS, DARK_WIZARDS, CAVE_BUGS);
+		MISC_BIRD_DUCKS, CANIFIS_CITIZENS, FROST_DRAGONS, LAVA_DRAGONS, CHOMPY_BIRDS, DARK_WIZARDS, CAVE_BUGS,
+		TROLLS);
 
 	@Test
 	public void testTheCategoriesOnlyTheBundleCanDraw()
@@ -245,7 +248,7 @@ public class RetroNpcCategoryRulesTest
 
 			RAMS, BATS, SMALL_BATS, OOMLIE_BIRDS, UNICOWS, JUBSTERS,
 
-			OGRES, SKAVIDS, RATS, PENGUINS, MOUNTAIN_GOATS, KITTENS);
+			OGRES, SKAVIDS, RATS, PENGUINS, MOUNTAIN_GOATS, KITTENS, TROLLS);
 
 		for (RetroNpcCategory category : RetroNpcCategory.values())
 		{

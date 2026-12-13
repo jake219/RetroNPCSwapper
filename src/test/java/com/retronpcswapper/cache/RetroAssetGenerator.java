@@ -217,6 +217,14 @@ public class RetroAssetGenerator
 		Spec.keyed("Cave goblins", RetroAssetBundle.NOV_HUMAN_KEY_BASE, Source.RETRO_NOV, Source.RETRO_NOV,
 			new int[]{5781, 5782, 5783, 5784, 6933, 6934, 6935, 6936, 6937, 6938, 6939, 6940, 6941, 6942, 6943},
 			new int[]{1783, 1784, 1785, 1786, 1787, 2118, 2119, 2120, 2121, 2123, 2124}),
+		// The Nov-2005 troll kit. Live redrew torsos 3758/3759, 3763 and the ice trolls' 4943, 4944,
+		// 4949 and 6239 at their own ids, so the whole kit is bundled to draw them together. Clips stay
+		// LIVE: every troll sequence still drives framemap 461 and reaches every group the kit binds.
+		// 4941, 4949 and 6239 leave a few vertices on 255, which bindStrayVertices takes care of.
+		new Spec("Trolls", Source.RETRO_NOV, Source.LIVE,
+			new int[]{3753, 3754, 3755, 3756, 3757, 3758, 3759, 3760, 3762, 3763, 3765, 3766, 3768, 3769,
+				3770, 3774, 4941, 4942, 4943, 4944, 4945, 4948, 4949, 6239},
+			new int[]{283, 284, 285, 286, 287, 925, 926, 927, 1139, 1140, 1141, 1142, 1158, 1159, 1476, 1488}),
 		// The Thing's Dec-2006 kit; live replaced both meshes at the same ids. Clips stay LIVE:
 		// their frames are the 2006 ones, and live framemap 347 only adds groups the kit lacks
 		new Spec("The Thing", Source.RETRO_2006, Source.LIVE, new int[]{14084, 14085},

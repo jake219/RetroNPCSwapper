@@ -705,6 +705,20 @@ public interface RetroNpcConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "swapTrolls",
+		name = "Trolls",
+		description = "<html><body style='width:170px'>Swap mountain, thrower and ice trolls, the troll "
+			+ "generals and spectators, and the troll families to their 2005 retro models.<br><br>Needs "
+			+ "<b>Use Converted 2005 Assets</b>, which is on by default.</body></html>",
+		section = npcTogglesSection,
+		position = 44
+	)
+	default boolean swapTrolls()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 			keyName = "swapChatheads",
 			name = "Chatheads",
 			description = "<html><body style='width:170px'>Show a swapped NPC's 2004/2005 dialogue head in "
@@ -713,7 +727,7 @@ public interface RetroNpcConfig extends Config
 					+ "others.<br><br>Follows each NPC's own toggle, and needs <b>Use Converted 2005 Assets</b>, "
 					+ "which is on by default.</body></html>",
 			section = npcTogglesSection,
-			position = 44
+			position = 45
 	)
 	default boolean swapChatheads()
 	{

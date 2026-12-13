@@ -40,7 +40,10 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 import static org.junit.Assume.assumeTrue;
 
-/** The ogres, skavids, rats, penguins, mountain goats and kittens: 2005 defs whose meshes survive in live. */
+/**
+ * The ogres, skavids, rats, penguins, mountain goats and kittens, whose 2005 meshes survive in live,
+ * and the Nov-2005 trolls, whose kit is bundled.
+ */
 public class RetroOgresAndAnimalsCacheTest
 {
 	private static final File FEB_DIR = new File("retrocache/2005cache");
@@ -75,6 +78,35 @@ public class RetroOgresAndAnimalsCacheTest
 		{766, "Kitten", RetroNpcMapping.KITTEN_BLUE_GREY}};
 
 	private static final Object[][] NOV_DEFINITIONS = {
+		{1101, "Thrower Troll", RetroNpcMapping.THROWER_TROLL_1},
+		{1102, "Thrower Troll", RetroNpcMapping.THROWER_TROLL_2},
+		{1103, "Thrower Troll", RetroNpcMapping.THROWER_TROLL_3},
+		{1104, "Thrower Troll", RetroNpcMapping.THROWER_TROLL_4},
+		{1105, "Thrower Troll", RetroNpcMapping.THROWER_TROLL_5},
+		{1106, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_1},
+		{1107, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_2},
+		{1108, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_3},
+		{1109, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_4},
+		{1110, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_5},
+		{1111, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_6},
+		{1112, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_7},
+		{1138, "Mountain Troll", RetroNpcMapping.MOUNTAIN_TROLL_8},
+		{1115, "Troll General", RetroNpcMapping.TROLL_GENERAL_1},
+		{1116, "Troll General", RetroNpcMapping.TROLL_GENERAL_2},
+		{1117, "Troll General", RetroNpcMapping.TROLL_GENERAL_3},
+		{1118, "Troll Spectator", RetroNpcMapping.MOUNTAIN_TROLL_1},
+		{1560, "Ice Troll", RetroNpcMapping.ICE_TROLL_1},
+		{1561, "Ice Troll", RetroNpcMapping.ICE_TROLL_2},
+		{1562, "Ice Troll", RetroNpcMapping.ICE_TROLL_3},
+		{1563, "Ice Troll", RetroNpcMapping.ICE_TROLL_4},
+		{1564, "Ice Troll", RetroNpcMapping.ICE_TROLL_5},
+		{1565, "Ice Troll", RetroNpcMapping.ICE_TROLL_6},
+		{1566, "Ice Troll", RetroNpcMapping.ICE_TROLL_7},
+		{1935, "Ice troll", RetroNpcMapping.ICE_TROLL_GUARD},
+		{1933, "Troll child", RetroNpcMapping.TROLL_CHILD},
+		{1934, "Troll child", RetroNpcMapping.TROLL_CHILD_CRYING},
+		{1948, "Troll father", RetroNpcMapping.TROLL_FATHER},
+		{1950, "Troll mother", RetroNpcMapping.TROLL_MOTHER},
 		{1819, "Mountain Goat", RetroNpcMapping.MOUNTAIN_GOAT_BILLY},
 		{1820, "Mountain Goat", RetroNpcMapping.MOUNTAIN_GOAT_CAMP},
 		{224, "Dungeon rat", RetroNpcMapping.GIANT_RAT_GRAY.withScale(64, 64)}};

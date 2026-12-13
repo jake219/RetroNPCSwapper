@@ -1819,6 +1819,32 @@ public class RetroNpcCategoryTest
 		assertFalse(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.KITTENS));
 	}
 
+	/** The Nov-2005 troll kit, from the bundle: live redrew five of its parts at their own ids. */
+	@Test
+	public void testTrolls()
+	{
+		assertSame(RetroNpcMapping.MOUNTAIN_TROLL_2, RetroNpcMapping.get(NpcID.DEATH_TROLL_MELEE2, "Mountain troll"));
+		assertSame(RetroNpcMapping.MOUNTAIN_TROLL_2, RetroNpcMapping.get(NpcID.TROLL_SPECTATOR2, "Troll spectator"));
+		assertSame(RetroNpcMapping.THROWER_TROLL_4, RetroNpcMapping.get(NpcID.TROLL_THROWER4, "Thrower troll"));
+		assertSame(RetroNpcMapping.TROLL_GENERAL_1, RetroNpcMapping.get(NpcID.TROLL_GENERAL, "Troll general"));
+		assertSame(RetroNpcMapping.ICE_TROLL_MALE, RetroNpcMapping.get(NpcID.FRIS_TROLLM_PC, "Ice troll male"));
+		assertNull("matched by id only", RetroNpcMapping.get(0, "Mountain troll"));
+
+		RetroNpcData general = RetroNpcMapping.TROLL_GENERAL_1;
+		assertEquals(RetroNpcCategory.TROLLS, general.getCategory());
+		assertArrayEquals(new int[]{3753, 3759, 3756, 3768, 3770, 3760, 3757, 3774}, general.getRetroModelIds());
+		assertEquals(200, general.getScaleXZ());
+		assertEquals(AnimationID.TROLL_READY_SWORD_SHIELD, general.getIdleAnimationId());
+		assertEquals(AnimationID.TROLL_WALK_SWORD_SHIELD, general.getWalkAnimationId());
+		assertEquals(AnimationID.TROLL_ATTACK, general.getAttackAnimationId());
+		assertEquals(AnimationID.TROLL_DEATH, general.getDeathAnimationId());
+		assertArrayEquals(new short[]{61, 21570, 10355, 926}, general.getOriginalColors());
+		assertArrayEquals(new short[]{7465, 6439, 7626, 7704}, general.getReplacementColors());
+		assertEquals(AnimationID.TROLLROMANCE_CRY_LOOP, RetroNpcMapping.TROLL_CHILD_CRYING.getIdleAnimationId());
+
+		assertTrue(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.TROLLS));
+	}
+
 	@Test
 	public void testUnicorns()
 	{
@@ -4742,6 +4768,7 @@ public class RetroNpcCategoryTest
 		assertTrue("swapPenguins must default to true", config.swapPenguins());
 		assertTrue("swapMountainGoats must default to true", config.swapMountainGoats());
 		assertTrue("swapKittens must default to true", config.swapKittens());
+		assertTrue("swapTrolls must default to true", config.swapTrolls());
 		assertEquals("werewolfMode must default to All", WerewolfMode.ALL, config.werewolfMode());
 		assertEquals("frostDragons must default to Variant 1", FrostDragonLook.VARIANT_1, config.frostDragons());
 		assertTrue("swapLavaDragons must default to true", config.swapLavaDragons());

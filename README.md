@@ -60,6 +60,7 @@ Also in **NPC Toggles**, gated behind *Use Converted 2005 Assets*:
 - **Chompy Birds** — Chompy Birds, Jubbly birds, and the Jubster
 - **Dark Wizards**
 - **Cave Bugs**
+- **Trolls** — mountain, thrower and ice trolls, the troll generals and spectators, and the troll families
 - **Chatheads** — Swaps chatheads for NPCs with dialogue. Follows each NPC's own toggle.
 
 Under **Scenery**:

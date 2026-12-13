@@ -2458,6 +2458,157 @@ public class RetroNpcMapping
 	/** Def 766. */
 	public static final RetroNpcData KITTEN_BLUE_GREY = kitten(new short[]{61, 16}, new short[]{-22361, 10304});
 
+	// The trolls are the Nov-2005 kit: a head (3753/3754, or 4941/4942 for the ice trolls), a torso,
+	// legs, a lower body and any weapon, shield or helm, over recolors of 61 skin and 21570 hide. Live
+	// still names the same parts at the same ids with the same recolors, but redrew torsos 3758/3759,
+	// 3763 and the ice trolls' 4943/4944/4949 and 6239 in place, so the kit comes from the bundle.
+	// The clips stay live: sequences 283-287, 925-927, 1139-1142, 1158, 1159, 1476 and 1488 all drive
+	// framemap 461 and reach every group the 2005 parts are bound to.
+	private static RetroNpcData troll(int idle, int walk, int scale, int[] kit, short[] find, short[] replace)
+	{
+		return RetroNpcData.builder()
+			.category(RetroNpcCategory.TROLLS)
+			.retroModelIds(kit)
+			.idleAnimationId(idle)
+			.walkAnimationId(walk)
+			.attackAnimationId(AnimationID.TROLL_ATTACK)
+			.defendAnimationId(AnimationID.TROLL_BLOCK)
+			.deathAnimationId(AnimationID.TROLL_DEATH)
+			.scaleXZ(scale)
+			.scaleY(scale)
+			.recolors(find, replace)
+			.build();
+	}
+
+	/** Nov-2005 defs 1101 and 1130. */
+	public static final RetroNpcData THROWER_TROLL_1 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 112,
+		new int[]{3753, 3758, 3755, 3765},
+		new short[]{61, 21570}, new short[]{7469, 6439});
+	/** Nov-2005 defs 1102 and 1131. */
+	public static final RetroNpcData THROWER_TROLL_2 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 128,
+		new int[]{3753, 3759, 3755, 3765},
+		new short[]{61, 21570}, new short[]{7465, 6439});
+	/** Nov-2005 defs 1103 and 1132. */
+	public static final RetroNpcData THROWER_TROLL_3 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 108,
+		new int[]{3753, 3758, 3756, 3765},
+		new short[]{61, 21570}, new short[]{8363, 7465});
+	/** Nov-2005 defs 1104 and 1133. */
+	public static final RetroNpcData THROWER_TROLL_4 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 122,
+		new int[]{3754, 3758, 3755, 3765},
+		new short[]{61, 21570}, new short[]{7469, 6439});
+	/** Nov-2005 defs 1105 and 1134. */
+	public static final RetroNpcData THROWER_TROLL_5 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 120,
+		new int[]{3753, 3759, 3755, 3765},
+		new short[]{61, 21570}, new short[]{7465, 6439});
+	/** Nov-2005 defs 1106 and spectator 1118. */
+	public static final RetroNpcData MOUNTAIN_TROLL_1 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{3753, 3758, 3756, 3762},
+		new short[]{61, 21570, 10355}, new short[]{7465, 6439, 7626});
+	/** Nov-2005 defs 1107 and spectator 1119. */
+	public static final RetroNpcData MOUNTAIN_TROLL_2 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 128,
+		new int[]{3753, 3759, 3755, 3763},
+		new short[]{61, 21570, 6430}, new short[]{8363, 7465, 5409});
+	/** Nov-2005 defs 1108 and spectator 1120, shielded. */
+	public static final RetroNpcData MOUNTAIN_TROLL_3 = troll(AnimationID.TROLL_READY_SHIELD, AnimationID.TROLL_WALK_SHIELD, 139,
+		new int[]{3753, 3758, 3756, 3762, 3766},
+		new short[]{61, 21570, 10355}, new short[]{8478, 7580, 7632});
+	/** Nov-2005 defs 1109 and spectator 1121. */
+	public static final RetroNpcData MOUNTAIN_TROLL_4 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{3753, 3758, 3755, 3763},
+		new short[]{61, 21570, 6430}, new short[]{6435, 4510, 5404});
+	/** Nov-2005 defs 1110 and spectator 1122, shielded. */
+	public static final RetroNpcData MOUNTAIN_TROLL_5 = troll(AnimationID.TROLL_READY_SHIELD, AnimationID.TROLL_WALK_SHIELD, 138,
+		new int[]{3753, 3759, 3756, 3762, 3766},
+		new short[]{61, 10355, 10355}, new short[]{8367, 10578, 7768});
+	/** Nov-2005 defs 1111 and spectator 1123. */
+	public static final RetroNpcData MOUNTAIN_TROLL_6 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 125,
+		new int[]{3754, 3758, 3755, 3763},
+		new short[]{61, 21570}, new short[]{7585, 5660});
+	/** Nov-2005 defs 1112 and spectator 1124. */
+	public static final RetroNpcData MOUNTAIN_TROLL_7 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{3753, 3759, 3755, 3762},
+		new short[]{61, 21570, 10355}, new short[]{7465, 6439, 8664});
+	/** Nov-2005 def 1138. */
+	public static final RetroNpcData MOUNTAIN_TROLL_8 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 136,
+		new int[]{3753, 3759, 3755, 3769},
+		new short[]{61, 21570, 10355}, new short[]{7465, 6439, 8664});
+	/** Nov-2005 def 1115. */
+	public static final RetroNpcData TROLL_GENERAL_1 = troll(AnimationID.TROLL_READY_SWORD_SHIELD, AnimationID.TROLL_WALK_SWORD_SHIELD, 200,
+		new int[]{3753, 3759, 3756, 3768, 3770, 3760, 3757, 3774},
+		new short[]{61, 21570, 10355, 926}, new short[]{7465, 6439, 7626, 7704});
+	/** Nov-2005 def 1116. */
+	public static final RetroNpcData TROLL_GENERAL_2 = troll(AnimationID.TROLL_READY_SHIELD, AnimationID.TROLL_WALK_SHIELD, 200,
+		new int[]{3754, 3759, 3756, 3769, 3770, 3760, 3757, 3774},
+		new short[]{61, 10355, 21570, 926}, new short[]{8367, 10578, 7469, 7704});
+	/** Nov-2005 def 1117. */
+	public static final RetroNpcData TROLL_GENERAL_3 = troll(AnimationID.TROLL_READY_SHIELD, AnimationID.TROLL_WALK_SHIELD, 200,
+		new int[]{3753, 3759, 3755, 3769, 3770, 3760, 3757, 3774},
+		new short[]{61, 21570, 6430, 926}, new short[]{6435, 4510, 5404, 7704});
+	/** Nov-2005 defs 1560 and 1936. */
+	public static final RetroNpcData ICE_TROLL_1 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{4942, 4943, 3756, 3762},
+		new short[]{61, 21570}, new short[]{-22405, -22415});
+	/** Nov-2005 defs 1561 and 1937. */
+	public static final RetroNpcData ICE_TROLL_2 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 128,
+		new int[]{3753, 3759, 3755, 4949},
+		new short[]{61, 21570, 6430}, new short[]{-27545, -25508, 127});
+	/** Nov-2005 defs 1562 and 1938, shielded. */
+	public static final RetroNpcData ICE_TROLL_3 = troll(AnimationID.TROLL_READY_SHIELD, AnimationID.TROLL_WALK_SHIELD, 139,
+		new int[]{4942, 3758, 3756, 3762, 4948},
+		new short[]{61, 21570}, new short[]{-22431, -22316});
+	/** Nov-2005 defs 1563 and 1939. */
+	public static final RetroNpcData ICE_TROLL_4 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{4942, 4943, 3755, 3763},
+		new short[]{61, 21570, 6430}, new short[]{-22450, -22458, 127});
+	/** Nov-2005 defs 1564 and 1940, shielded. */
+	public static final RetroNpcData ICE_TROLL_5 = troll(AnimationID.TROLL_READY_SHIELD, AnimationID.TROLL_WALK_SHIELD, 138,
+		new int[]{4942, 4943, 3756, 3762, 4948},
+		new short[]{61, 21570}, new short[]{-32671, -32684});
+	/** Nov-2005 defs 1565 and 1941. */
+	public static final RetroNpcData ICE_TROLL_6 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 125,
+		new int[]{3754, 3758, 3755, 4949},
+		new short[]{61, 21570, 6430}, new short[]{-32651, -22415, 127});
+	/** Nov-2005 defs 1566 and 1942. */
+	public static final RetroNpcData ICE_TROLL_7 = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{4942, 4943, 3755, 3762},
+		new short[]{61, 21570}, new short[]{23661, 23781});
+	/** Nov-2005 def 1935. */
+	public static final RetroNpcData ICE_TROLL_GUARD = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 139,
+		new int[]{4942, 3758, 3756, 3762, 4948},
+		new short[]{61, 21570}, new short[]{-22431, -22316});
+	/** Nov-2005 def 1933. */
+	public static final RetroNpcData TROLL_CHILD = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 72,
+		new int[]{4942, 6239, 3756},
+		new short[]{61, 21570}, new short[]{-22431, -22316});
+	/** Nov-2005 def 1934. */
+	public static final RetroNpcData TROLL_CHILD_CRYING = troll(AnimationID.TROLLROMANCE_CRY_LOOP, AnimationID.TROLL_WALK, 72,
+		new int[]{4942, 6239, 3756, 4945},
+		new short[]{61, 21570}, new short[]{-22431, -22316});
+	/** Nov-2005 def 1948. */
+	public static final RetroNpcData TROLL_FATHER = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 128,
+		new int[]{4942, 4943, 3756},
+		new short[]{61, 21570}, new short[]{-22431, -22316});
+	/** Nov-2005 def 1950. */
+	public static final RetroNpcData TROLL_MOTHER = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 128,
+		new int[]{4941, 4944, 3756},
+		new short[]{61, 21570, 6092, 1990}, new short[]{-22431, -22316, 10312, -3657});
+	/** No 2005 def: the 2007 child, on its live kit, colors and size. */
+	public static final RetroNpcData MYARM_TROLL_CHILD = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 66,
+		new int[]{4942, 6239, 3756},
+		new short[]{61, 21570, 10355}, new short[]{8478, 7580, 7768});
+	/** No 2005 def: the 2006 Fremennik Isles runt, on its live kit, colors and size. */
+	public static final RetroNpcData ICE_TROLL_RUNT = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 90,
+		new int[]{4942, 4943, 3756, 3763},
+		new short[]{61, 21570}, new short[]{-22405, -22415});
+	/** No 2005 def: the 2006 Fremennik Isles male. */
+	public static final RetroNpcData ICE_TROLL_MALE = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{4942, 4943, 3756, 3763},
+		new short[]{61, 21570}, new short[]{-22405, -22415});
+	/** No 2005 def: the 2006 Fremennik Isles female. */
+	public static final RetroNpcData ICE_TROLL_FEMALE = troll(AnimationID.TROLL_READY, AnimationID.TROLL_WALK, 134,
+		new int[]{4941, 4944, 3755, 3765},
+		new short[]{61, 21570}, new short[]{-22405, -22415});
+
 	// Mar-2007 def 5595, scale 192 x 204/128
 	public static final RetroNpcData SWORDCHICK = RetroNpcData.builder()
 		.category(RetroNpcCategory.CHICKENS)
@@ -4464,6 +4615,42 @@ public class RetroNpcMapping
 		registerMapping(KITTEN_BLACK, NpcID.KITTENPET_BLACK);
 		registerMapping(KITTEN_BROWN_GREY, NpcID.KITTENPET_BROWNGREY);
 		registerMapping(KITTEN_BLUE_GREY, NpcID.KITTENPET_BLUEGREY);
+
+		// Trolls, by id only. Each live def is its Nov-2005 namesake part for part; the river trolls
+		// never left mesh 3752, and the grunts, the Ice Troll King and the drink trolls wear parts
+		// that post-date 2005, so all of those stay modern.
+		registerMapping(THROWER_TROLL_1, NpcID.DEATH_TROLL_THROWER1, NpcID.TROLL_THROWER1);
+		registerMapping(THROWER_TROLL_2, NpcID.DEATH_TROLL_THROWER2, NpcID.TROLL_THROWER2);
+		registerMapping(THROWER_TROLL_3, NpcID.DEATH_TROLL_THROWER3, NpcID.TROLL_THROWER3);
+		registerMapping(THROWER_TROLL_4, NpcID.DEATH_TROLL_THROWER4, NpcID.TROLL_THROWER4);
+		registerMapping(THROWER_TROLL_5, NpcID.DEATH_TROLL_THROWER5, NpcID.TROLL_THROWER5);
+		registerMapping(MOUNTAIN_TROLL_1, NpcID.DEATH_TROLL_MELEE1, NpcID.TROLL_SPECTATOR1);
+		registerMapping(MOUNTAIN_TROLL_2, NpcID.DEATH_TROLL_MELEE2, NpcID.TROLL_SPECTATOR2, NpcID.FFG_TROLL_1);
+		registerMapping(MOUNTAIN_TROLL_3, NpcID.DEATH_TROLL_MELEE3, NpcID.TROLL_SPECTATOR3, NpcID.FFG_TROLL_2);
+		registerMapping(MOUNTAIN_TROLL_4, NpcID.DEATH_TROLL_MELEE4, NpcID.TROLL_SPECTATOR4);
+		registerMapping(MOUNTAIN_TROLL_5, NpcID.DEATH_TROLL_MELEE5, NpcID.TROLL_SPECTATOR5);
+		registerMapping(MOUNTAIN_TROLL_6, NpcID.DEATH_TROLL_MELEE6, NpcID.TROLL_SPECTATOR6, NpcID.FFG_TROLL_3);
+		registerMapping(MOUNTAIN_TROLL_7, NpcID.DEATH_TROLL_MELEE7, NpcID.TROLL_SPECTATOR7);
+		registerMapping(MOUNTAIN_TROLL_8, NpcID.TROLL_MELEE1);
+		registerMapping(TROLL_GENERAL_1, NpcID.TROLL_GENERAL);
+		registerMapping(TROLL_GENERAL_2, NpcID.TROLL_GENERAL2);
+		registerMapping(TROLL_GENERAL_3, NpcID.TROLL_GENERAL3);
+		registerMapping(ICE_TROLL_1, NpcID.TROLLROMANCE_ICETROLL_MELEE1, NpcID.TROLLRESCUE_ICETROLL_MELEE1);
+		registerMapping(ICE_TROLL_2, NpcID.TROLLROMANCE_ICETROLL_MELEE2, NpcID.TROLLRESCUE_ICETROLL_MELEE2);
+		registerMapping(ICE_TROLL_3, NpcID.TROLLROMANCE_ICETROLL_MELEE3, NpcID.TROLLRESCUE_ICETROLL_MELEE3);
+		registerMapping(ICE_TROLL_4, NpcID.TROLLROMANCE_ICETROLL_MELEE4, NpcID.TROLLRESCUE_ICETROLL_MELEE4);
+		registerMapping(ICE_TROLL_5, NpcID.TROLLROMANCE_ICETROLL_MELEE5, NpcID.TROLLRESCUE_ICETROLL_MELEE5);
+		registerMapping(ICE_TROLL_6, NpcID.TROLLROMANCE_ICETROLL_MELEE6, NpcID.TROLLRESCUE_ICETROLL_MELEE6);
+		registerMapping(ICE_TROLL_7, NpcID.TROLLROMANCE_ICETROLL_MELEE7, NpcID.TROLLRESCUE_ICETROLL_MELEE7);
+		registerMapping(ICE_TROLL_GUARD, NpcID.I_TROLL_GUARD);
+		registerMapping(TROLL_CHILD, NpcID.FOURDIAMONDS_TROLL_CHILD_OKAY);
+		registerMapping(TROLL_CHILD_CRYING, NpcID.FOURDIAMONDS_TROLL_CHILD_CRYING);
+		registerMapping(TROLL_FATHER, NpcID.FD_TROLL_DAD);
+		registerMapping(TROLL_MOTHER, NpcID.FD_TROLL_MUM);
+		registerMapping(MYARM_TROLL_CHILD, NpcID.MYARM_TROLL_CHILD);
+		registerMapping(ICE_TROLL_RUNT, NpcID.FRIS_BABY_TROLL, NpcID.FRIS_BABY_TROLL_LOWXP, NpcID.FRIS_BABY_TROLL_PC);
+		registerMapping(ICE_TROLL_MALE, NpcID.FRIS_TROLLM, NpcID.FRIS_TROLLM_LOWXP, NpcID.FRIS_TROLLM_PC);
+		registerMapping(ICE_TROLL_FEMALE, NpcID.FRIS_TROLLF, NpcID.FRIS_TROLLF_LOWXP, NpcID.FRIS_TROLLF_PC);
 		registerMapping(SWORDCHICK, NpcID.TOL_SWORDCHICK);
 
 		// Goblins resolve by id where the color matters and by name everywhere else. The 2005
