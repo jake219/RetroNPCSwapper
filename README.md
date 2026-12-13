@@ -16,7 +16,7 @@ Each category can be toggled individually under **NPC Toggles** in the plugin co
 - **Giants**
 - **Ghosts**
 - **Hellhounds**
-- **Giant Rats**
+- **Giant Rats** — including dungeon rats
 - **Small Scorpions**
 - **Giant Spiders**
 - **Small Spiders**
@@ -29,6 +29,12 @@ Each category can be toggled individually under **NPC Toggles** in the plugin co
 - **Dark Beasts**
 - **Bats**
 - **Oomlie Birds**
+- **Ogres** — ogres, shamans, chieftains, guards and traders, and the Gu'Tanoth ogres
+- **Skavids**
+- **Rats** — the small rats, including the rat pits
+- **Penguins**
+- **Mountain Goats** — including Billy
+- **Kittens**
 
 Also in **NPC Toggles**, gated behind *Use Converted 2005 Assets*:
 

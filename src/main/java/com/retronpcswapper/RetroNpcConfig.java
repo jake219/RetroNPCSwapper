@@ -95,7 +95,7 @@ public interface RetroNpcConfig extends Config
 			+ "plugin owns rather than handing the client's own model to the renderer.<br><br>"
 			+ "This is what restores meshes and animation that no longer exist anywhere in the live "
 			+ "game cache. Turn it off and only Chickens, Goblins (not cave goblins), Skeletons, Zombies, Hill Giants, "
-			+ "Ghosts, Hellhounds, Giant Rats, Spiders, Bears, Mummies, Terrorbirds, Wolves, Werewolves, Dark Beasts, Bats, Oomlie Birds, Rams, Fishing Spots, "
+			+ "Ghosts, Hellhounds, Giant Rats, Spiders, Bears, Mummies, Terrorbirds, Wolves, Werewolves, Dark Beasts, Bats, Oomlie Birds, Ogres, Skavids, Rats, Penguins, Mountain Goats, Kittens, Rams, Fishing Spots, "
 			+ "and small Scorpions will swap to their retro assets. "
             + "Hill Giants will wear a Jogre head.</body></html>",
 		position = 1
@@ -289,7 +289,7 @@ public interface RetroNpcConfig extends Config
 	@ConfigItem(
 		keyName = "swapGiantRats",
 		name = "Giant Rats",
-		description = "Swap modern Giant Rat models and animations to their 2004/2005 retro variants.",
+		description = "Swap modern Giant Rat and Dungeon Rat models and animations to their 2004/2005 retro variants.",
 		section = npcTogglesSection,
 		position = 14
 	)
@@ -633,6 +633,78 @@ public interface RetroNpcConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "swapOgres",
+		name = "Ogres",
+		description = "<html><body style='width:170px'>Swap ogres, ogre shamans, chieftains, guards and traders, and the Gu'Tanoth ogres, to their 2004/2005 retro models</body></html>",
+		section = npcTogglesSection,
+		position = 38
+	)
+	default boolean swapOgres()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapSkavids",
+		name = "Skavids",
+		description = "<html><body style='width:170px'>Swap skavids to their 2004/2005 retro model</body></html>",
+		section = npcTogglesSection,
+		position = 39
+	)
+	default boolean swapSkavids()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapRats",
+		name = "Rats",
+		description = "<html><body style='width:170px'>Swap the small rats, including the rat pit rats, to their 2004/2005 retro model and animations</body></html>",
+		section = npcTogglesSection,
+		position = 40
+	)
+	default boolean swapRats()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapPenguins",
+		name = "Penguins",
+		description = "<html><body style='width:170px'>Swap penguins to their 2004/2005 retro model and animations</body></html>",
+		section = npcTogglesSection,
+		position = 41
+	)
+	default boolean swapPenguins()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapMountainGoats",
+		name = "Mountain Goats",
+		description = "<html><body style='width:170px'>Swap mountain goats and Billy to their 2005 retro models and animations</body></html>",
+		section = npcTogglesSection,
+		position = 42
+	)
+	default boolean swapMountainGoats()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapKittens",
+		name = "Kittens",
+		description = "<html><body style='width:170px'>Swap kittens to their 2004/2005 look, a small cat</body></html>",
+		section = npcTogglesSection,
+		position = 43
+	)
+	default boolean swapKittens()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 			keyName = "swapChatheads",
 			name = "Chatheads",
 			description = "<html><body style='width:170px'>Show a swapped NPC's 2004/2005 dialogue head in "
@@ -641,7 +713,7 @@ public interface RetroNpcConfig extends Config
 					+ "others.<br><br>Follows each NPC's own toggle, and needs <b>Use Converted 2005 Assets</b>, "
 					+ "which is on by default.</body></html>",
 			section = npcTogglesSection,
-			position = 38
+			position = 44
 	)
 	default boolean swapChatheads()
 	{

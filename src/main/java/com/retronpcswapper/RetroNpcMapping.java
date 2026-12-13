@@ -2275,6 +2275,189 @@ public class RetroNpcMapping
 	public static final RetroNpcData OOMLIE_BIRD =
 		chicken(RetroNpcCategory.OOMLIE_BIRDS, OOMLIE_BIRD_FIND, OOMLIE_BIRD_REPLACE, 287);
 
+	// The 2005 ogre is a two-part kit - 2878 head and body, or 2880 the armoured chieftain's, or 2879
+	// the shaman's, over 2874/2876/2877 legs - and every Feb-2005 ogre def is a pair of them with no
+	// recolors or scale. All seven meshes are unchanged in live, and the live ogres still play the
+	// 2005 sequences 357-361 on framemap 321, so only the meshes are swapped.
+	private static RetroNpcData ogre(int... kit)
+	{
+		return RetroNpcData.builder()
+			.category(RetroNpcCategory.OGRES)
+			.retroModelIds(kit)
+			.idleAnimationId(AnimationID.OGRE_READY)
+			.walkAnimationId(AnimationID.OGRE_WALK)
+			.attackAnimationId(AnimationID.OGRE_ATTACK)
+			.defendAnimationId(AnimationID.OGRE_BLOCK)
+			.deathAnimationId(AnimationID.OGRE_DEATH)
+			.build();
+	}
+
+	/** Feb-2005 defs 114, 374 and the traders 873-876. */
+	public static final RetroNpcData OGRE = ogre(2878, 2874);
+	/** Feb-2005 def 862, the city guard. */
+	public static final RetroNpcData OGRE_CITY_GUARD = ogre(2878, 2876);
+	/** Feb-2005 defs 853-855 and 857-861: Og, Grew, Toban and the ogre guards. */
+	public static final RetroNpcData OGRE_GUARD = ogre(2880, 2874);
+	/** Feb-2005 defs 852, 856 and 870: the chieftain, Gorad and the enclave guard. */
+	public static final RetroNpcData OGRE_CHIEFTAIN = ogre(2880, 2876);
+	/** Feb-2005 def 871. */
+	public static final RetroNpcData OGRE_SHAMAN = ogre(2879, 2877);
+
+	// Feb-2005 defs 129 and 863-869: mesh 2999 on sequences 254-258, both unchanged in live
+	private static RetroNpcData.Builder skavid()
+	{
+		return RetroNpcData.builder()
+			.category(RetroNpcCategory.SKAVIDS)
+			.retroModelIds(new int[]{2999})
+			.idleAnimationId(AnimationID.SKAVID_READY)
+			.walkAnimationId(AnimationID.SKAVID_WALK)
+			.attackAnimationId(AnimationID.SKAVID_ATTACK)
+			.defendAnimationId(AnimationID.SKAVID_BLOCK)
+			.deathAnimationId(AnimationID.SKAVID_DEATH);
+	}
+
+	public static final RetroNpcData SKAVID = skavid().build();
+	/** Feb-2005 def 864. */
+	public static final RetroNpcData MAD_SKAVID = skavid()
+		.recolors(new short[]{9647}, new short[]{11154})
+		.build();
+
+	// The live rats are mesh 9610 on the mouse set (framemap 326). The 2005 rat, def 47, is mesh 2927
+	// on sequences 239-243 (framemap 331) - the pair the live mouse still wears - at 128 with no recolor
+	public static final Set<Integer> RAT_MODERN_ATTACKS = Set.of(AnimationID.MOUSE_ATTACK);
+	public static final Set<Integer> RAT_MODERN_DEFENDS = Set.of(AnimationID.MOUSE_DEFEND);
+	public static final Set<Integer> RAT_MODERN_DEATHS = Set.of(AnimationID.MOUSE_DEATH, AnimationID.RAT_PIER_DEATH);
+
+	public static final RetroNpcData RAT = RetroNpcData.builder()
+		.category(RetroNpcCategory.RATS)
+		.retroModelIds(new int[]{2927})
+		.idleAnimationId(AnimationID.RAT_READY)
+		.walkAnimationId(AnimationID.RAT_WALK)
+		.attackAnimationId(AnimationID.RAT_ATTACK)
+		.defendAnimationId(AnimationID.RAT_BLOCK)
+		.deathAnimationId(AnimationID.RAT_DEATH)
+		.modernAttackAnims(RAT_MODERN_ATTACKS)
+		.modernDefendAnims(RAT_MODERN_DEFENDS)
+		.modernDeathAnims(RAT_MODERN_DEATHS)
+		.build();
+
+	// The live penguins are mesh 21547 on the Gentoo set (framemap 1310). The 2005 penguin, def 131,
+	// is mesh 3003 at 128 on sequences 234-238 (framemap 324), both unchanged in live. Everything else
+	// on the Gentoo rig - the drills, emotes and slides - has no 2005 counterpart, so it stands still.
+	public static final Set<Integer> PENGUIN_MODERN_ATTACKS = Set.of(AnimationID.PENG_GENTOO_ATTACK);
+	public static final Set<Integer> PENGUIN_MODERN_DEFENDS = Set.of(AnimationID.PENG_GENTOO_DEFEND);
+	public static final Set<Integer> PENGUIN_MODERN_DEATHS = Set.of(AnimationID.PENG_GENTOO_DEATH);
+	public static final Set<Integer> PENGUIN_MODERN_MISC = Set.of(
+		AnimationID.MACARONI_PENGUIN_READY_SHOOING, AnimationID.MACARONI_PENGUIN_TURN_READY,
+		AnimationID.PENG_GEENTOO_RUN, AnimationID.PENG_PENGUIN_FALLOVER, AnimationID.PENG_COWBELL_READY,
+		AnimationID.PENG_BONGO_READY, AnimationID.PENG_GENERAL_WALK, AnimationID.PENG_GENERAL_READY,
+		AnimationID.PENG_GENTOO_STARJUMP, AnimationID.PENG_GENTOO_STARJUMP_WEST, AnimationID.PENG_GENTOO_STARJUMP_EAST,
+		AnimationID.PENG_GENTOO_SITUPS, AnimationID.PENG_GENTOO_SITUPS_NORTH, AnimationID.PENG_GENTOO_SITUPS_WEST,
+		AnimationID.PENG_GENTOO_SITUPS_EAST, AnimationID.PENG_GENTOO_PUSHUPS, AnimationID.PENG_GENTOO_PUSHUPS_WEST,
+		AnimationID.PENG_GENTOO_PUSHUPS_EAST, AnimationID.PENG_SWIM_READY, AnimationID.PENG_SWIM_WALK,
+		AnimationID.PENG_SWIM_WALK_BACKWARD, AnimationID.PENG_JUMP, AnimationID.PENG_JUMP_FAIL,
+		AnimationID.PENG_EMOTE_BOW, AnimationID.PENG_EMOTE_SPIN, AnimationID.PENG_EMOTE_WAVE,
+		AnimationID.PENG_EMOTE_CHEER, AnimationID.PENG_EMOTE_SHIVER, AnimationID.PENG_EMOTE_CLAP,
+		AnimationID.PENG_EMOTE_FLAP, AnimationID.PENG_EMOTE_PREEN, AnimationID.PENG_ICICLE_WALK,
+		AnimationID.PENG_ICICLE_WALK_FAIL, AnimationID.PENG_SLIPPERY_WALK, AnimationID.PENG_SLIPPERY_WALK_FAIL,
+		AnimationID.PENG_SLIDE_READY, AnimationID.PENG_SLIDE_WALK, AnimationID.PENG_SLIDE_RUN,
+		AnimationID.PENG_JUMP_A, AnimationID.PENG_JUMP_B, AnimationID.PENG_JUMP_C, AnimationID.PENG_SLIDE_JUMP_FAIL,
+		AnimationID.PENG_TRANSMOGRIFY, AnimationID.PENG_DETRANSMOGRIFY,
+		AnimationID.LORE_PENGUIN_WALK_ADULT, AnimationID.LORE_PENGUIN_READY_ADULT,
+		AnimationID.LORE_PENGUIN_READY_ADULT_VARIATION, AnimationID.LORE_PENGUIN_WALK_ADULT_ICE_SLIDE,
+		AnimationID.LORE_PENGUIN_WALK_BABY, AnimationID.LORE_PENGUIN_READY_BABY
+	);
+
+	public static final RetroNpcData PENGUIN = RetroNpcData.builder()
+		.category(RetroNpcCategory.PENGUINS)
+		.retroModelIds(new int[]{3003})
+		.idleAnimationId(AnimationID.PENGUIN_READY)
+		.walkAnimationId(AnimationID.PENGUIN_WALK)
+		.attackAnimationId(AnimationID.PENGUIN_ATTACK)
+		.defendAnimationId(AnimationID.PENGUIN_BLOCK)
+		.deathAnimationId(AnimationID.PENGUIN_DEATH)
+		.miscAnimationId(AnimationID.PENGUIN_READY)
+		.modernAttackAnims(PENGUIN_MODERN_ATTACKS)
+		.modernDefendAnims(PENGUIN_MODERN_DEFENDS)
+		.modernDeathAnims(PENGUIN_MODERN_DEATHS)
+		.modernMiscAnims(PENGUIN_MODERN_MISC)
+		.build();
+
+	// The 2005 goat, defs 1093/1094/1140/1141 and Nov-2005 1819/1820, is the sheep's shorn body 3783 and
+	// legs 3787 with its own head 3785 - all three unchanged in live, unlike the sheep head - on the 2005
+	// sheep sequences 249-253, which still drive framemap 336. The defs differ only in coat and size.
+	public static final Set<Integer> GOAT_MODERN_ATTACKS = Set.of(AnimationID.GOAT_UPDATE_ATTACK);
+	public static final Set<Integer> GOAT_MODERN_DEFENDS = Set.of(AnimationID.GOAT_UPDATE_DEFEND);
+	public static final Set<Integer> GOAT_MODERN_DEATHS = Set.of(
+		AnimationID.GOAT_UPDATE_DEATH, AnimationID.GOAT_HUNTING_JUMP_DEATH, AnimationID.GOAT_HUNTING_TELEGRAB_DEATH);
+	public static final Set<Integer> GOAT_MODERN_MISC = Set.of(
+		AnimationID.GOAT_UPDATE_WALK_MERGE, AnimationID.GOAT_HUNTING_TELEGRAB_END);
+
+	private static final short[] GOAT_COAT = {10297, 7283};
+
+	private static RetroNpcData goat(int scale, int fur, int shade)
+	{
+		return RetroNpcData.builder()
+			.category(RetroNpcCategory.MOUNTAIN_GOATS)
+			.retroModelIds(new int[]{3783, 3785, 3787})
+			.idleAnimationId(AnimationID.SHEEP_READY)
+			.walkAnimationId(AnimationID.SHEEP_WALK)
+			.attackAnimationId(AnimationID.SHEEP_ATTACK)
+			.defendAnimationId(AnimationID.SHEEP_BLOCK)
+			.deathAnimationId(AnimationID.SHEEP_DEATH)
+			.miscAnimationId(AnimationID.SHEEP_READY)
+			.scaleXZ(scale)
+			.scaleY(scale)
+			.recolors(GOAT_COAT, new short[]{(short) fur, (short) shade})
+			.modernAttackAnims(GOAT_MODERN_ATTACKS)
+			.modernDefendAnims(GOAT_MODERN_DEFENDS)
+			.modernDeathAnims(GOAT_MODERN_DEATHS)
+			.modernMiscAnims(GOAT_MODERN_MISC)
+			.build();
+	}
+
+	/** Feb-2005 def 1094. */
+	public static final RetroNpcData MOUNTAIN_GOAT = goat(128, 10322, 10312);
+	/** Feb-2005 def 1140, the large Troll Stronghold goat. */
+	public static final RetroNpcData MOUNTAIN_GOAT_LARGE = goat(138, 7498, 8530);
+	/** Feb-2005 def 1141, the small one. */
+	public static final RetroNpcData MOUNTAIN_GOAT_SMALL = goat(118, 7498, 8530);
+	/** Feb-2005 def 1093, Billy, and Nov-2005 def 1819, the underfed Mountain Daughter goat. */
+	public static final RetroNpcData MOUNTAIN_GOAT_BILLY = goat(100, 8406, 7504);
+	/** Nov-2005 def 1820, the Mountain Daughter camp's goat. */
+	public static final RetroNpcData MOUNTAIN_GOAT_CAMP = goat(128, 8406, 7504);
+
+	// The 2005 kittens, defs 760-766, are the cat itself - 3010 and 3006 - at 30 x 40, in the cats'
+	// coat pairs. The live kittens are their own mesh on the cat's framemap 280, so the cat clips fit.
+	private static RetroNpcData kitten(short[] find, short[] replace)
+	{
+		return RetroNpcData.builder()
+			.category(RetroNpcCategory.KITTENS)
+			.retroModelIds(new int[]{3010, 3006})
+			.idleAnimationId(AnimationID.CAT_READY)
+			.walkAnimationId(AnimationID.CAT_WALK)
+			.attackAnimationId(AnimationID.CAT_ATTACK)
+			.defendAnimationId(AnimationID.CAT_BLOCK)
+			.deathAnimationId(AnimationID.CAT_DEATH)
+			.scaleXZ(30)
+			.scaleY(40)
+			.recolors(find, replace)
+			.build();
+	}
+
+	/** Defs 760 and 761. */
+	public static final RetroNpcData KITTEN = kitten(new short[0], new short[0]);
+	/** Def 762. */
+	public static final RetroNpcData KITTEN_LIGHT = kitten(new short[]{127, 16, 61}, new short[]{16, 61, 127});
+	/** Def 763. */
+	public static final RetroNpcData KITTEN_BROWN = kitten(new short[]{61, 16, 127}, new short[]{8105, 5916, 5673});
+	/** Def 764. */
+	public static final RetroNpcData KITTEN_BLACK = kitten(new short[]{61, 16, 127}, new short[]{12, 12, 33});
+	/** Def 765. */
+	public static final RetroNpcData KITTEN_BROWN_GREY = kitten(new short[]{61, 16}, new short[]{7060, 61});
+	/** Def 766. */
+	public static final RetroNpcData KITTEN_BLUE_GREY = kitten(new short[]{61, 16}, new short[]{-22361, 10304});
+
 	// Mar-2007 def 5595, scale 192 x 204/128
 	public static final RetroNpcData SWORDCHICK = RetroNpcData.builder()
 		.category(RetroNpcCategory.CHICKENS)
@@ -4223,6 +4406,64 @@ public class RetroNpcMapping
 
 		// Oomlie bird, by id only
 		registerMapping(OOMLIE_BIRD, NpcID.OOMLIE_BIRD);
+
+		// Ogres, by id only. The God Wars ancient ogre and the Red Axe shamans in their hats are their
+		// own designs, and the removed Watchtower shamans are not ogres to look at, so all stay modern.
+		registerMapping(OGRE, NpcID.POH_OGRE, NpcID.OGRE_TRADER1, NpcID.OGRE_TRADER2, NpcID.FALSEOGRETRADER,
+			NpcID.OGRE_MERCHANT);
+		registerMapping(OGRE_CITY_GUARD, NpcID.CITY_GUARD);
+		registerMapping(OGRE_GUARD, NpcID.OG, NpcID.GREW, NpcID.TOBAN, NpcID.OGRE_GUARD, NpcID.OGRE_GUARD1,
+			NpcID.OGRE_GUARD2, NpcID.OGRE_GUARD3, NpcID.OGRE_GUARD4);
+		registerMapping(OGRE_CHIEFTAIN, NpcID.OGRE_CHIEFTAN, NpcID.OGRE_CHIEFTAN_CAVES, NpcID.GORAD,
+			NpcID.ENCLAVE_GUARD);
+		registerMapping(OGRE_SHAMAN, NpcID.OGRE_SHAMAN, NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_01_NORMAL,
+			NpcID.WATCHTOWER_CUTSCENE_OGRE_SHAMAN, NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_02_NORMAL,
+			NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_03_NORMAL, NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_04_NORMAL,
+			NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_05_NORMAL, NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_06_NORMAL);
+
+		// Skavids, by id only
+		registerMapping(SKAVID, NpcID.SKAVID, NpcID.SCARED_SKAVID, NpcID.SKAVIDTALKER1, NpcID.SKAVIDTALKER2,
+			NpcID.SKAVIDTALKER3, NpcID.SKAVIDTALKER4, NpcID.SKAVIDTALKER5);
+		registerMapping(MAD_SKAVID, NpcID.MAD_SKAVID);
+
+		// Rats, by id only: the street and indoor rats, the rat pits and the Ratcatchers rats
+		registerMapping(RAT, NpcID.RAT, NpcID.RAT_INDOORS, NpcID.RAT_LOWWANDER, NpcID.BIM_RAT,
+			NpcID.SOS_WAR_RAT, NpcID.SOS_FAM_RAT, NpcID.SAILING_BT_RAT,
+			NpcID.PITRAT_SARIM_DEF, NpcID.PITRAT_SARIM_AGR, NpcID.PITRAT_SARIM_NEU,
+			NpcID.PITRAT_VARROCK_DEF, NpcID.PITRAT_VARROCK_AGR, NpcID.PITRAT_VARROCK_NEU,
+			NpcID.PITRAT_ARDOUGNE_DEF, NpcID.PITRAT_ARDOUGNE_AGR, NpcID.PITRAT_ARDOUGNE_NEU,
+			NpcID.PITRAT_KELDAGRIM_DEF, NpcID.PITRAT_KELDAGRIM_AGR, NpcID.PITRAT_KELDAGRIM_NEU,
+			NpcID.VC_PARTY_RAT, NpcID.VC_RAT, NpcID.VC_KINGRAT, NpcID.VC_TURBOGROOMER, NpcID.VC_PUSSKINS,
+			NpcID.VC_LOKI, NpcID.VC_CAPTAINTOM, NpcID.VC_TREACLE, NpcID.VC_MITTENS, NpcID.VC_DEBUSSI,
+			NpcID.VC_PIZZ, NpcID.VC_DWARF_RICH1, NpcID.VC_DWARF_RICH2, NpcID.VC_DWARF_POOR1,
+			NpcID.VC_DWARF_POOR2, NpcID.VC_DWARF_POOR3, NpcID.VC_DWARF_POOR4);
+
+		// Dungeon rats are 2005 defs 88 (128) and 224 (64): the giant rat in its gray recolor
+		registerMapping(GIANT_RAT_GRAY, NpcID.DUNGEON_RAT, NpcID.DUNGEON_RAT2, NpcID.DUNGEON_RAT3);
+		registerMapping(GIANT_RAT_GRAY.withScale(64, 64), NpcID.CLOCKTOWER_RAT, NpcID.CLOCKTOWER_RAT2,
+			NpcID.CLOCKTOWER_RAT3);
+
+		// Penguins, by id only
+		registerMapping(PENGUIN, NpcID.PENG_GENERIC_SURFACE, NpcID.PENG_GENERIC, NpcID.PENG_GENERIC_CUTSCENE,
+			NpcID.PENG_ZOO, NpcID.PENG_STARJUMP, NpcID.PENG_SITUPS, NpcID.PENG_PUSHUPS, NpcID.PENGUIN);
+
+		// Mountain goats, by id only, each on the 2005 def of its size. The two mid-size Mountain
+		// Daughter goats have no 2005 def at 110, so they wear the camp goat's coat at their live size.
+		registerMapping(MOUNTAIN_GOAT, NpcID.MOUNTAIN_GOAT2);
+		registerMapping(MOUNTAIN_GOAT_LARGE, NpcID.TROLL_MOUNTAIN_GOAT);
+		registerMapping(MOUNTAIN_GOAT_LARGE.withScale(128, 128), NpcID.TROLL_MOUNTAIN_GOAT2);
+		registerMapping(MOUNTAIN_GOAT_SMALL, NpcID.TROLL_MOUNTAIN_GOAT_SMALLER);
+		registerMapping(MOUNTAIN_GOAT_BILLY, NpcID.DEATH_MOUNTAIN_GOAT, NpcID.MDAUGHTER_GOAT);
+		registerMapping(MOUNTAIN_GOAT_CAMP, NpcID.MDAUGHTER_GOAT2);
+		registerMapping(MOUNTAIN_GOAT_CAMP.withScale(110, 110), NpcID.MDAUGHTER_GOAT3, NpcID.MDAUGHTER_GOAT4);
+
+		// Kittens, by id only, each in the coat its live def asks for
+		registerMapping(KITTEN, NpcID.LOSTKITTEN, NpcID.KITTENPET1);
+		registerMapping(KITTEN_LIGHT, NpcID.KITTENPET_LIGHT);
+		registerMapping(KITTEN_BROWN, NpcID.KITTENPET_BROWN);
+		registerMapping(KITTEN_BLACK, NpcID.KITTENPET_BLACK);
+		registerMapping(KITTEN_BROWN_GREY, NpcID.KITTENPET_BROWNGREY);
+		registerMapping(KITTEN_BLUE_GREY, NpcID.KITTENPET_BLUEGREY);
 		registerMapping(SWORDCHICK, NpcID.TOL_SWORDCHICK);
 
 		// Goblins resolve by id where the color matters and by name everywhere else. The 2005

@@ -1680,6 +1680,145 @@ public class RetroNpcCategoryTest
 		assertFalse(RetroNpcMapping.usesInjectedGeometry(RetroNpcCategory.JUBSTERS));
 	}
 
+	/** Feb-2005 ogre kits, by id only; the God Wars ancient ogre and the Red Axe shamans stay modern. */
+	@Test
+	public void testOgres()
+	{
+		assertSame(RetroNpcMapping.OGRE, RetroNpcMapping.get(NpcID.OGRE_TRADER1, "Ogre trader"));
+		assertSame(RetroNpcMapping.OGRE, RetroNpcMapping.get(NpcID.POH_OGRE, "Ogre"));
+		assertSame(RetroNpcMapping.OGRE_CITY_GUARD, RetroNpcMapping.get(NpcID.CITY_GUARD, "City guard"));
+		assertSame(RetroNpcMapping.OGRE_GUARD, RetroNpcMapping.get(NpcID.OG, "Og"));
+		assertSame(RetroNpcMapping.OGRE_CHIEFTAIN, RetroNpcMapping.get(NpcID.GORAD, "Gorad"));
+		assertSame(RetroNpcMapping.OGRE_SHAMAN,
+			RetroNpcMapping.get(NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_03_NORMAL, "Ogre shaman"));
+
+		assertNull(RetroNpcMapping.get(NpcID.GODWARS_ANCIENT_OGRE, "Ogre"));
+		assertNull(RetroNpcMapping.get(NpcID.OGRE_RED_AXE_SHAMAN, "Ogre shaman"));
+		assertNull(RetroNpcMapping.get(NpcID.QIP_WATCHTOWER_OGRE_SHAMAN_03_REMOVED, "Ogre shaman"));
+		assertNull("matched by id only", RetroNpcMapping.get(0, "Ogre"));
+
+		RetroNpcData data = RetroNpcMapping.OGRE_SHAMAN;
+		assertEquals(RetroNpcCategory.OGRES, data.getCategory());
+		assertArrayEquals(new int[]{2879, 2877}, data.getRetroModelIds());
+		assertEquals(AnimationID.OGRE_READY, data.getIdleAnimationId());
+		assertEquals(AnimationID.OGRE_WALK, data.getWalkAnimationId());
+		assertEquals(AnimationID.OGRE_ATTACK, data.getAttackAnimationId());
+		assertEquals(AnimationID.OGRE_BLOCK, data.getDefendAnimationId());
+		assertEquals(AnimationID.OGRE_DEATH, data.getDeathAnimationId());
+		// The live ogres already play the 2005 clips, so there is nothing modern to intercept
+		assertTrue(data.isRetroAttackAnimation(AnimationID.OGRE_ATTACK));
+		assertFalse(data.isAttackAnimation(AnimationID.OGRE_DANCE));
+		assertFalse(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.OGRES));
+	}
+
+	@Test
+	public void testSkavids()
+	{
+		assertSame(RetroNpcMapping.SKAVID, RetroNpcMapping.get(NpcID.SKAVIDTALKER3, "Skavid"));
+		assertSame(RetroNpcMapping.MAD_SKAVID, RetroNpcMapping.get(NpcID.MAD_SKAVID, "Mad skavid"));
+		assertArrayEquals(new int[]{2999}, RetroNpcMapping.SKAVID.getRetroModelIds());
+		assertArrayEquals(new short[]{9647}, RetroNpcMapping.MAD_SKAVID.getOriginalColors());
+		assertArrayEquals(new short[]{11154}, RetroNpcMapping.MAD_SKAVID.getReplacementColors());
+		assertEquals(AnimationID.SKAVID_DEATH, RetroNpcMapping.SKAVID.getDeathAnimationId());
+		assertNull(RetroNpcMapping.get(0, "Skavid"));
+		assertFalse(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.SKAVIDS));
+	}
+
+	/** The live rats play the mouse set; the 2005 rat is 2927 on the set the live mouse still wears. */
+	@Test
+	public void testRats()
+	{
+		RetroNpcData data = RetroNpcMapping.RAT;
+		assertSame(data, RetroNpcMapping.get(NpcID.RAT, "Rat"));
+		assertSame(data, RetroNpcMapping.get(NpcID.PITRAT_VARROCK_AGR, "Rat"));
+		assertSame(data, RetroNpcMapping.get(NpcID.VC_KINGRAT, "Rat"));
+		assertNull(RetroNpcMapping.get(0, "Rat"));
+
+		assertEquals(RetroNpcCategory.RATS, data.getCategory());
+		assertArrayEquals(new int[]{2927}, data.getRetroModelIds());
+		assertEquals(128, data.getScaleXZ());
+		assertFalse(data.hasRecolors());
+		assertEquals(AnimationID.RAT_READY, data.getIdleAnimationId());
+		assertEquals(AnimationID.RAT_ATTACK, data.getAttackAnimationFor(AnimationID.MOUSE_ATTACK));
+		assertTrue(data.isDefendAnimation(AnimationID.MOUSE_DEFEND));
+		assertTrue(data.isDeathAnimation(AnimationID.MOUSE_DEATH));
+		assertTrue(data.isDeathAnimation(AnimationID.RAT_PIER_DEATH));
+		assertFalse(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.RATS));
+	}
+
+	/** 2005 defs 88 and 224: dungeon rats are the gray giant rat, at full and half size. */
+	@Test
+	public void testDungeonRats()
+	{
+		assertSame(RetroNpcMapping.GIANT_RAT_GRAY, RetroNpcMapping.get(NpcID.DUNGEON_RAT2, "Dungeon rat"));
+		RetroNpcData small = RetroNpcMapping.get(NpcID.CLOCKTOWER_RAT, "Dungeon rat");
+		assertEquals(RetroNpcCategory.GIANT_RATS, small.getCategory());
+		assertEquals(64, small.getScaleXZ());
+		assertEquals(64, small.getScaleY());
+		assertEquals(RetroNpcMapping.GIANT_RAT_GRAY.withScale(64, 64), small);
+		assertTrue(small.isAttackAnimation(AnimationID.GIANT_RAT_UPDATE_ATTACK));
+	}
+
+	@Test
+	public void testPenguins()
+	{
+		RetroNpcData data = RetroNpcMapping.PENGUIN;
+		assertSame(data, RetroNpcMapping.get(NpcID.PENGUIN, "Penguin"));
+		assertSame(data, RetroNpcMapping.get(NpcID.PENG_PUSHUPS, "Penguin"));
+		assertNull(RetroNpcMapping.get(0, "Penguin"));
+
+		assertArrayEquals(new int[]{3003}, data.getRetroModelIds());
+		assertEquals(128, data.getScaleXZ());
+		assertEquals(AnimationID.PENGUIN_ATTACK, data.getAttackAnimationFor(AnimationID.PENG_GENTOO_ATTACK));
+		assertTrue(data.isDefendAnimation(AnimationID.PENG_GENTOO_DEFEND));
+		assertTrue(data.isDeathAnimation(AnimationID.PENG_GENTOO_DEATH));
+		// A drill the 2005 penguin never had stands still
+		assertTrue(data.isMiscAnimation(AnimationID.PENG_GENTOO_PUSHUPS));
+		assertEquals(AnimationID.PENGUIN_READY, data.getMiscAnimationId());
+		assertFalse(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.PENGUINS));
+	}
+
+	/** Each goat on the 2005 def of its size, on the sheep clips the 2005 goats were built for. */
+	@Test
+	public void testMountainGoats()
+	{
+		assertSame(RetroNpcMapping.MOUNTAIN_GOAT_BILLY, RetroNpcMapping.get(NpcID.DEATH_MOUNTAIN_GOAT, "Billy"));
+		assertSame(RetroNpcMapping.MOUNTAIN_GOAT_LARGE, RetroNpcMapping.get(NpcID.TROLL_MOUNTAIN_GOAT, "Mountain goat"));
+		assertSame(RetroNpcMapping.MOUNTAIN_GOAT_SMALL,
+			RetroNpcMapping.get(NpcID.TROLL_MOUNTAIN_GOAT_SMALLER, "Mountain goat"));
+		assertEquals(110, RetroNpcMapping.get(NpcID.MDAUGHTER_GOAT3, "Mountain Goat").getScaleXZ());
+		assertNull(RetroNpcMapping.get(0, "Mountain goat"));
+
+		RetroNpcData data = RetroNpcMapping.MOUNTAIN_GOAT;
+		assertEquals(RetroNpcCategory.MOUNTAIN_GOATS, data.getCategory());
+		assertArrayEquals(new int[]{3783, 3785, 3787}, data.getRetroModelIds());
+		assertArrayEquals(new short[]{10297, 7283}, data.getOriginalColors());
+		assertArrayEquals(new short[]{10322, 10312}, data.getReplacementColors());
+		assertEquals(AnimationID.SHEEP_READY, data.getIdleAnimationId());
+		assertEquals(AnimationID.SHEEP_ATTACK, data.getAttackAnimationFor(AnimationID.GOAT_UPDATE_ATTACK));
+		assertTrue(data.isDefendAnimation(AnimationID.GOAT_UPDATE_DEFEND));
+		assertTrue(data.isDeathAnimation(AnimationID.GOAT_HUNTING_TELEGRAB_DEATH));
+		assertFalse(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.MOUNTAIN_GOATS));
+	}
+
+	/** Defs 760-766: the cat at 30 x 40, each kitten in its live def's coat. */
+	@Test
+	public void testKittens()
+	{
+		assertSame(RetroNpcMapping.KITTEN, RetroNpcMapping.get(NpcID.LOSTKITTEN, "Kitten"));
+		assertSame(RetroNpcMapping.KITTEN_BLACK, RetroNpcMapping.get(NpcID.KITTENPET_BLACK, "Kitten"));
+		assertSame(RetroNpcMapping.KITTEN_BLUE_GREY, RetroNpcMapping.get(NpcID.KITTENPET_BLUEGREY, "Kitten"));
+		assertNull(RetroNpcMapping.get(0, "Kitten"));
+
+		RetroNpcData data = RetroNpcMapping.KITTEN_BROWN;
+		assertArrayEquals(new int[]{3010, 3006}, data.getRetroModelIds());
+		assertEquals(30, data.getScaleXZ());
+		assertEquals(40, data.getScaleY());
+		assertEquals(AnimationID.CAT_WALK, data.getWalkAnimationId());
+		assertFalse(RetroNpcMapping.KITTEN.hasRecolors());
+		assertFalse(RetroNpcMapping.requiresInjectedGeometry(RetroNpcCategory.KITTENS));
+	}
+
 	@Test
 	public void testUnicorns()
 	{
@@ -4597,6 +4736,12 @@ public class RetroNpcCategoryTest
 		assertTrue("swapWolves must default to true", config.swapWolves());
 		assertTrue("swapBats must default to true", config.swapBats());
 		assertTrue("swapOomlieBirds must default to true", config.swapOomlieBirds());
+		assertTrue("swapOgres must default to true", config.swapOgres());
+		assertTrue("swapSkavids must default to true", config.swapSkavids());
+		assertTrue("swapRats must default to true", config.swapRats());
+		assertTrue("swapPenguins must default to true", config.swapPenguins());
+		assertTrue("swapMountainGoats must default to true", config.swapMountainGoats());
+		assertTrue("swapKittens must default to true", config.swapKittens());
 		assertEquals("werewolfMode must default to All", WerewolfMode.ALL, config.werewolfMode());
 		assertEquals("frostDragons must default to Variant 1", FrostDragonLook.VARIANT_1, config.frostDragons());
 		assertTrue("swapLavaDragons must default to true", config.swapLavaDragons());

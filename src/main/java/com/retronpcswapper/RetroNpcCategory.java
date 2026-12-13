@@ -105,7 +105,15 @@ public enum RetroNpcCategory
 	BATS(RetroNpcConfig::swapBats, Geometry.CACHE, Trait.ID_ONLY),
 	// Shares the Bats toggle; live 3782 gained a shadow and lost its pivot
 	SMALL_BATS(RetroNpcConfig::swapBats, Geometry.BUNDLE_PREFERRED, Trait.ID_ONLY),
-	OOMLIE_BIRDS(RetroNpcConfig::swapOomlieBirds, Geometry.CACHE, Trait.ID_ONLY);
+	OOMLIE_BIRDS(RetroNpcConfig::swapOomlieBirds, Geometry.CACHE, Trait.ID_ONLY),
+	// The 2005 meshes and sequences all survive in live, on the rigs the live ogres still use
+	OGRES(RetroNpcConfig::swapOgres, Geometry.CACHE, Trait.ID_ONLY),
+	SKAVIDS(RetroNpcConfig::swapSkavids, Geometry.CACHE, Trait.ID_ONLY),
+	RATS(RetroNpcConfig::swapRats, Geometry.CACHE, Trait.ID_ONLY),
+	PENGUINS(RetroNpcConfig::swapPenguins, Geometry.CACHE, Trait.ID_ONLY),
+	// The 2005 goats are the sheep's surviving body and legs with their own head, on the sheep clips
+	MOUNTAIN_GOATS(RetroNpcConfig::swapMountainGoats, Geometry.CACHE, Trait.ID_ONLY),
+	KITTENS(RetroNpcConfig::swapKittens, Geometry.CACHE, Trait.ID_ONLY);
 
 	/** Where a category's 2005 geometry and clips come from. */
 	enum Geometry
