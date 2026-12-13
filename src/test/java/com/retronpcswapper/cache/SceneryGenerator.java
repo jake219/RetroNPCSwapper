@@ -113,7 +113,12 @@ public class SceneryGenerator
 		// the wall bench and the large ivy
 		ObjectID.POSHDOOR, ObjectID.ELFDOOR, ObjectID.DRAGONSECRETDOOR, ObjectID.DESERTDOOR_INACTIVE, ObjectID.INACCASTLEDOUBLEDOORL,
 		ObjectID.FAI_VARROCK_SHANTY_WALL_STRONGER_SHARELIGHT, ObjectID.BKSECRETDOOR, ObjectID.TOBANBLOCK,
-		ObjectID.CEILINGWEB, ObjectID.WALLBENCH, ObjectID.FAI_VARROCK_IVY_LARGE);
+		ObjectID.CEILINGWEB, ObjectID.WALLBENCH, ObjectID.FAI_VARROCK_IVY_LARGE,
+		// And among the unnamed scenery: the pier's shadow on the water, a wooden support twice its
+		// 2005 height, an open chest where the pirates' closed one stands, the mill tops, and a
+		// 2005 pillar where Varrock's rockslide lies
+		ObjectID.PIER_SHADOW_ON_WATER, ObjectID.WOODENSUPPORT1, ObjectID.PIRATECHESTOPEN, ObjectID.MILLTOP1,
+		ObjectID.MILLTOP3, ObjectID.FAI_VARROCK_ROCKSLIDE_4);
 
 	/** The config groups, in the order their constants are written. */
 	enum Group

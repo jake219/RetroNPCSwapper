@@ -963,7 +963,7 @@ public interface RetroNpcConfig extends Config
 	@ConfigItem(
 		keyName = "swapClassicFurniture",
 		name = "Furniture & objects",
-		description = "Tables, chests, cupboards, crates, bookcases, beds, signposts, furnaces and the other household and town objects 2005 drew differently.",
+		description = "Restore the 2005 tables, chests, crates, sinks, signposts, coffins, carts, fountains and other furniture.",
 		section = scenerySection,
 		position = 9
 	)
@@ -975,7 +975,7 @@ public interface RetroNpcConfig extends Config
 	@ConfigItem(
 		keyName = "swapClassicAccess",
 		name = "Ladders, stairs & levers",
-		description = "Ladders, staircases, levers, manholes and cave entrances as 2005 drew them.",
+		description = "Restore the 2005 ladders, stairs, manholes and cave entrances.",
 		section = scenerySection,
 		position = 10
 	)
@@ -987,7 +987,7 @@ public interface RetroNpcConfig extends Config
 	@ConfigItem(
 		keyName = "swapClassicNature",
 		name = "Trees, plants & rocks",
-		description = "Dead trees, stumps, jungle plants, mushrooms, crops and rocks as 2005 drew them.",
+		description = "Restore the 2005 dead trees, stumps, jungle trees, plants, ferns and crops.",
 		section = scenerySection,
 		position = 11
 	)
@@ -999,7 +999,7 @@ public interface RetroNpcConfig extends Config
 	@ConfigItem(
 		keyName = "swapClassicWalls",
 		name = "Doors, gates & walls",
-		description = "Doors, gates, railings and stretches of wall as 2005 drew them - the flat 2005 doors among them.",
+		description = "Restore the flat 2005 doors, gates, fences and railings.",
 		section = scenerySection,
 		position = 12
 	)
@@ -1011,7 +1011,7 @@ public interface RetroNpcConfig extends Config
 	@ConfigItem(
 		keyName = "swapClassicDecor",
 		name = "Floor & wall decorations",
-		description = "Rugs, floor markings, signs, plaques, wall levers and the other flat decorations 2005 drew differently.",
+		description = "Restore the 2005 dragon's head trophies, shelves and other wall and floor decorations.",
 		section = scenerySection,
 		position = 13
 	)

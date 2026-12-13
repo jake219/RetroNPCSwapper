@@ -542,40 +542,15 @@ enum RetroScenery
 		new short[]{5429, 61}, new short[]{6682, 7566},
 		ObjectID.ELEMENTAL_PIPING_CORNER),
 
-	/** 2005 def 816 "Unnamed", mesh 1077. */
-	CLASSIC_UNNAMED_1077(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1077}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.PIER_SHADOW_ON_WATER),
-
 	/** 2005 def 3369 "Unnamed", mesh 1145. */
 	CLASSIC_UNNAMED_1145(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1145}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.DRAWERS1OPEN_INACTIVE),
 
-	/** 2005 def 1870 "Unnamed", mesh 1209. */
-	CLASSIC_UNNAMED_1209(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1209}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.WOODENSUPPORT1),
-
-	/** 2005 def 2080 "Unnamed", mesh 1226. */
-	CLASSIC_UNNAMED_1226(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1226}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.PIRATECHESTOPEN),
-
-	/** 2005 def 1783 "Unnamed", mesh 1379. */
-	CLASSIC_UNNAMED_1379(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1379}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MILLTOP1),
-
 	/** 2005 def 1784 "Unnamed", mesh 1380, intact in the live cache. */
 	CLASSIC_UNNAMED_1380(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1380}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.MILLTOP2),
-
-	/** 2005 def 1785 "Unnamed", mesh 1381. */
-	CLASSIC_UNNAMED_1381(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1381}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MILLTOP3),
 
 	/** 2005 def 2021 "Unnamed", mesh 1716. */
 	CLASSIC_UNNAMED_1716(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1716}, 0, 0, -1, Turn.NONE,
@@ -651,11 +626,6 @@ enum RetroScenery
 	CLASSIC_UNNAMED_1903(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1903}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.SHIPHULL_DAMAGED_L),
-
-	/** 2005 def 3639 "Unnamed", mesh 3687, intact in the live cache. */
-	CLASSIC_UNNAMED_3687(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{3687}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.FAI_VARROCK_ROCKSLIDE_4),
 
 	/** 2005 def 4941 "Unnamed", mesh 4898. */
 	CLASSIC_UNNAMED_4898(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4898}, 0, 0, -1, Turn.NONE,
