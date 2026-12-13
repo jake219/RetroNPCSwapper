@@ -87,10 +87,19 @@ public class SceneryGenerator
 	private static final int TYPE_CENTREPIECE = 10;
 
 	/**
-	 * Objects left live on purpose: the hand-written trees' stumps, which RetroScenerySwapperTest
-	 * keeps modern so a felled 2005 oak or magic tree leaves the stump its toggle expects.
+	 * Objects left live on purpose. The hand-written trees' stumps, which RetroScenerySwapperTest
+	 * keeps modern so a felled 2005 oak or magic tree leaves the stump its toggle expects. Then the
+	 * ids whose Feb-2005 mesh, drawn beside the live one, is plainly a different thing under the
+	 * same name - a placeholder or an earlier piece the id was later given over to: the Troll
+	 * Stronghold door (a 2005 stub), the tunnel stairs (a railing), the puzzle ladder top and the
+	 * Elemental Workshop stairs top (black boxes), the haunted fountain (a plain basin), the statue
+	 * base (steps twice the size), the open manhole (an upright pillar) and the watchtower lever (a
+	 * wall switch where a floor lever stands).
 	 */
-	private static final Set<Integer> LEFT_LIVE = Set.of(ObjectID.OAKTREE_STUMP, ObjectID.MAGIC_TREE_STUMP);
+	private static final Set<Integer> LEFT_LIVE = Set.of(ObjectID.OAKTREE_STUMP, ObjectID.MAGIC_TREE_STUMP,
+		ObjectID.TROLL_STRONGHOLD_DOOR, ObjectID.TUNNELSTAIRS, ObjectID.TUNNELSTAIRSTOP, ObjectID.PUZZLE_LADDER_TOP,
+		ObjectID.ELEMENTAL_WORKSHOP_SPIRALSTAIRSTOP, ObjectID.HAUNTEDFOUNTAIN, ObjectID.STATUE_BASE,
+		ObjectID.MANHOLEOPEN, ObjectID.WATCHLEVERUP);
 
 	/** The config groups, in the order their constants are written. */
 	enum Group

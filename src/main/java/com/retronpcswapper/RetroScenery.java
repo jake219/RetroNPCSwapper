@@ -577,11 +577,10 @@ enum RetroScenery
 		new short[]{3998, 61}, new short[]{5532, 5173},
 		ObjectID.EADGAR_KITCHEN_FOODTROUGH),
 
-	/** 2005 def 153 "Fountain", mesh 1497. */
+	/** 2005 def 879 "Fountain", mesh 1497. */
 	CLASSIC_FOUNTAIN_1497(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1497}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.HAUNTEDFOUNTAIN, ObjectID.FOUNTAIN, ObjectID.WITCHFOUNTAIN,
-		ObjectID.DRAYNOR_FOUNTAIN),
+		ObjectID.FOUNTAIN, ObjectID.WITCHFOUNTAIN),
 
 	/** 2005 def 880 "Fountain", mesh 1497. */
 	CLASSIC_FOUNTAIN_1497_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1497}, 0, 0, -1, Turn.NONE,
@@ -764,11 +763,6 @@ enum RetroScenery
 	CLASSIC_STATUE_OF_GLARIAL_1523(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1523}, 0, 0, -1, Turn.NONE,
 		new short[]{61, 10363}, new short[]{-22483, 6587},
 		ObjectID.STATUE_QUEEN_WATERFALL_QUEST),
-
-	/** 2005 def 588 "Statue steps", mesh 1452. */
-	CLASSIC_STATUE_STEPS_1452(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1452}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.STATUE_BASE),
 
 	/** 2005 def 4116 "Steel Chest", mesh 1249. */
 	CLASSIC_STEEL_CHEST_1249(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1249}, 0, 0, -1, Turn.NONE,
@@ -972,10 +966,10 @@ enum RetroScenery
 		ObjectID.BOARDGAMES_RUNESQUARES_LADDERDOWN_EXPERIENCED, ObjectID.LADDERTOP,
 		ObjectID.LADDERTOP_DIRECTIONAL, ObjectID.DRAGONSLAYER_MELZAR_EXIT_LADDERTOP, 53348, 56229),
 
-	/** 2005 def 133 "Ladder", mesh 1231, intact in the live cache. */
+	/** 2005 def 2797 "Ladder", mesh 1231, intact in the live cache. */
 	CLASSIC_LADDER_1231(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1231}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.PUZZLE_LADDER_TOP, ObjectID.WATCHLADDERDOWN, ObjectID.HAUNTEDMINE_LADDERTOP,
+		ObjectID.WATCHLADDERDOWN, ObjectID.HAUNTEDMINE_LADDERTOP,
 		ObjectID.HAUNTEDMINE_LADDERTOP_1E, ObjectID.HAUNTEDMINE_LADDERTOP_1SW),
 
 	/** 2005 def 2592 "Ladder", mesh 1895, intact in the live cache. */
@@ -1007,11 +1001,6 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.UPASS_LEVER_DOWN, ObjectID.HAUNTEDMINE_POINT_LEVER_INACTIVE, 34845),
 
-	/** 2005 def 2794 "Lever", mesh 2108. */
-	CLASSIC_LEVER_2108(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2108}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.WATCHLEVERUP),
-
 	/** 2005 def 4940 "Lift", mesh 4896. */
 	CLASSIC_LIFT_4896(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4896}, 0, 0, -1, Turn.NONE,
 		new short[]{6689}, new short[]{7851},
@@ -1021,11 +1010,6 @@ enum RetroScenery
 	CLASSIC_MANHOLE_1507(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1507}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.MANHOLECLOSED, ObjectID.PLAGUEMANHOLECLOSED, ObjectID.PISCQUEST_MANHOLE_CLOSED),
-
-	/** 2005 def 882 "Manhole", mesh 1543, intact in the live cache. */
-	CLASSIC_MANHOLE_1543(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1543}, 0, 0, -1, Turn.NONE,
-		new short[]{49}, new short[]{37},
-		ObjectID.MANHOLEOPEN, ObjectID.PISCQUEST_MANHOLE_OPEN),
 
 	/** 2005 def 2545 "Manhole cover", mesh 1507. */
 	CLASSIC_MANHOLE_COVER_1507(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1507}, 0, 0, -1, Turn.NONE,
@@ -1057,11 +1041,6 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.ELEMENTAL_WORKSHOP_SPIRALSTAIRS, 62255),
 
-	/** 2005 def 3415 "Staircase", mesh 1257, intact in the live cache. */
-	CLASSIC_STAIRCASE_1257(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1257}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.ELEMENTAL_WORKSHOP_SPIRALSTAIRSTOP),
-
 	/** 2005 def 4414 "Staircase", mesh 4428. */
 	CLASSIC_STAIRCASE_4428(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4428}, 0, 0, -1, Turn.NONE,
 		new short[]{10334}, new short[]{49},
@@ -1080,21 +1059,20 @@ enum RetroScenery
 		ObjectID.CASTLEWARS_OUTSIDESTAIRS_ZAMORAK,
 		ObjectID.CASTLEWARS_OUTSIDESTAIRS_ZAMORAK_LINKED),
 
-	/** 2005 def 54 "Stairs", mesh 1176. */
+	/** 2005 def 56 "Stairs", mesh 1176. */
 	CLASSIC_STAIRS_1176(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1176}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.TUNNELSTAIRS, ObjectID.TUNNELSTAIRS2, ObjectID.TOTEMTRAPSTAIRS,
-		ObjectID.HAZEELCULTSTAIRS),
+		ObjectID.TUNNELSTAIRS2, ObjectID.TOTEMTRAPSTAIRS, ObjectID.HAZEELCULTSTAIRS),
 
 	/** 2005 def 96 "Stairs", mesh 1176. */
 	CLASSIC_STAIRS_1176_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1176}, 0, 0, -1, Turn.NONE,
 		new short[]{49, 37, 7064}, new short[]{8, 24, 7050},
 		ObjectID.IKOV_DARKSTAIRS),
 
-	/** 2005 def 55 "Stairs", mesh 1268, intact in the live cache. */
+	/** 2005 def 57 "Stairs", mesh 1268, intact in the live cache. */
 	CLASSIC_STAIRS_1268(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1268}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
-		ObjectID.TUNNELSTAIRSTOP, ObjectID.TUNNELSTAIRSTOP2),
+		ObjectID.TUNNELSTAIRSTOP2),
 
 	/** 2005 def 4923 "Stairs", mesh 4878, intact in the live cache. */
 	CLASSIC_STAIRS_4878(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{4878}, 0, 0, -1, Turn.NONE,
@@ -1105,11 +1083,6 @@ enum RetroScenery
 	CLASSIC_STAIRS_4878_2(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{4878}, 0, 0, -1, Turn.NONE,
 		new short[]{6689}, new short[]{7851},
 		ObjectID.HAUNTEDMINE_LIGHT_STAIRS_BOTTOM),
-
-	/** 2005 def 3771 "Stronghold", mesh 3798, intact in the live cache. */
-	CLASSIC_STRONGHOLD_3798(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{3798}, 30, 30, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.TROLL_STRONGHOLD_DOOR),
 
 	/** 2005 def 2078 "Banana Tree", mesh 1630, intact in the live cache. */
 	CLASSIC_BANANA_TREE_1630(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1630}, 0, 0, -1, Turn.NONE,
@@ -1498,7 +1471,7 @@ enum RetroScenery
 	static final Set<RetroScenery> CLASSIC_FURNITURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_AN_EXPERIMENTAL_ANVIL_1251, CLASSIC_WORKBENCH_3462));
 
 	/** The generated access scenery. */
-	static final Set<RetroScenery> CLASSIC_ACCESS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CART_TUNNEL_4887, CLASSIC_STRONGHOLD_3798));
+	static final Set<RetroScenery> CLASSIC_ACCESS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CART_TUNNEL_4887, CLASSIC_STAIRS_4878_2));
 
 	/** The generated nature scenery. */
 	static final Set<RetroScenery> CLASSIC_NATURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BANANA_TREE_1630, CLASSIC_WHEAT_1586));
