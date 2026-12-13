@@ -74,6 +74,11 @@ Under **Scenery**:
 - **Dairy cows**
 - **Fishing spots** — Excluding sailing-specific spots
 - **Stone circle** — the henges and dolmen south of Varrock
+- **Furniture & objects** — tables, chests, crates, beds, drawers, bookcases, cabinets, signposts, market stalls, anvils, ranges and the other household and town objects 2005 drew differently
+- **Ladders, stairs & levers** — ladders, staircases, levers, manholes and cave entrances
+- **Trees, plants & rocks** — dead trees, stumps, jungle plants, mushrooms, ferns, crops and rocks
+
+The last three are found by `./gradlew generateScenery`: every 2005 object whose live namesake, at the same id, is now drawn from a different mesh, kept to the ones a stand-in can reproduce exactly - one model, the same footprint, no animation and no varbit switching.
 
 ![config](img/retronpcswapperconfig.png)
 

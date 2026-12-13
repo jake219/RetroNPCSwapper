@@ -960,6 +960,42 @@ public interface RetroNpcConfig extends Config
 		return true;
 	}
 
+	@ConfigItem(
+		keyName = "swapClassicFurniture",
+		name = "Furniture & objects",
+		description = "Tables, chests, cupboards, crates, bookcases, beds, signposts, furnaces and the other household and town objects 2005 drew differently.",
+		section = scenerySection,
+		position = 9
+	)
+	default boolean swapClassicFurniture()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapClassicAccess",
+		name = "Ladders, stairs & levers",
+		description = "Ladders, staircases, levers, manholes and cave entrances as 2005 drew them.",
+		section = scenerySection,
+		position = 10
+	)
+	default boolean swapClassicAccess()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "swapClassicNature",
+		name = "Trees, plants & rocks",
+		description = "Dead trees, stumps, jungle plants, mushrooms, crops and rocks as 2005 drew them.",
+		section = scenerySection,
+		position = 11
+	)
+	default boolean swapClassicNature()
+	{
+		return true;
+	}
+
 	@ConfigSection(
 			name = "Misc",
 			description = "Plugin-meta settings",

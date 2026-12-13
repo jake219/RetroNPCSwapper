@@ -78,6 +78,22 @@ tasks.register('generateNpcMappings', JavaExec) {
 	}
 }
 
+// Writes the generated scenery into RetroScenery and RetroAssetGenerator, eg:
+//   ./gradlew generateScenery
+//   ./gradlew generateScenery -PretroDir=/path/to/2005cache -PcacheDir=/path/to/LIVE
+tasks.register('generateScenery', JavaExec) {
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'com.retronpcswapper.cache.SceneryGenerator'
+	workingDir = rootDir
+
+	if (project.hasProperty('retroDir')) {
+		args project.property('retroDir').toString()
+	}
+	if (project.hasProperty('cacheDir')) {
+		systemProperty 'retronpcswapper.cacheDir', project.property('cacheDir')
+	}
+}
+
 // Writes retro-humans.json from the Feb-2005 and live caches, eg:
 //   ./gradlew generateHumanMappings
 //   ./gradlew generateHumanMappings -PretroDir=/path/to/2005cache -PcacheDir=/path/to/LIVE

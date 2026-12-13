@@ -1351,6 +1351,18 @@ public class RetroNpcSwapperPlugin extends Plugin
 			wanted.add(RetroScenery.STONE_CIRCLE_DOLMEN);
 			wanted.add(RetroScenery.STONE_CIRCLE_UPPER);
 		}
+		if (config.swapClassicFurniture())
+		{
+			wanted.addAll(RetroScenery.CLASSIC_FURNITURE);
+		}
+		if (config.swapClassicAccess())
+		{
+			wanted.addAll(RetroScenery.CLASSIC_ACCESS);
+		}
+		if (config.swapClassicNature())
+		{
+			wanted.addAll(RetroScenery.CLASSIC_NATURE);
+		}
 		// Disables the modern KQ legs from appearing when Kalphites are enabled
 		if (isCategoryEnabled(RetroNpcCategory.KALPHITES, config))
 		{

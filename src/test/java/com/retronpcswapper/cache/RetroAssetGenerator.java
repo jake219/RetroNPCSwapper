@@ -148,6 +148,34 @@ public class RetroAssetGenerator
 		4221, 4222, 4226, 4235, 4236, 4391, 4843, 4844, 5114, 5209, 5216, 5219, 5225, 5226, 5227, 5228,
 		5398};
 
+	/**
+	 * The hand-written specs, then one per generated scenery mesh (SceneryGenerator). One each,
+	 * because a spec's meshes are counted together against the 254 texture triangles a merged model
+	 * can index, and scenery meshes are never merged with one another. Static, like the well.
+	 */
+	private static List<Spec> withClassicScenery(List<Spec> specs)
+	{
+		List<Spec> all = new ArrayList<>(specs);
+		for (int mesh : CLASSIC_SCENERY_MESHES)
+		{
+			all.add(new Spec("Classic scenery " + mesh, Source.RETRO, Source.RETRO, new int[]{mesh}, new int[]{}));
+		}
+		return all;
+	}
+
+	/** Every 2005 scenery mesh the generated RetroScenery entries draw from the bundle. */
+	// BEGIN GENERATED SCENERY MESHES
+	static final int[] CLASSIC_SCENERY_MESHES = {
+		1079, 1145, 1148, 1150, 1154, 1155, 1156, 1157, 1160, 1167, 1176, 1177, 1178, 1182, 1187, 1195,
+		1199, 1200, 1203, 1206, 1208, 1213, 1214, 1215, 1219, 1225, 1226, 1229, 1232, 1236, 1239, 1243,
+		1245, 1249, 1251, 1262, 1263, 1264, 1271, 1274, 1277, 1284, 1288, 1289, 1291, 1295, 1373, 1390,
+		1391, 1402, 1421, 1451, 1452, 1455, 1468, 1480, 1496, 1497, 1498, 1507, 1540, 1579, 1583, 1586,
+		1591, 1617, 1618, 1621, 1629, 1637, 1641, 1642, 1643, 1645, 1646, 1653, 1655, 1685, 1695, 1698,
+		1701, 1702, 1703, 1704, 1705, 1706, 1711, 1715, 1716, 1724, 1760, 1774, 1796, 1945, 1955, 2013,
+		2024, 2108, 2133, 2134, 2135, 2211, 2739, 2750, 3462, 3806, 3943, 4428, 4566, 4599, 4885, 4896,
+		5290};
+	// END GENERATED SCENERY MESHES
+
 	private static final int[] MUMMY_CLIPS = {
 		AnimationID.DESERTTREASURE_MUMMY_WALK, AnimationID.DESERTTREASURE_MUMMY_ATTACK,
 		AnimationID.DESERTTREASURE_MUMMY_BLOCK, AnimationID.DESERTTREASURE_MUMMY_READY,
@@ -157,7 +185,7 @@ public class RetroAssetGenerator
 	 * What to bundle. Each model id becomes its own bundle mesh; an NPC built from parts has them
 	 * merged at runtime. A body mesh named by several specs is decoded and stored once.
 	 */
-	private static final List<Spec> SPECS = Arrays.asList(
+	private static final List<Spec> SPECS = withClassicScenery(Arrays.asList(
 		// Not shipped for its own sake - the skeleton exists in both caches and the client can
 		// animate it, which makes it the only mesh the skinner can be checked against in game.
 		// Its clips stay live for the same reason.
@@ -588,7 +616,7 @@ public class RetroAssetGenerator
 		// head rig moves, so it sits with the Nov heads and is posed by their emotes
 		Spec.keyed("Mummy chathead", RetroAssetBundle.NOV_HUMAN_KEY_BASE,
 			Source.RETRO_2006, Source.RETRO_2006, new int[]{16347}, new int[]{})
-	);
+	));
 
 	/**
 	 * Clips whose frames survive in the live cache under no sequence. The 2006 mummy emerge: live
