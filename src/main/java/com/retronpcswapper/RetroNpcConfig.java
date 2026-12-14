@@ -856,6 +856,18 @@ public interface RetroNpcConfig extends Config
 		return true;
 	}
 
+	@ConfigItem(
+		keyName = "swapItemIcons",
+		name = "Item icons",
+		description = "Restore the 2005 inventory icons, and the models on the ground, of every item 2005 drew differently.",
+		section = itemsSection,
+		position = 2
+	)
+	default boolean swapItemIcons()
+	{
+		return true;
+	}
+
 	@ConfigSection(
 		name = "Scenery",
 		description = "Retro scenery models",

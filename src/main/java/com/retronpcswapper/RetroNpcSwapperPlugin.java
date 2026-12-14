@@ -185,6 +185,9 @@ public class RetroNpcSwapperPlugin extends Plugin
 	private RetroShieldSwapper shieldSwapper;
 
 	@Inject
+	private RetroItemIconSwapper itemIconSwapper;
+
+	@Inject
 	private RetroScenerySwapper scenerySwapper;
 
 	@Inject
@@ -366,6 +369,7 @@ public class RetroNpcSwapperPlugin extends Plugin
 			withdrawModels();
 			resetAllModifiedNpcs();
 			shieldSwapper.shutDown();
+			itemIconSwapper.shutDown();
 			// Ahead of the clear, so the dialogue head is put back before the heads it drew go
 			chatheadSwapper.stop();
 			modelCache.clear();
@@ -393,6 +397,20 @@ public class RetroNpcSwapperPlugin extends Plugin
 
 			RetroNpcMapping.load(entries);
 			log.info("Loaded {} retro NPC mappings", entries.size());
+		}
+
+		try (InputStream in = RetroNpcSwapperPlugin.class.getResourceAsStream("retro-items.json"))
+		{
+			if (in == null)
+			{
+				throw new IOException("retro-items.json resource is missing");
+			}
+
+			List<RetroItemIcon> items = gson.fromJson(
+				new InputStreamReader(in, StandardCharsets.UTF_8),
+				new TypeToken<List<RetroItemIcon>>() {}.getType());
+			itemIconSwapper.load(items);
+			log.debug("Loaded {} retro item icons", itemIconSwapper.size());
 		}
 
 		try (InputStream in = RetroNpcSwapperPlugin.class.getResourceAsStream("retro-humans.json"))
@@ -761,6 +779,7 @@ public class RetroNpcSwapperPlugin extends Plugin
 	public void onPostItemComposition(PostItemComposition event)
 	{
 		shieldSwapper.onPostItemComposition(event.getItemComposition());
+		itemIconSwapper.onPostItemComposition(event.getItemComposition());
 	}
 
 	@Subscribe
@@ -1333,6 +1352,7 @@ public class RetroNpcSwapperPlugin extends Plugin
 		boolean shield = config.swapAntiDragonShield() && allowed;
 		// Without the wrapper there is no draw to swap the worn shield in at, and nothing to undo
 		shieldSwapper.refresh(shield, shield);
+		itemIconSwapper.refresh(config.swapItemIcons() && allowed);
 		// Likewise the scenery
 		scenerySwapper.refresh(allowed && wrapper != null ? wantedScenery(config) : EnumSet.noneOf(RetroScenery.class));
 		publishModels();

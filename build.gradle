@@ -94,6 +94,21 @@ tasks.register('generateScenery', JavaExec) {
 	}
 }
 
+// Writes retro-items.json from the Feb-2005 and live caches, eg:
+//   ./gradlew generateItemIcons
+tasks.register('generateItemIcons', JavaExec) {
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'com.retronpcswapper.cache.ItemIconGenerator'
+	workingDir = rootDir
+
+	if (project.hasProperty('retroDir')) {
+		args project.property('retroDir').toString()
+	}
+	if (project.hasProperty('cacheDir')) {
+		systemProperty 'retronpcswapper.cacheDir', project.property('cacheDir')
+	}
+}
+
 // Writes retro-humans.json from the Feb-2005 and live caches, eg:
 //   ./gradlew generateHumanMappings
 //   ./gradlew generateHumanMappings -PretroDir=/path/to/2005cache -PcacheDir=/path/to/LIVE

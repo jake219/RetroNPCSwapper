@@ -605,6 +605,12 @@ public class SceneryGenerator
 	 */
 	static boolean looksDifferent(ModelDefinition old, ModelDefinition live, ObjectDefinition def, int turn)
 	{
+		return looksDifferent(old, live, def.getModelSizeX(), def.getModelSizeHeight(), def.getModelSizeY(), turn);
+	}
+
+	/** {@link #looksDifferent} for a live mesh drawn at the given scale, 128 for none. */
+	static boolean looksDifferent(ModelDefinition old, ModelDefinition live, int scaleX, int scaleY, int scaleZ, int turn)
+	{
 		int few = Math.min(old.vertexCount, live.vertexCount);
 		int many = Math.max(old.vertexCount, live.vertexCount);
 		if (many >= few * 2)
@@ -632,7 +638,7 @@ public class SceneryGenerator
 		}
 
 		float[][] a = positions(old, turn, 128, 128, 128);
-		float[][] b = positions(live, 0, def.getModelSizeX(), def.getModelSizeHeight(), def.getModelSizeY());
+		float[][] b = positions(live, 0, scaleX, scaleY, scaleZ);
 		double diagonal = Math.max(Math.max(diagonal(a), diagonal(b)), 1);
 		double apart = (meanNearest(a, b) + meanNearest(b, a)) / 2;
 		return apart / diagonal >= 0.07;

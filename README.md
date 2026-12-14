@@ -79,6 +79,7 @@ Under **Scenery**:
 - **Trees, plants & rocks** — dead trees, stumps, jungle trees, plants, ferns and crops
 - **Doors, gates & walls** — the flat 2005 doors, gates, fences and railings
 - **Floor & wall decorations** — dragon's head trophies, shelves and a few other decorations
+- **Item icons** — the 2005 inventory icons, and models on the ground, of the items whose 2005 model the game still holds
 
 The last five are found by `./gradlew generateScenery`: every 2005 object whose live namesake, at the same id, now looks different, kept to the ones a stand-in can reproduce exactly - no animation, scaling or varbit switching. Most trees, bushes, flowers and rocks are not among them because they still use their 2005 models.
 
