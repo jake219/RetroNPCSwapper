@@ -3771,6 +3771,11 @@ public class RetroNpcMapping
 		{
 			builder.recolors(entry.getOriginalColors(), entry.getReplacementColors());
 		}
+		int[] paintedOver = entry.getPaintedOver();
+		for (int pair = 0; paintedOver != null && pair + 1 < paintedOver.length; pair += 2)
+		{
+			builder.paintedOver(paintedOver[pair], paintedOver[pair + 1]);
+		}
 		return builder.build();
 	}
 

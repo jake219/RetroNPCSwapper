@@ -165,10 +165,15 @@ public class HumanMappingGenerator
 		{
 			throw new IOException("Could not read the Feb-2005 cache at " + febDir.getAbsolutePath());
 		}
+		Map<RetroNpcDefinition, int[]> paintedOver = new HashMap<>();
 		try
 		{
 			chosen.keySet().removeIf(def -> Arrays.stream(def.getModels())
 				.anyMatch(part -> RetroRigVerifier.decodeRetroModel(retro, part) == null));
+			for (RetroNpcDefinition def : chosen.keySet())
+			{
+				paintedOver.put(def, paintedOver(retro, def.getModels()));
+			}
 		}
 		finally
 		{
@@ -186,7 +191,7 @@ public class HumanMappingGenerator
 				short[] replace = def.getReplacementColors() == null ? new short[0] : def.getReplacementColors();
 				entries.add(new RetroHumanEntry(def.getId(), def.getName(), ids, def.getModels(),
 					def.getStanceAnimation() != -1 ? def.getStanceAnimation() : 808, def.getWalkAnimation(),
-					def.getScaleXZ(), def.getScaleY(), find, replace));
+					def.getScaleXZ(), def.getScaleY(), find, replace, paintedOver.get(def)));
 			});
 		return entries;
 	}
@@ -278,6 +283,164 @@ public class HumanMappingGenerator
 			RetroNpcMapping.load(new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8),
 				new TypeToken<List<RetroNpcMappingEntry>>() {}.getType()));
 		}
+	}
+
+	/** How near a part's vertex must lie to another part's surface to count as lying on it. */
+	private static final float ON_SURFACE = 1.5f;
+
+	/** The share of a part's vertices that must lie on another part for it to be painted on that part. */
+	private static final float PAINTED_SHARE = 0.6f;
+
+	/**
+	 * The pairs of parts, lower then upper, where 2005 drew the upper on the lower by priority: at
+	 * least {@link #PAINTED_SHARE} of the upper's vertices lie on the lower's surface - a collar on
+	 * a shirt, an apron on a skirt. A depth-buffered renderer cannot tell such faces apart from the
+	 * surface under them and flickers between the two, so the plugin lifts the upper in front, as
+	 * it does for the hand-built humans' pairs. Where two parts each lie on the other, the smaller
+	 * is the upper.
+	 */
+	static int[] paintedOver(RetroCacheReader retro, int[] parts)
+	{
+		List<net.runelite.cache.definitions.ModelDefinition> meshes = new ArrayList<>();
+		for (int part : parts)
+		{
+			meshes.add(RetroRigVerifier.decodeRetroModel(retro, part));
+		}
+
+		List<Integer> pairs = new ArrayList<>();
+		for (int upper = 0; upper < parts.length; upper++)
+		{
+			for (int lower = 0; lower < parts.length; lower++)
+			{
+				if (upper == lower || parts[upper] == parts[lower])
+				{
+					continue;
+				}
+				net.runelite.cache.definitions.ModelDefinition up = meshes.get(upper);
+				net.runelite.cache.definitions.ModelDefinition low = meshes.get(lower);
+				if (onSurfaceShare(up, low) >= PAINTED_SHARE
+					&& (onSurfaceShare(low, up) < PAINTED_SHARE || up.vertexCount < low.vertexCount))
+				{
+					pairs.add(parts[lower]);
+					pairs.add(parts[upper]);
+				}
+			}
+		}
+		return pairs.stream().mapToInt(Integer::intValue).toArray();
+	}
+
+	/** The share of {@code part}'s vertices within {@link #ON_SURFACE} of one of {@code surface}'s faces. */
+	static float onSurfaceShare(net.runelite.cache.definitions.ModelDefinition part,
+		net.runelite.cache.definitions.ModelDefinition surface)
+	{
+		if (part.vertexCount == 0)
+		{
+			return 0;
+		}
+		int on = 0;
+		for (int v = 0; v < part.vertexCount; v++)
+		{
+			float px = part.vertexX[v];
+			float py = part.vertexY[v];
+			float pz = part.vertexZ[v];
+			for (int f = 0; f < surface.faceCount; f++)
+			{
+				if (distanceToTriangle(px, py, pz, surface, f) <= ON_SURFACE)
+				{
+					on++;
+					break;
+				}
+			}
+		}
+		return on / (float) part.vertexCount;
+	}
+
+	/** The distance from a point to one face of a mesh. */
+	private static float distanceToTriangle(float px, float py, float pz,
+		net.runelite.cache.definitions.ModelDefinition mesh, int face)
+	{
+		int a = mesh.faceIndices1[face];
+		int b = mesh.faceIndices2[face];
+		int c = mesh.faceIndices3[face];
+		float[] p = {px, py, pz};
+		float[] A = {mesh.vertexX[a], mesh.vertexY[a], mesh.vertexZ[a]};
+		float[] B = {mesh.vertexX[b], mesh.vertexY[b], mesh.vertexZ[b]};
+		float[] C = {mesh.vertexX[c], mesh.vertexY[c], mesh.vertexZ[c]};
+		float[] closest = closestOnTriangle(p, A, B, C);
+		float dx = p[0] - closest[0];
+		float dy = p[1] - closest[1];
+		float dz = p[2] - closest[2];
+		return (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+	}
+
+	/** The closest point of a triangle to a point (Ericson, Real-Time Collision Detection, 5.1.5). */
+	private static float[] closestOnTriangle(float[] p, float[] a, float[] b, float[] c)
+	{
+		float[] ab = sub(b, a);
+		float[] ac = sub(c, a);
+		float[] ap = sub(p, a);
+		float d1 = dot(ab, ap);
+		float d2 = dot(ac, ap);
+		if (d1 <= 0 && d2 <= 0)
+		{
+			return a;
+		}
+		float[] bp = sub(p, b);
+		float d3 = dot(ab, bp);
+		float d4 = dot(ac, bp);
+		if (d3 >= 0 && d4 <= d3)
+		{
+			return b;
+		}
+		float vc = d1 * d4 - d3 * d2;
+		if (vc <= 0 && d1 >= 0 && d3 <= 0)
+		{
+			float v = d1 / (d1 - d3);
+			return add(a, scale(ab, v));
+		}
+		float[] cp = sub(p, c);
+		float d5 = dot(ab, cp);
+		float d6 = dot(ac, cp);
+		if (d6 >= 0 && d5 <= d6)
+		{
+			return c;
+		}
+		float vb = d5 * d2 - d1 * d6;
+		if (vb <= 0 && d2 >= 0 && d6 <= 0)
+		{
+			float w = d2 / (d2 - d6);
+			return add(a, scale(ac, w));
+		}
+		float va = d3 * d6 - d5 * d4;
+		if (va <= 0 && (d4 - d3) >= 0 && (d5 - d6) >= 0)
+		{
+			float w = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+			return add(b, scale(sub(c, b), w));
+		}
+		float denom = 1f / (va + vb + vc);
+		float v = vb * denom;
+		float w = vc * denom;
+		return add(a, add(scale(ab, v), scale(ac, w)));
+	}
+
+	private static float[] sub(float[] x, float[] y)
+	{
+		return new float[]{x[0] - y[0], x[1] - y[1], x[2] - y[2]};
+	}
+
+	private static float[] add(float[] x, float[] y)
+	{
+		return new float[]{x[0] + y[0], x[1] + y[1], x[2] + y[2]};
+	}
+
+	private static float[] scale(float[] x, float s)
+	{
+		return new float[]{x[0] * s, x[1] * s, x[2] * s};
+	}
+
+	private static float dot(float[] x, float[] y)
+	{
+		return x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
 	}
 
 	/** Every part the humans name, for the bundle. */

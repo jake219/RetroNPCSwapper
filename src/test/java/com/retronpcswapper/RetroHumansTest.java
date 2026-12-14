@@ -154,4 +154,45 @@ public class RetroHumansTest
 			assertNotNull("clip " + clip, bundle.getClip(clip));
 		}
 	}
+
+	/** The banker's collar lies on his shirt, and 2005 drew it on top by priority; it is lifted in front. */
+	@Test
+	public void testTheBankersCollarIsPaintedOverHisShirt()
+	{
+		RetroNpcData banker = RetroNpcMapping.get(NpcID.BANKER1, "Banker");
+		assertNotNull(banker);
+		if (banker.getCategory() == RetroNpcCategory.HUMANS)
+		{
+			int[] pairs = banker.getPaintedOver();
+			boolean collar = false;
+			for (int pair = 0; pair + 1 < pairs.length; pair += 2)
+			{
+				collar |= pairs[pair] == 292 && pairs[pair + 1] == 320;
+			}
+			assertTrue("collar 320 over shirt 292", collar);
+		}
+	}
+
+	@Test
+	public void testEveryPaintedPairNamesTwoOfItsParts()
+	{
+		for (RetroHumanEntry entry : humans)
+		{
+			int[] pairs = entry.getPaintedOver();
+			if (pairs == null)
+			{
+				continue;
+			}
+			assertEquals(entry.getName(), 0, pairs.length % 2);
+			Set<Integer> parts = new HashSet<>();
+			for (int part : entry.getModelIds())
+			{
+				parts.add(part);
+			}
+			for (int part : pairs)
+			{
+				assertTrue(entry.getName() + " part " + part, parts.contains(part));
+			}
+		}
+	}
 }

@@ -46,6 +46,11 @@ public class RetroHumanEntry
 	private int scaleY = 128;
 	private short[] originalColors;
 	private short[] replacementColors;
+	/**
+	 * Pairs of parts, lower then upper, where the upper lies on the lower and 2005 drew it on top by
+	 * priority - a collar on a shirt. See {@link RetroNpcData#getPaintedOver()}.
+	 */
+	private int[] paintedOver;
 
 	// No-arg constructor for Gson
 	public RetroHumanEntry()
@@ -53,7 +58,7 @@ public class RetroHumanEntry
 	}
 
 	public RetroHumanEntry(int definition, String name, int[] npcIds, int[] modelIds, int idleAnim, int walkAnim,
-		int scaleXZ, int scaleY, short[] originalColors, short[] replacementColors)
+		int scaleXZ, int scaleY, short[] originalColors, short[] replacementColors, int[] paintedOver)
 	{
 		this.definition = definition;
 		this.name = name;
@@ -65,5 +70,6 @@ public class RetroHumanEntry
 		this.scaleY = scaleY;
 		this.originalColors = originalColors;
 		this.replacementColors = replacementColors;
+		this.paintedOver = paintedOver;
 	}
 }
