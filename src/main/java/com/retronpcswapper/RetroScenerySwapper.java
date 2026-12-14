@@ -922,6 +922,29 @@ public class RetroScenerySwapper implements RenderCallback
 	}
 
 	/**
+	 * A live cache model with the 2005 definition's recolour pairs applied, as {@link #recolor}
+	 * applies them to a bundled mesh: to a flat face's colour and to a textured face's texture,
+	 * which the 2005 client kept in the same place - the 2005 door is rock, texture 2, made a
+	 * wooden door, texture 0, by its definition.
+	 */
+	private static ModelData recolored(ModelData data, RetroScenery scenery)
+	{
+		short[] find = scenery.getRecolorFind();
+		if (find.length == 0)
+		{
+			return data;
+		}
+		short[] replace = scenery.getRecolorReplace();
+		ModelData copy = data.cloneColors().cloneTextures();
+		for (int pair = 0; pair < find.length; pair++)
+		{
+			copy.recolor(find[pair], replace[pair]);
+			copy.retexture(find[pair], replace[pair]);
+		}
+		return copy;
+	}
+
+	/**
 	 * The live model a scenery's stand-ins at one quarter turn carry - lit afresh, so the instance is
 	 * that scenery's at that turn alone and is told apart at draw time from every other model, its
 	 * own live copy included.
@@ -943,7 +966,7 @@ public class RetroScenerySwapper implements RenderCallback
 			}
 			else if (scenery.source == RetroScenery.Source.LIVE_CACHE)
 			{
-				carrier = rotate(data.cloneVertices(), quarterTurns).light(
+				carrier = rotate(recolored(data.cloneVertices(), scenery), quarterTurns).light(
 					ModelData.DEFAULT_AMBIENT + scenery.ambient,
 					ModelData.DEFAULT_CONTRAST + scenery.contrast * CONTRAST_STEP,
 					ModelData.DEFAULT_X, ModelData.DEFAULT_Y, ModelData.DEFAULT_Z);
