@@ -250,4 +250,18 @@ public class RetroClassicSceneryTest
 		assertArrayEquals(new int[]{0}, mirrored.getFaceIndices3());
 		assertArrayEquals(mesh.getVerticesZ(), RetroScenerySwapper.mirror(mirrored).getVerticesZ(), 0);
 	}
+
+	/** As in the 2005 client, a recolour pair retextures a textured face and recolours a flat one. */
+	@Test
+	public void testARecolourRetexturesATexturedFace()
+	{
+		RetroMesh door = new RetroMesh(1, 0, new float[]{0, 1, 0, 1}, new float[]{0, 0, 1, 1}, new float[]{0, 0, 0, 0},
+			new int[]{0, 1}, new int[]{1, 2}, new int[]{2, 3}, new short[]{127, 2},
+			null, null, null, new short[]{2, -1}, null, null, null, null, null);
+		RetroMesh recoloured = RetroScenerySwapper.recolor(door, new short[]{2}, new short[]{0});
+
+		// The textured face's rock (2) becomes the wooden door (0); the flat face of colour 2 is recoloured
+		assertArrayEquals(new short[]{0, -1}, recoloured.getFaceTextures());
+		assertArrayEquals(new short[]{127, 0}, recoloured.getFaceColors());
+	}
 }

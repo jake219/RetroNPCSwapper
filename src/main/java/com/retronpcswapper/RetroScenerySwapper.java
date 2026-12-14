@@ -887,14 +887,27 @@ public class RetroScenerySwapper implements RenderCallback
 			return mesh;
 		}
 
+		// The 2005 client kept a textured face's texture in its colour, so a definition's recolour
+		// pairs retextured as well: the 2005 door model is rock, texture 2, and the door definition
+		// recolours 2 to 0, the wooden door. A textured face matches by its texture, a flat one by
+		// its colour
 		short[] colors = mesh.getFaceColors().clone();
+		short[] textures = mesh.getFaceTextures() == null ? null : mesh.getFaceTextures().clone();
 		for (int face = 0; face < colors.length; face++)
 		{
+			boolean textured = textures != null && textures[face] >= 0;
 			for (int pair = 0; pair < find.length; pair++)
 			{
-				if (colors[face] == find[pair])
+				if (textured ? textures[face] == find[pair] : colors[face] == find[pair])
 				{
-					colors[face] = replace[pair];
+					if (textured)
+					{
+						textures[face] = replace[pair];
+					}
+					else
+					{
+						colors[face] = replace[pair];
+					}
 					break;
 				}
 			}
@@ -903,7 +916,7 @@ public class RetroScenerySwapper implements RenderCallback
 		return new RetroMesh(mesh.getId(), mesh.getPriority(), mesh.getVerticesX(), mesh.getVerticesY(),
 			mesh.getVerticesZ(), mesh.getFaceIndices1(), mesh.getFaceIndices2(), mesh.getFaceIndices3(),
 			colors, mesh.getFaceRenderTypes(), mesh.getFaceTransparencies(),
-			mesh.getFaceRenderPriorities(), mesh.getFaceTextures(),
+			mesh.getFaceRenderPriorities(), textures,
 			mesh.getTextureCoords(), mesh.getTexIndices1(), mesh.getTexIndices2(), mesh.getTexIndices3(),
 			mesh.getVertexGroups());
 	}

@@ -200,12 +200,28 @@ public class SceneryGenerator
 
 		Map<String, Entry> byKey = new LinkedHashMap<>();
 		Set<Integer> taken = new HashSet<>(claimed);
+		// Each live wall object's name, by id, for keepPairsWhole
+		Map<Integer, String> liveNames = new HashMap<>();
 		try (Store store = new Store(liveDir))
 		{
 			store.load();
 			RetroTextureMap textures = RetroTextureMap.build(retro, store);
 			ObjectManager objects = new ObjectManager(store);
 			objects.load();
+			for (ObjectDefinition object : objects.getObjects())
+			{
+				if (object.getName() != null && !"null".equals(object.getName()) && object.getObjectTypes() != null)
+				{
+					for (int type : object.getObjectTypes())
+					{
+						if (type == 0 || type == 9)
+						{
+							liveNames.put(object.getId(), object.getName().toLowerCase(Locale.ROOT));
+							break;
+						}
+					}
+				}
+			}
 
 			for (RetroLocDefinition def : new TreeMap<>(feb).values())
 			{
@@ -230,11 +246,18 @@ public class SceneryGenerator
 					ModelDefinition old = RetroRigVerifier.decodeRetroModel(retro, mesh);
 					ModelDefinition liveMesh = load(store, liveModel);
 					// A rigged 2005 mesh was animated by something the stand-in does not reproduce
-					// A mesh textured with a 2005 texture the live cache no longer has - the fern and palm
-					// leaves, a bush, a cabbage - would be drawn flat, and a solid green leaf is no closer
-					// to 2005 than the live plant is
 					if (old == null || old.vertexCount == 0 || (old.getVertexGroups() != null && old.getVertexGroups().length > 0)
-						|| liveMesh == null || liveMesh.vertexCount == 0 || textures.hasGoneTexture(old))
+						|| liveMesh == null || liveMesh.vertexCount == 0)
+					{
+						continue;
+					}
+
+					// The definition's recolours, with the pairs that retexture - see texturedRecolours -
+					// put in live texture ids. Null when one lands on a texture the live cache no longer
+					// has, or the mesh keeps one: drawn flat, a fern's cutout leaves are solid green
+					// panels, no closer to 2005 than the live plant
+					short[][] recolours = texturedRecolours(def, old, textures);
+					if (recolours == null)
 					{
 						continue;
 					}
@@ -260,8 +283,8 @@ public class SceneryGenerator
 					entry.liveCache = intactAtId && !entry.mirrored;
 					entry.ambient = def.getAmbient();
 					entry.contrast = def.getContrast();
-					entry.find = def.getOriginalColors() == null ? new short[0] : def.getOriginalColors();
-					entry.replace = def.getReplacementColors() == null ? new short[0] : def.getReplacementColors();
+					entry.find = recolours[0];
+					entry.replace = recolours[1];
 					entry.turn = turn;
 					entry.placement = placement;
 					entry.group = groupOf(entry.name, placement);
@@ -322,7 +345,10 @@ public class SceneryGenerator
 			retro.close();
 		}
 
+		keepPairsWhole(byKey.values(), liveNames);
+
 		List<Entry> entries = new ArrayList<>(byKey.values());
+		entries.removeIf(e -> e.objectIds.isEmpty());
 		entries.sort(Comparator.comparing((Entry e) -> e.group)
 			.thenComparing(e -> e.name.toLowerCase(Locale.ROOT))
 			.thenComparingInt(e -> e.mesh)
@@ -338,6 +364,107 @@ public class SceneryGenerator
 			entry.constant = seen == 1 ? base : base + "_" + seen;
 		}
 		return entries;
+	}
+
+	/**
+	 * A definition's recolour pairs as the stand-in applies them, or null when the 2005 look cannot
+	 * be drawn. The 2005 client kept a textured face's texture id in its colour, so a pair whose
+	 * colour to find is a texture the mesh uses retextured it - the 2005 door model is rock, texture
+	 * 2, and the door recolours 2 to 0, the wooden door. Such a pair is put in live texture ids. Null
+	 * when, after the pairs, a face would be drawn with a texture the live cache no longer has.
+	 */
+	static short[][] texturedRecolours(RetroLocDefinition def, ModelDefinition mesh, RetroTextureMap textures)
+	{
+		short[] find = def.getOriginalColors() == null ? new short[0] : def.getOriginalColors().clone();
+		short[] replace = def.getReplacementColors() == null ? new short[0] : def.getReplacementColors().clone();
+
+		Set<Integer> used = new HashSet<>();
+		if (mesh.faceTextures != null)
+		{
+			for (short texture : mesh.faceTextures)
+			{
+				if (texture >= 0)
+				{
+					used.add((int) texture);
+				}
+			}
+		}
+
+		Set<Integer> drawn = new HashSet<>(used);
+		for (int pair = 0; pair < find.length && pair < replace.length; pair++)
+		{
+			if (!used.contains((int) find[pair]))
+			{
+				continue;
+			}
+			drawn.remove((int) find[pair]);
+			drawn.add((int) replace[pair]);
+			int liveFind = textures.liveTexture(find[pair]);
+			int liveReplace = textures.liveTexture(replace[pair]);
+			if (liveFind < 0 || liveReplace < 0)
+			{
+				return null;
+			}
+			find[pair] = (short) liveFind;
+			replace[pair] = (short) liveReplace;
+		}
+
+		for (int texture : drawn)
+		{
+			if (textures.liveTexture(texture) < 0)
+			{
+				return null;
+			}
+		}
+		return new short[][]{find, replace};
+	}
+
+	/**
+	 * Drops every door or gate leaf whose other leaf stays live. The two leaves of a double door or
+	 * gate are often two objects of their own, with ids next to each other and models of their own,
+	 * and a pair drawn half 2005 and half live looks broken; whole or not at all. A leaf's partner is
+	 * a named wall object within two ids of it, of the same name, and restored as the same kind of
+	 * wall. Repeated until nothing more drops, as one dropped leaf can leave another alone.
+	 */
+	static void keepPairsWhole(java.util.Collection<Entry> entries, Map<Integer, String> liveNames)
+	{
+		boolean dropped = true;
+		while (dropped)
+		{
+			dropped = false;
+			Map<String, Set<Integer>> restored = new HashMap<>();
+			for (Entry entry : entries)
+			{
+				restored.computeIfAbsent(entry.placement, k -> new HashSet<>()).addAll(entry.objectIds);
+			}
+
+			for (Entry entry : entries)
+			{
+				if (!entry.placement.endsWith("WALL"))
+				{
+					continue;
+				}
+				Set<Integer> same = restored.get(entry.placement);
+				for (java.util.Iterator<Integer> ids = entry.objectIds.iterator(); ids.hasNext(); )
+				{
+					int id = ids.next();
+					String name = liveNames.get(id);
+					if (name == null)
+					{
+						continue;
+					}
+					for (int partner = id - 2; partner <= id + 2; partner++)
+					{
+						if (partner != id && name.equals(liveNames.get(partner)) && !same.contains(partner))
+						{
+							ids.remove();
+							dropped = true;
+							break;
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/** The entry a twin's copy belongs in: the twin's own, or its mirrored counterpart, made as needed. */
