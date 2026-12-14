@@ -147,6 +147,23 @@ final class RetroTextureMap
 		}
 	}
 
+	/** Whether any face of a decoded 2005 model uses a texture the live cache no longer has. */
+	boolean hasGoneTexture(ModelDefinition model)
+	{
+		if (model.faceTextures == null)
+		{
+			return false;
+		}
+		for (short texture : model.faceTextures)
+		{
+			if (texture >= 0 && liveTexture(texture) < 0)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** The live texture a 2005 one is, or -1 when it is gone. For tests and the generator's log. */
 	int liveTexture(int retroTexture)
 	{

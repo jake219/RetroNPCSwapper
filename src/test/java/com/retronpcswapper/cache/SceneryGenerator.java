@@ -203,6 +203,7 @@ public class SceneryGenerator
 		try (Store store = new Store(liveDir))
 		{
 			store.load();
+			RetroTextureMap textures = RetroTextureMap.build(retro, store);
 			ObjectManager objects = new ObjectManager(store);
 			objects.load();
 
@@ -229,8 +230,11 @@ public class SceneryGenerator
 					ModelDefinition old = RetroRigVerifier.decodeRetroModel(retro, mesh);
 					ModelDefinition liveMesh = load(store, liveModel);
 					// A rigged 2005 mesh was animated by something the stand-in does not reproduce
+					// A mesh textured with a 2005 texture the live cache no longer has - the fern and palm
+					// leaves, a bush, a cabbage - would be drawn flat, and a solid green leaf is no closer
+					// to 2005 than the live plant is
 					if (old == null || old.vertexCount == 0 || (old.getVertexGroups() != null && old.getVertexGroups().length > 0)
-						|| liveMesh == null || liveMesh.vertexCount == 0)
+						|| liveMesh == null || liveMesh.vertexCount == 0 || textures.hasGoneTexture(old))
 					{
 						continue;
 					}

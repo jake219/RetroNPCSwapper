@@ -839,35 +839,10 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.HOLLOWTREE),
 
-	/** 2005 def 1401 "Jungle plant", mesh 1678, intact in the live cache. */
-	CLASSIC_JUNGLE_PLANT_1678(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1678}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.JUNGLEPLANT2, ObjectID.MM_JUNGLEPLANT2),
-
-	/** 2005 def 2889 "Jungle Tree", mesh 1701. */
-	CLASSIC_JUNGLE_TREE_1701(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1701}, 40, 0, -1, Turn.NONE,
-		new short[]{61, 49, 41}, new short[]{16916, 13840, 4626},
-		ObjectID.KHARAZI_JUNGLE_TREE1, ObjectID.MM_BUSH_KHARAZI_JUNGLE_TREE1),
-
-	/** 2005 def 4820 "Jungle Tree", mesh 1702. */
-	CLASSIC_JUNGLE_TREE_1702(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1702}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MM_BUSH_KHARAZI_JUNGLE_TREE2),
-
-	/** 2005 def 1302 "Leafy tree", mesh 1702. */
-	CLASSIC_LEAFY_TREE_1702(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1702}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.JUNGLETREE2),
-
 	/** 2005 def 309 "Log pile", mesh 1468. */
 	CLASSIC_LOG_PILE_1468(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1468}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.LOGPILE),
-
-	/** 2005 def 4674 "Maple tree", mesh 1591. */
-	CLASSIC_MAPLE_TREE_1591(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1591}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MISC_DUMMY_MAPLETREE, ObjectID.MAPLETREE),
 
 	/** 2005 def 3366 "Onion", mesh 2750. */
 	CLASSIC_ONION_2750(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{2750}, 0, 0, -1, Turn.NONE,
@@ -879,42 +854,6 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.PLANT1, 50094, 50095),
 
-	/** 2005 def 1392 "Plant", mesh 1642. */
-	CLASSIC_PLANT_1642(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1642}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.PLANT2, 63325),
-
-	/** 2005 def 5331 "Plant", mesh 1642. */
-	CLASSIC_PLANT_1642_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1642}, 40, 0, -1, Turn.NONE,
-		new short[]{61, 49, 41, 37, 33}, new short[]{14742, 14866, 10768, 11144, 11140},
-		ObjectID.AHOY_PLANT_1, 57793, 58453, 58454),
-
-	/** 2005 def 1393 "Plant", mesh 1643. */
-	CLASSIC_PLANT_1643(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1643}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.PLANT3, ObjectID.HUNTING_TRAIL_CLUE3_0, ObjectID.HUNTING_TRAIL_CLUE3_4,
-		ObjectID.HUNTING_TRAIL_CLUE3_8, ObjectID.HUNTING_TRAIL_CLUE4_0,
-		ObjectID.HUNTING_TRAIL_CLUE4_4, ObjectID.HUNTING_TRAIL_CLUE1_0,
-		ObjectID.HUNTING_TRAIL_CLUE1_4, ObjectID.HUNTING_TRAIL_CLUE1_8,
-		ObjectID.HUNTING_TRAIL_CLUE1_12, ObjectID.HUNTING_TRAIL_CLUE2_0,
-		ObjectID.HUNTING_TRAIL_CLUE2_4, ObjectID.HUNTING_TRAIL_CLUE2_8,
-		ObjectID.HUNTING_TRAIL_CLUE2_12, 33587, 33588),
-
-	/** 2005 def 5332 "Plant", mesh 1643. */
-	CLASSIC_PLANT_1643_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1643}, 40, 0, -1, Turn.NONE,
-		new short[]{61, 49, 24, 41, 37, 33}, new short[]{14742, 14866, 14866, 10768, 11144, 11140},
-		ObjectID.AHOY_PLANT_2),
-
-	/** 2005 def 1394 "Plant", mesh 1645. */
-	CLASSIC_PLANT_1645(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1645}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.PLANT4),
-
-	/** 2005 def 5333 "Plant", mesh 1645. */
-	CLASSIC_PLANT_1645_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1645}, 40, 0, -1, Turn.NONE,
-		new short[]{61, 49, 41}, new short[]{14742, 14866, 11144},
-		ObjectID.AHOY_PLANT_3, 57792, 58450, 58451),
-
 	/** 2005 def 312 "Potato", mesh 1698. */
 	CLASSIC_POTATO_1698(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1698}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -924,21 +863,6 @@ enum RetroScenery
 	CLASSIC_THISTLE_1724(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1724}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.THISTLE),
-
-	/** 2005 def 1301 "Tree", mesh 1701. */
-	CLASSIC_TREE_1701(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1701}, 40, 0, -1, Turn.NONE,
-		new short[]{61, 49, 41}, new short[]{16916, 13840, 4626},
-		ObjectID.JUNGLETREE1, 53188),
-
-	/** 2005 def 1303 "Tree", mesh 1701. */
-	CLASSIC_TREE_1701_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1701}, 0, 0, -1, Turn.NONE,
-		new short[]{61, 49, 41}, new short[]{15799, 15923, 6583},
-		ObjectID.JUNGLETREE1_KARAMJA, ObjectID.DRAGON_SLAYER_QIP_JUNGLE_TREE_BURNT),
-
-	/** 2005 def 1304 "Tree", mesh 1702. */
-	CLASSIC_TREE_1702(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1702}, 0, 0, -1, Turn.NONE,
-		new short[]{4626}, new short[]{6699},
-		ObjectID.JUNGLETREE2_KARAMJA),
 
 	/** 2005 def 1347 "Tree stump", mesh 1629. */
 	CLASSIC_TREE_STUMP_1629(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1629}, 0, 0, -1, Turn.NONE,
