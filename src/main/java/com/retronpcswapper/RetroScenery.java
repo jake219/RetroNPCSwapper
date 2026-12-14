@@ -597,6 +597,11 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.SHIPHULL_FILLEDL),
 
+	/** 2005 def 236 "Unnamed", mesh 1864. */
+	CLASSIC_UNNAMED_1864_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1864}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_FILLEDR),
+
 	/** 2005 def 240 "Unnamed", mesh 1867, intact in the live cache. */
 	CLASSIC_UNNAMED_1867(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1867}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -617,6 +622,11 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.FRONTMAST_SUPPORTL),
 
+	/** 2005 def 258 "Unnamed", mesh 1888. */
+	CLASSIC_UNNAMED_1888_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1888}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.FRONTMAST_SUPPORTR),
+
 	/** 2005 def 295 "Unnamed", mesh 1895, intact in the live cache. */
 	CLASSIC_UNNAMED_1895(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1895}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -627,8 +637,18 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.SHIPHULL_DAMAGED_L),
 
+	/** 2005 def 284 "Unnamed", mesh 1903. */
+	CLASSIC_UNNAMED_1903_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1903}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHULL_DAMAGED_R),
+
+	/** 2005 def 4939 "Unnamed", mesh 4898. */
+	CLASSIC_UNNAMED_4898(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4898}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{6689}, new short[]{7851},
+		ObjectID.LIFT_BACK_L),
+
 	/** 2005 def 4941 "Unnamed", mesh 4898. */
-	CLASSIC_UNNAMED_4898(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4898}, 0, 0, -1, Turn.NONE,
+	CLASSIC_UNNAMED_4898_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{4898}, 0, 0, -1, Turn.NONE,
 		new short[]{6689}, new short[]{7851},
 		ObjectID.LIFT_BACK_R),
 
@@ -761,6 +781,11 @@ enum RetroScenery
 	CLASSIC_DEAD_TREE_1621(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1621}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.DEADTREE2_WEB_R),
+
+	/** 2005 def 1288 "Dead tree", mesh 1621. */
+	CLASSIC_DEAD_TREE_1621_2(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1621}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.DEADTREE2_WEB_L),
 
 	/** 2005 def 1283 "Dead tree", mesh 1626, intact in the live cache. */
 	CLASSIC_DEAD_TREE_1626(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1626}, 0, 0, -1, Turn.NONE,
@@ -960,6 +985,17 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.OGREGUARDGATE1, ObjectID.OGREGUARDGATE2),
 
+	/** 2005 def 2786 "City gate", mesh 1509. */
+	CLASSIC_CITY_GATE_1509_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{1509}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.OGREGUARDGATE1_OPEN, ObjectID.OGREGUARDGATE1RIGHT_OPEN,
+		ObjectID.OGREGUARDGATE2_OPEN, ObjectID.OGREGUARDGATE2RIGHT_OPEN),
+
+	/** 2005 def 2787 "City gate", mesh 1509. */
+	CLASSIC_CITY_GATE_1509_WALL_3(Source.BUNDLE, Placement.WALL, new int[]{1509}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.OGREGUARDGATE1RIGHT, ObjectID.OGREGUARDGATE2RIGHT),
+
 	/** 2005 def 3 "Door", mesh 576, intact in the live cache. */
 	CLASSIC_DOOR_576_DIAGONAL_WALL(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{0, 4762},
@@ -988,8 +1024,13 @@ enum RetroScenery
 		ObjectID.MGUILD_DOOR_INNER2, 34927, 34929, 34932, 35932, 35934, 37940, 37941, 37961, 40178,
 		40325, 46563, 54053, 63347),
 
+	/** 2005 def 3 "Door", mesh 576. */
+	CLASSIC_DOOR_576_DIAGONAL_WALL_2(Source.BUNDLE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{2, 24}, new short[]{0, 4762},
+		56376, 56377),
+
 	/** 2005 def 24 "Door", mesh 576, intact in the live cache. */
-	CLASSIC_DOOR_576_DIAGONAL_WALL_2(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+	CLASSIC_DOOR_576_DIAGONAL_WALL_3(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{45, 4762},
 		ObjectID.MERLINWORKSHOP, ObjectID.JEWELLERSDOOR, ObjectID.BRASSKEYDOOR, ObjectID.WYDINDOOR,
 		ObjectID.BLACKARMDOOR, ObjectID.FAMCREST_DOORH2, ObjectID.FAMCREST_DOORH2I2,
@@ -999,7 +1040,7 @@ enum RetroScenery
 		ObjectID.TRIBALTOTEMDOOR, ObjectID.DEATH_HAROLD_DOOR),
 
 	/** 2005 def 102 "Door", mesh 576, intact in the live cache. */
-	CLASSIC_DOOR_576_DIAGONAL_WALL_3(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
+	CLASSIC_DOOR_576_DIAGONAL_WALL_4(Source.LIVE_CACHE, Placement.DIAGONAL_WALL, new int[]{576}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{4, 4762},
 		ObjectID.IKOV_LUCIENDOOR, ObjectID.POORDOOROPEN, ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR,
 		ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR_OPEN, ObjectID.FAI_VARROCK_COOK_GUILD_DOOR,
@@ -1035,8 +1076,13 @@ enum RetroScenery
 		ObjectID.MGUILD_DOOR, ObjectID.MGUILD_DOOR_INNER1, ObjectID.MGUILD_DOOR_INNER2, 34927,
 		34929, 34932, 35932, 35934, 37940, 37941, 37961, 40178, 40325, 46563, 54053, 63347),
 
+	/** 2005 def 3 "Door", mesh 634. */
+	CLASSIC_DOOR_634_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{2, 24}, new short[]{0, 4762},
+		56376, 56377),
+
 	/** 2005 def 22 "Door", mesh 634, intact in the live cache. */
-	CLASSIC_DOOR_634_WALL_2(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+	CLASSIC_DOOR_634_WALL_3(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{45, 4762},
 		ObjectID.WHISTLEDOOR, ObjectID.MERLINWORKSHOP, ObjectID.JEWELLERSDOOR,
 		ObjectID.BRASSKEYDOOR, ObjectID.CHAMPIONDOOR, ObjectID.WYDINDOOR, ObjectID.PHOENIXDOOR,
@@ -1048,7 +1094,7 @@ enum RetroScenery
 		ObjectID.WITCHBACKDOOR, ObjectID.DEATH_HAROLD_DOOR),
 
 	/** 2005 def 102 "Door", mesh 634, intact in the live cache. */
-	CLASSIC_DOOR_634_WALL_3(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
+	CLASSIC_DOOR_634_WALL_4(Source.LIVE_CACHE, Placement.WALL, new int[]{634}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{4, 4762},
 		ObjectID.IKOV_LUCIENDOOR, ObjectID.POORDOOROPEN, ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR,
 		ObjectID.CASTLEWARS_SARADOMIN_SIDEDOOR_OPEN, ObjectID.FAI_VARROCK_COOK_GUILD_DOOR,
@@ -1060,10 +1106,25 @@ enum RetroScenery
 		new short[]{2, 3, 7089}, new short[]{23, 16, 61},
 		ObjectID.W_ARDOUGNEDOUBLEDOORL, ObjectID.W_ARDOUGNEDOUBLEDOORLOPEN, 35935, 37963),
 
+	/** 2005 def 2546 "Door", mesh 639. */
+	CLASSIC_DOOR_639_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{2, 3, 7089}, new short[]{23, 16, 61},
+		35936, 37964),
+
+	/** 2005 def 2548 "Door", mesh 639. */
+	CLASSIC_DOOR_639_WALL_3(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{2, 3, 7089}, new short[]{23, 16, 61},
+		ObjectID.W_ARDOUGNEDOUBLEDOORR, ObjectID.W_ARDOUGNEDOUBLEDOORROPEN),
+
 	/** 2005 def 2624 "Door", mesh 639. */
-	CLASSIC_DOOR_639_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE,
+	CLASSIC_DOOR_639_WALL_4(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{45, 4762},
 		ObjectID.HERODOOR_L),
+
+	/** 2005 def 2625 "Door", mesh 639. */
+	CLASSIC_DOOR_639_WALL_5(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{2, 24}, new short[]{45, 4762},
+		ObjectID.HERODOOR_R),
 
 	/** 2005 def 2068 "Fence", mesh 969. */
 	CLASSIC_FENCE_969_WALL(Source.BUNDLE, Placement.WALL, new int[]{969}, 0, 0, -1, Turn.NONE,
@@ -1081,6 +1142,16 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.MCGRUBORGATEL, ObjectID.UNDERGROUNDCELLGATEL, ObjectID.UNDERGROUNDNICEMINEL,
 		ObjectID.WCGUILD_GATEL),
+
+	/** 2005 def 52 "Gate", mesh 1509. */
+	CLASSIC_GATE_1509_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{1509}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.WCGUILD_GATER),
+
+	/** 2005 def 53 "Gate", mesh 1509. */
+	CLASSIC_GATE_1509_WALL_3(Source.BUNDLE, Placement.WALL, new int[]{1509}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.MCGRUBORGATER, ObjectID.UNDERGROUNDCELLGATER, ObjectID.UNDERGROUNDNICEMINER),
 
 	/** 2005 def 1513 "Large door", mesh 616, intact in the live cache. */
 	CLASSIC_LARGE_DOOR_616_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{616}, 0, 0, -1, Turn.NONE,
@@ -1102,6 +1173,20 @@ enum RetroScenery
 		ObjectID.CASTLEWARS_ZAMORAK_MAINDOORL_OPEN, ObjectID.HAUNTEDMINE_REWARDDOOR_L,
 		ObjectID.HUNDRED_LUMBRIDGE_DOUBLEDOORL, ObjectID.CASTLEWARS_DOUBLEDOORL, 46860),
 
+	/** 2005 def 71 "Large door", mesh 639. */
+	CLASSIC_LARGE_DOOR_639_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.CASTLEDOUBLEDOORR, ObjectID.OPENCASTLEDOUBLEDOORR,
+		ObjectID.HUNDRED_LUMBRIDGE_DOUBLEDOORR, ObjectID.CASTLEWARS_DOUBLEDOORR, 46861),
+
+	/** 2005 def 72 "Large door", mesh 639. */
+	CLASSIC_LARGE_DOOR_639_WALL_3(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.LEFAYEUNOPENABLEDOORR, ObjectID.INACLEFAYEUNOPENABLEDOORR, ObjectID.HAUNTEDDOORR,
+		ObjectID.CASTLEWARS_SARADOMIN_MAINDOORR, ObjectID.CASTLEWARS_SARADOMIN_MAINDOORR_OPEN,
+		ObjectID.CASTLEWARS_ZAMORAK_MAINDOORR, ObjectID.CASTLEWARS_ZAMORAK_MAINDOORR_OPEN,
+		ObjectID.HAUNTEDMINE_REWARDDOOR_R),
+
 	/** 2005 def 3743 "Large door", mesh 678, intact in the live cache. */
 	CLASSIC_LARGE_DOOR_678_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{678}, 0, 0, -1, Turn.NONE,
 		new short[]{2, 24}, new short[]{45, 4762},
@@ -1121,6 +1206,11 @@ enum RetroScenery
 	CLASSIC_MINE_DOOR_ENTRANCE_639_WALL(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.THTTMINEENTRANCEL, ObjectID.THTTMINEEXITL),
+
+	/** 2005 def 2676 "Mine door entrance", mesh 639. */
+	CLASSIC_MINE_DOOR_ENTRANCE_639_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{639}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.THTTMINEENTRANCER, ObjectID.THTTMINEEXITR),
 
 	/** 2005 def 4108 "Solid black door", mesh 4133, intact in the live cache. */
 	CLASSIC_SOLID_BLACK_DOOR_4133_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{4133}, 0, 0, -1, Turn.NONE,
@@ -1202,6 +1292,11 @@ enum RetroScenery
 		new short[]{2, 24}, new short[]{45, 4762},
 		ObjectID.CASTLEDOOR_INACTIVE, ObjectID.MISC_ULBY_THRONEROOMDOOR_INACTIVE),
 
+	/** 2005 def 1565 "Unnamed", mesh 945. */
+	CLASSIC_UNNAMED_945_WALL(Source.BUNDLE, Placement.WALL, new int[]{945}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.INACTIVEFENCEGATE_R),
+
 	/** 2005 def 2052 "Unnamed", mesh 966, intact in the live cache. */
 	CLASSIC_UNNAMED_966_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{966}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -1242,6 +1337,11 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.SHIPHIGHERWALL_BACKEDGEL),
 
+	/** 2005 def 233 "Unnamed", mesh 1881. */
+	CLASSIC_UNNAMED_1881_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{1881}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.SHIPHIGHERWALL_BACKEDGER),
+
 	/** 2005 def 230 "Unnamed", mesh 1896, intact in the live cache. */
 	CLASSIC_UNNAMED_1896_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{1896}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
@@ -1262,6 +1362,11 @@ enum RetroScenery
 		new short[]{}, new short[]{},
 		ObjectID.AHOY_GHOSTSHIPHIGHERWALL_BACKEDGEL),
 
+	/** 2005 def 5402 "Unnamed", mesh 5302. */
+	CLASSIC_UNNAMED_5302_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{5302}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{}, new short[]{},
+		ObjectID.AHOY_GHOSTSHIPHIGHERWALL_BACKEDGER),
+
 	/** 2005 def 5440 "Unnamed", mesh 5334, intact in the live cache. */
 	CLASSIC_UNNAMED_5334_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{5334}, 0, 0, -1, Turn.NONE,
 		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
@@ -1277,10 +1382,20 @@ enum RetroScenery
 		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
 		ObjectID.AHOY_HARBOURWALL_CRUMBLY_2),
 
+	/** 2005 def 5444 "Unnamed", mesh 5339. */
+	CLASSIC_UNNAMED_5339_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{5339}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
+		ObjectID.AHOY_HARBOURWALL_CRUMBLY_2_MIRROR),
+
 	/** 2005 def 5441 "Unnamed", mesh 5340, intact in the live cache. */
 	CLASSIC_UNNAMED_5340_WALL(Source.LIVE_CACHE, Placement.WALL, new int[]{5340}, 0, 0, -1, Turn.NONE,
 		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
 		ObjectID.AHOY_HARBOURWALL_CRUMBLY_1),
+
+	/** 2005 def 5443 "Unnamed", mesh 5340. */
+	CLASSIC_UNNAMED_5340_WALL_2(Source.BUNDLE, Placement.WALL, new int[]{5340}, 0, 0, -1, Turn.NONE, Mirror.MIRRORED,
+		new short[]{13501, 13493, 13485}, new short[]{12467, 13596, 13596},
+		ObjectID.AHOY_HARBOURWALL_CRUMBLY_1_MIRROR),
 
 	/** 2005 def 904 "Dragon's head", mesh 2076, intact in the live cache. */
 	CLASSIC_DRAGON_S_HEAD_2076_WALL_DECORATION(Source.LIVE_CACHE, Placement.WALL_DECORATION, new int[]{2076}, 0, 0, -1, Turn.NONE,
@@ -1316,7 +1431,7 @@ enum RetroScenery
 
 	// BEGIN GENERATED SCENERY SETS
 	/** The generated furniture scenery. */
-	static final Set<RetroScenery> CLASSIC_FURNITURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BARREL_1460, CLASSIC_UNNAMED_4898));
+	static final Set<RetroScenery> CLASSIC_FURNITURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BARREL_1460, CLASSIC_UNNAMED_4898_2));
 
 	/** The generated access scenery. */
 	static final Set<RetroScenery> CLASSIC_ACCESS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CART_TUNNEL_4887, CLASSIC_STAIRS_4878_2));
@@ -1325,7 +1440,7 @@ enum RetroScenery
 	static final Set<RetroScenery> CLASSIC_NATURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BANANA_TREE_1630, CLASSIC_TREE_STUMP_1695_4));
 
 	/** The generated walls scenery. */
-	static final Set<RetroScenery> CLASSIC_WALLS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CITY_GATE_1509_WALL, CLASSIC_UNNAMED_5340_WALL));
+	static final Set<RetroScenery> CLASSIC_WALLS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CITY_GATE_1509_WALL, CLASSIC_UNNAMED_5340_WALL_2));
 
 	/** The generated decor scenery. */
 	static final Set<RetroScenery> CLASSIC_DECOR = Collections.unmodifiableSet(EnumSet.range(CLASSIC_DRAGON_S_HEAD_2076_WALL_DECORATION, CLASSIC_UNNAMED_2109_WALL_DECORATION));
@@ -1352,6 +1467,16 @@ enum RetroScenery
 		{
 			return ordinal();
 		}
+	}
+
+	/**
+	 * Whether the live objects are drawn mirrored (a definition's opcode 62): the other leaf of a
+	 * double door or gate. The client mirrors such a model before it turns it, and so does the
+	 * stand-in.
+	 */
+	enum Mirror
+	{
+		MIRRORED
 	}
 
 	/** How a scenery object sits in the scene, which decides how its stand-in is placed. */
@@ -1406,6 +1531,9 @@ enum RetroScenery
 
 	final Turn turn;
 
+	/** Whether the stand-in is drawn mirrored, as the live objects are - see {@link Mirror}. */
+	final boolean mirrored;
+
 	/** Every part of the 2005 model, merged into one in this order. */
 	private final int[] meshIds;
 
@@ -1446,6 +1574,18 @@ enum RetroScenery
 	RetroScenery(Source source, Placement placement, int[] meshIds, int ambient, int contrast, int animationId,
 		Turn turn, short[] recolorFind, short[] recolorReplace, int... objectIds)
 	{
+		this(source, placement, meshIds, ambient, contrast, animationId, turn, false, recolorFind, recolorReplace, objectIds);
+	}
+
+	RetroScenery(Source source, Placement placement, int[] meshIds, int ambient, int contrast, int animationId,
+		Turn turn, Mirror mirror, short[] recolorFind, short[] recolorReplace, int... objectIds)
+	{
+		this(source, placement, meshIds, ambient, contrast, animationId, turn, mirror != null, recolorFind, recolorReplace, objectIds);
+	}
+
+	private RetroScenery(Source source, Placement placement, int[] meshIds, int ambient, int contrast, int animationId,
+		Turn turn, boolean mirrored, short[] recolorFind, short[] recolorReplace, int[] objectIds)
+	{
 		if ((source == Source.NONE) != (meshIds[0] == -1))
 		{
 			throw new IllegalArgumentException("Only a hidden scenery has no mesh");
@@ -1462,7 +1602,12 @@ enum RetroScenery
 		{
 			throw new IllegalArgumentException("Only a game object's stand-in animates");
 		}
-		if (recolorFind.length != recolorReplace.length)
+		if (mirrored && (source != Source.BUNDLE || animationId != -1))
+		{
+			// A live cache carrier is the 2005 model itself, drawn as it is; only a bundled mesh is mirrored
+			throw new IllegalArgumentException("Only a still, bundled scenery is mirrored");
+		}
+				if (recolorFind.length != recolorReplace.length)
 		{
 			throw new IllegalArgumentException(recolorFind.length + " colours to find for " + recolorReplace.length + " replacements");
 		}
@@ -1472,6 +1617,7 @@ enum RetroScenery
 		this.meshId = meshIds[0];
 		this.meshIds = meshIds;
 		this.turn = turn;
+		this.mirrored = mirrored;
 		this.ambient = ambient;
 		this.contrast = contrast;
 		this.animationId = animationId;

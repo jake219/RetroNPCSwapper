@@ -853,8 +853,30 @@ public class RetroScenerySwapper implements RenderCallback
 			}
 			parts.add(part);
 		}
-		return recolor(RetroMeshMerger.merge(scenery.meshId, parts),
+		RetroMesh mesh = recolor(RetroMeshMerger.merge(scenery.meshId, parts),
 			scenery.getRecolorFind(), scenery.getRecolorReplace());
+		return scenery.mirrored ? mirror(mesh) : mesh;
+	}
+
+	/**
+	 * A mesh mirrored the way the client mirrors a definition's model (opcode 62) before turning it:
+	 * across its z axis, with each face's first and third corners swapped so it still faces out.
+	 */
+	static RetroMesh mirror(RetroMesh mesh)
+	{
+		int count = mesh.getVerticesCount();
+		float[] z = Arrays.copyOf(mesh.getVerticesZ(), count);
+		for (int v = 0; v < count; v++)
+		{
+			z[v] = -z[v];
+		}
+
+		return new RetroMesh(mesh.getId(), mesh.getPriority(), mesh.getVerticesX(), mesh.getVerticesY(), z,
+			mesh.getFaceIndices3(), mesh.getFaceIndices2(), mesh.getFaceIndices1(),
+			mesh.getFaceColors(), mesh.getFaceRenderTypes(), mesh.getFaceTransparencies(),
+			mesh.getFaceRenderPriorities(), mesh.getFaceTextures(),
+			mesh.getTextureCoords(), mesh.getTexIndices1(), mesh.getTexIndices2(), mesh.getTexIndices3(),
+			mesh.getVertexGroups());
 	}
 
 	/** A mesh with its face colours replaced pair by pair, sharing everything else with the original. */

@@ -166,10 +166,11 @@ public class RetroAssetGenerator
 	/** Every 2005 scenery mesh the generated RetroScenery entries draw from the bundle. */
 	// BEGIN GENERATED SCENERY MESHES
 	static final int[] CLASSIC_SCENERY_MESHES = {
-		338, 350, 639, 969, 972, 976, 1145, 1150, 1176, 1182, 1195, 1199, 1200, 1203, 1208, 1213, 1225,
-		1226, 1249, 1263, 1284, 1289, 1373, 1402, 1451, 1468, 1480, 1497, 1498, 1507, 1540, 1583, 1591,
-		1617, 1621, 1629, 1637, 1641, 1642, 1643, 1645, 1653, 1655, 1685, 1695, 1698, 1701, 1702, 1715,
-		1716, 1724, 1774, 1945, 1955, 2109, 2739, 2750, 3637, 4599, 4898, 5290, 5302};
+		338, 350, 576, 634, 639, 945, 969, 972, 976, 1145, 1150, 1176, 1182, 1195, 1199, 1200, 1203,
+		1208, 1213, 1225, 1226, 1249, 1263, 1284, 1289, 1373, 1402, 1451, 1468, 1480, 1497, 1498, 1507,
+		1509, 1540, 1583, 1591, 1617, 1621, 1629, 1637, 1641, 1642, 1643, 1645, 1653, 1655, 1685, 1695,
+		1698, 1701, 1702, 1715, 1716, 1724, 1774, 1864, 1881, 1888, 1903, 1945, 1955, 2109, 2739, 2750,
+		3637, 4599, 4898, 5290, 5302, 5339, 5340};
 	// END GENERATED SCENERY MESHES
 
 	private static final int[] MUMMY_CLIPS = {
@@ -719,6 +720,10 @@ public class RetroAssetGenerator
 		Map<Integer, RetroRig> rigs = new LinkedHashMap<>();
 		Map<Integer, RetroClip> clips = new LinkedHashMap<>();
 
+		// Not every 2005 texture id still holds the same image live - see RetroTextureMap
+		RetroTextureMap retroTextures = RetroTextureMap.build(retro, store);
+		RetroTextureMap retroNovTextures = retroNov == null ? retroTextures : RetroTextureMap.build(retroNov, store);
+
 		RetroFrameIndex retroFrames = null;
 		Map<Integer, RetroSeqDefinition> retroSequences = null;
 		if (SPECS.stream().anyMatch(spec -> spec.clipSource == Source.RETRO && spec.sequenceIds.length > 0))
@@ -794,9 +799,11 @@ public class RetroAssetGenerator
 				{
 					case RETRO:
 						part = decodeRetroModel(retro, modelId);
+						retroTextures.apply(part);
 						break;
 					case RETRO_NOV:
 						part = decodeRetroModel(retroNov, modelId);
+						retroNovTextures.apply(part);
 						break;
 					case RETRO_2006:
 						part = retro2006.model(modelId);

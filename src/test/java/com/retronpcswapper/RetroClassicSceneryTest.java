@@ -24,6 +24,7 @@
  */
 package com.retronpcswapper;
 
+import com.retronpcswapper.inject.RetroMesh;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -32,6 +33,7 @@ import net.runelite.api.GroundObject;
 import net.runelite.api.WallObject;
 import net.runelite.api.gameval.ObjectID;
 import org.junit.Test;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -216,5 +218,36 @@ public class RetroClassicSceneryTest
 		when(ground.getId()).thenReturn(id);
 		when(ground.getConfig()).thenReturn(config);
 		return ground;
+	}
+
+	/** The other leaf of a double door is the same model mirrored, and gets a mirrored stand-in. */
+	@Test
+	public void testMirroredSceneryIsBundledAndStill()
+	{
+		int mirrored = 0;
+		for (RetroScenery scenery : RetroScenery.values())
+		{
+			if (scenery.mirrored)
+			{
+				mirrored++;
+				assertEquals(scenery.name(), RetroScenery.Source.BUNDLE, scenery.source);
+				assertFalse(scenery.name(), scenery.isAnimated());
+			}
+		}
+		assertTrue("Some door and gate leaves are mirrored", mirrored > 0);
+	}
+
+	/** Mirroring flips z and swaps each face's first and third corners, so the face still faces out. */
+	@Test
+	public void testMirroringFlipsZAndKeepsFacesFacingOut()
+	{
+		RetroMesh mesh = new RetroMesh(1, 0, new float[]{0, 10, 0}, new float[]{0, 0, 0}, new float[]{5, 5, -7},
+			new int[]{0}, new int[]{1}, new int[]{2}, new short[]{100}, null, null, null, null, null, null, null, null, null);
+		RetroMesh mirrored = RetroScenerySwapper.mirror(mesh);
+
+		assertArrayEquals(new float[]{-5, -5, 7}, mirrored.getVerticesZ(), 0);
+		assertArrayEquals(new int[]{2}, mirrored.getFaceIndices1());
+		assertArrayEquals(new int[]{0}, mirrored.getFaceIndices3());
+		assertArrayEquals(mesh.getVerticesZ(), RetroScenerySwapper.mirror(mirrored).getVerticesZ(), 0);
 	}
 }

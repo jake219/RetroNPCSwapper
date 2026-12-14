@@ -62,7 +62,8 @@ import net.runelite.cache.fs.Store;
  * reproduces faithfully: straight walls, diagonal walls, wall decorations, centrepieces and ground
  * decorations, not the wall corners or the roofs; no scale, offset, mirroring, ground contouring or
  * animation in 2005; and no varbit or varp switching it live - a switching object is known by its
- * placed id, not the child the client draws.
+ * placed id, not the child the client draws. A mirrored object (the other leaf of a double door or
+ * gate) gets a mirrored entry of its own, so both leaves of a pair go back together.
  *
  * <p>"Looks different" is {@link #looksDifferent}, on top of a first cut by vertex data - many live
  * meshes are the 2005 one re-exported, and a stand-in for one of those costs a draw for nothing.
@@ -180,6 +181,7 @@ public class SceneryGenerator
 		short[] find;
 		short[] replace;
 		int turn;
+		boolean mirrored;
 		String placement;
 		Group group;
 		ObjectDefinition primary;
@@ -249,7 +251,9 @@ public class SceneryGenerator
 					entry.name = def.getName() == null || "null".equals(def.getName()) ? "Unnamed" : def.getName();
 					entry.definition = def.getId();
 					entry.mesh = mesh;
-					entry.liveCache = intactAtId;
+					entry.mirrored = live.isRotated();
+					// A mirrored stand-in is drawn from the bundle, which is where the mirroring happens
+					entry.liveCache = intactAtId && !entry.mirrored;
 					entry.ambient = def.getAmbient();
 					entry.contrast = def.getContrast();
 					entry.find = def.getOriginalColors() == null ? new short[0] : def.getOriginalColors();
@@ -259,7 +263,7 @@ public class SceneryGenerator
 					entry.group = groupOf(entry.name, placement);
 					entry.primary = live;
 
-					String key = placement + "|" + mesh + "|" + entry.ambient + "|" + entry.contrast + "|" + Arrays.toString(entry.find)
+					String key = placement + "|" + entry.mirrored + "|" + mesh + "|" + entry.ambient + "|" + entry.contrast + "|" + Arrays.toString(entry.find)
 						+ "|" + Arrays.toString(entry.replace) + "|" + entry.turn + "|" + live.getSizeX() + "x" + live.getSizeY()
 						+ "|" + entry.name.toLowerCase(Locale.ROOT);
 					Entry existing = byKey.putIfAbsent(key, entry);
@@ -281,15 +285,31 @@ public class SceneryGenerator
 				{
 					continue;
 				}
+				// A copy joins every entry its twin is in, mirrored or not as the copy itself is drawn -
+				// the other leaf of a double door is the same model mirrored
 				ObjectDefinition twin = null;
 				for (Entry entry : byKey.values())
 				{
-					if ((twin == null && isCopy(live, entry.primary)) || entry.primary == twin)
+					if (twin == null && entry.primary != null && isCopy(live, entry.primary))
 					{
 						twin = entry.primary;
-						entry.objectIds.add(live.getId());
-						taken.add(live.getId());
 					}
+				}
+				if (twin != null)
+				{
+					List<Entry> twins = new ArrayList<>();
+					for (Entry entry : byKey.values())
+					{
+						if (entry.primary == twin)
+						{
+							twins.add(entry);
+						}
+					}
+					for (Entry entry : twins)
+					{
+						entry(byKey, entry, live.isRotated()).objectIds.add(live.getId());
+					}
+					taken.add(live.getId());
 				}
 			}
 		}
@@ -316,6 +336,34 @@ public class SceneryGenerator
 		return entries;
 	}
 
+	/** The entry a twin's copy belongs in: the twin's own, or its mirrored counterpart, made as needed. */
+	private static Entry entry(Map<String, Entry> byKey, Entry twin, boolean mirrored)
+	{
+		if (twin.mirrored == mirrored)
+		{
+			return twin;
+		}
+		String key = "copy|" + mirrored + "|" + twin.placement + "|" + twin.definition + "|" + twin.mesh;
+		return byKey.computeIfAbsent(key, k ->
+		{
+			Entry copy = new Entry();
+			copy.name = twin.name;
+			copy.definition = twin.definition;
+			copy.mesh = twin.mesh;
+			copy.liveCache = !mirrored && twin.liveCache;
+			copy.ambient = twin.ambient;
+			copy.contrast = twin.contrast;
+			copy.find = twin.find;
+			copy.replace = twin.replace;
+			copy.turn = twin.turn;
+			copy.mirrored = mirrored;
+			copy.placement = twin.placement;
+			copy.group = twin.group;
+			copy.primary = null;
+			return copy;
+		});
+	}
+
 	/** One centrepiece model, the same footprint, nothing the stand-in leaves out, and no switching live. */
 	static boolean isReproducible(RetroLocDefinition def, ObjectDefinition live)
 	{
@@ -325,7 +373,7 @@ public class SceneryGenerator
 			return false;
 		}
 		if (def.getAnimation() != -1 || def.getScaleX() != 128 || def.getScaleY() != 128 || def.getScaleZ() != 128
-			|| def.getOffsetX() != 0 || def.getOffsetY() != 0 || def.getOffsetZ() != 0 || def.isMirrored()
+			|| def.getOffsetX() != 0 || def.getOffsetY() != 0 || def.getOffsetZ() != 0
 			|| def.isContouredGround() || def.getChildren() != null || def.getVarbit() != -1 || def.getVarp() != -1)
 		{
 			return false;
@@ -334,7 +382,9 @@ public class SceneryGenerator
 		{
 			return false;
 		}
-		return isPlainLive(live) && live.getSizeX() == def.getSizeX() && live.getSizeY() == def.getSizeY();
+		// Mirrored in both, or in neither: the stand-in mirrors as the live object does
+		return isPlainLive(live) && live.isRotated() == def.isMirrored()
+			&& live.getSizeX() == def.getSizeX() && live.getSizeY() == def.getSizeY();
 	}
 
 	private static boolean isPlainLive(ObjectDefinition live)
@@ -342,8 +392,7 @@ public class SceneryGenerator
 		int[] models = live.getObjectModels();
 		int[] types = live.getObjectTypes();
 		return models != null && (types != null || models.length == 1)
-			&& live.getConfigChangeDest() == null && live.getVarbitID() == -1 && live.getVarpID() == -1
-			&& !live.isRotated();
+			&& live.getConfigChangeDest() == null && live.getVarbitID() == -1 && live.getVarpID() == -1;
 	}
 
 	/**
@@ -665,6 +714,7 @@ public class SceneryGenerator
 				.append(", Placement.").append(e.placement).append(", new int[]{").append(e.mesh).append("}, ")
 				.append(e.ambient).append(", ").append(e.contrast).append(", -1, Turn.")
 				.append(new String[]{"NONE", "QUARTER", "HALF", "THREE_QUARTERS"}[e.turn])
+				.append(e.mirrored ? ", Mirror.MIRRORED" : "")
 				.append(",\n\t\t").append(shorts(e.find)).append(", ").append(shorts(e.replace));
 			List<String> lines = new ArrayList<>();
 			StringBuilder line = new StringBuilder();
