@@ -986,8 +986,8 @@ public interface RetroNpcConfig extends Config
 
 	@ConfigItem(
 		keyName = "swapClassicAccess",
-		name = "Ladders, stairs & levers",
-		description = "Restore the 2005 ladders, stairs, manholes and cave entrances.",
+		name = "Levers & cave entrances",
+		description = "Restore the 2005 levers, cave entrances and cart tunnels.",
 		section = scenerySection,
 		position = 10
 	)

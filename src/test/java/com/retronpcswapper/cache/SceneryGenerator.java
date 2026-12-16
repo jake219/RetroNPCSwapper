@@ -189,6 +189,18 @@ public class SceneryGenerator
 		String constant;
 	}
 
+	/**
+	 * Ladders, stairs, manholes, trapdoors and holes are left as they are. Each is bound to a gap in the
+	 * floor or a walking path that the live client draws and clips, and a stand-in drawn over it
+	 * clashes with that - the planks of a ladder top showing through the floor around its hole.
+	 */
+	static boolean isFloorAccess(ObjectDefinition live)
+	{
+		String name = live == null || live.getName() == null ? "" : live.getName().toLowerCase(Locale.ROOT);
+		return name.contains("ladder") || name.contains("stair") || name.contains("manhole")
+			|| name.contains("trapdoor") || name.contains("trap door") || name.contains("hole");
+	}
+
 	static List<Entry> build(File febDir, File liveDir, Set<Integer> claimed) throws IOException
 	{
 		Map<Integer, RetroLocDefinition> feb = RetroLocDecoder.decodeDefinitions(febDir);
@@ -226,7 +238,7 @@ public class SceneryGenerator
 			for (RetroLocDefinition def : new TreeMap<>(feb).values())
 			{
 				ObjectDefinition live = objects.getObject(def.getId());
-				if (taken.contains(def.getId()) || !isReproducible(def, live))
+				if (taken.contains(def.getId()) || isFloorAccess(live) || !isReproducible(def, live))
 				{
 					continue;
 				}

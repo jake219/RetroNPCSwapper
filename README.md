@@ -75,7 +75,7 @@ Under **Scenery**:
 - **Fishing spots** — Excluding sailing-specific spots
 - **Stone circle** — the henges and dolmen south of Varrock
 - **Furniture & objects** — tables, chests, crates, sinks, signposts, coffins, carts, fountains and other furniture
-- **Ladders, stairs & levers** — ladders, stairs, manholes and cave entrances
+- **Levers & cave entrances** — levers, cave entrances and cart tunnels
 - **Trees, plants & rocks** — dead trees, stumps, jungle trees, plants, ferns and crops
 - **Doors, gates & walls** — the flat 2005 doors, gates, fences and railings
 - **Floor & wall decorations** — dragon's head trophies, shelves and a few other decorations

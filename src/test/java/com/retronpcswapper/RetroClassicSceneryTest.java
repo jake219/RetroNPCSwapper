@@ -55,7 +55,7 @@ public class RetroClassicSceneryTest
 	public void testTheGroupsAreFilledAndApart()
 	{
 		assertTrue(RetroScenery.CLASSIC_FURNITURE.size() > 50);
-		assertTrue(RetroScenery.CLASSIC_ACCESS.size() > 5);
+		assertTrue(RetroScenery.CLASSIC_ACCESS.size() > 2);
 		assertTrue(RetroScenery.CLASSIC_NATURE.size() > 10);
 		assertTrue(RetroScenery.CLASSIC_WALLS.size() > 20);
 		assertTrue(RetroScenery.CLASSIC_DECOR.size() > 3);

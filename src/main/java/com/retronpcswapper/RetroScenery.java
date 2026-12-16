@@ -665,87 +665,10 @@ enum RetroScenery
 		ObjectID.SKAVID_CAVE3, ObjectID.SKAVID_CAVE4, ObjectID.SKAVID_CAVE5, ObjectID.SKAVID_CAVE6,
 		ObjectID.ENCLAVECAVE),
 
-	/** 2005 def 2589 "Hole", mesh 1845, intact in the live cache. */
-	CLASSIC_HOLE_1845(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1845}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.SHIPHOLE),
-
-	/** 2005 def 4648 "Ladder", mesh 1203. */
-	CLASSIC_LADDER_1203(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1203}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.BOARDGAMES_LADDERDOWN, ObjectID.FAVOUR_SEER_LADDERTOP, ObjectID.VC_LADDERTOP,
-		ObjectID.BOARDGAMES_RUNEVERSI_LADDERDOWN_EXPERIENCED,
-		ObjectID.BOARDGAMES_RUNESQUARES_LADDERDOWN_EXPERIENCED, ObjectID.LADDERTOP,
-		ObjectID.LADDERTOP_DIRECTIONAL, ObjectID.DRAGONSLAYER_MELZAR_EXIT_LADDERTOP, 53348, 56229),
-
-	/** 2005 def 132 "Ladder", mesh 1208. */
-	CLASSIC_LADDER_1208(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1208}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.PUZZLE_LADDER, ObjectID.PHOENIXLADDER, ObjectID.WATCHLADDERUP,
-		ObjectID.TOWERLADDER, ObjectID.HAUNTEDMINE_LADDER, ObjectID.HAUNTEDMINE_LADDER_1W,
-		ObjectID.HAUNTEDMINE_LADDER_1NE),
-
-	/** 2005 def 2797 "Ladder", mesh 1231, intact in the live cache. */
-	CLASSIC_LADDER_1231(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1231}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.WATCHLADDERDOWN, ObjectID.HAUNTEDMINE_LADDERTOP,
-		ObjectID.HAUNTEDMINE_LADDERTOP_1E, ObjectID.HAUNTEDMINE_LADDERTOP_1SW),
-
-	/** 2005 def 2592 "Ladder", mesh 1895, intact in the live cache. */
-	CLASSIC_LADDER_1895(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1895}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.DRAGONSHIPLADDER, 58027),
-
-	/** 2005 def 287 "Ladder", mesh 1909, intact in the live cache. */
-	CLASSIC_LADDER_1909(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1909}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.SHIP_LADDERTOP_NOCLIMB, ObjectID.DRAGONSHIPLADDERTOP,
-		ObjectID.MYARM_SHIPLADDERTOP),
-
 	/** 2005 def 3406 "Lever", mesh 1774. */
 	CLASSIC_LEVER_1774(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1774}, 0, 0, -1, Turn.NONE,
 		new short[]{}, new short[]{},
 		ObjectID.ELEMENTAL_WORKSHOP_WATER_LEVER, ObjectID.ELEMENTAL_WORKSHOP_AIR_LEVER),
-
-	/** 2005 def 881 "Manhole", mesh 1507. */
-	CLASSIC_MANHOLE_1507(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1507}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.MANHOLECLOSED, ObjectID.PISCQUEST_MANHOLE_CLOSED),
-
-	/** 2005 def 272 "Ship's ladder", mesh 1895, intact in the live cache. */
-	CLASSIC_SHIP_S_LADDER_1895(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1895}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.SHIP_LADDER),
-
-	/** 2005 def 273 "Ship's ladder", mesh 1909, intact in the live cache. */
-	CLASSIC_SHIP_S_LADDER_1909(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1909}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.SHIP_LADDERTOP),
-
-	/** 2005 def 3416 "Staircase", mesh 1237, intact in the live cache. */
-	CLASSIC_STAIRCASE_1237(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1237}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.ELEMENTAL_WORKSHOP_SPIRALSTAIRS, 62255),
-
-	/** 2005 def 56 "Stairs", mesh 1176. */
-	CLASSIC_STAIRS_1176(Source.BUNDLE, Placement.GAME_OBJECT, new int[]{1176}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.TUNNELSTAIRS2),
-
-	/** 2005 def 57 "Stairs", mesh 1268, intact in the live cache. */
-	CLASSIC_STAIRS_1268(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1268}, 0, 0, -1, Turn.NONE,
-		new short[]{}, new short[]{},
-		ObjectID.TUNNELSTAIRSTOP2),
-
-	/** 2005 def 4923 "Stairs", mesh 4878, intact in the live cache. */
-	CLASSIC_STAIRS_4878(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{4878}, 0, 0, -1, Turn.NONE,
-		new short[]{6689, 6932}, new short[]{7851, 6689},
-		ObjectID.HAUNTEDMINE_MAIN_ENTRANCE_INSIDE, ObjectID.LOTR_MAIN_ENTRANCE_INSIDE),
-
-	/** 2005 def 4973 "Stairs", mesh 4878, intact in the live cache. */
-	CLASSIC_STAIRS_4878_2(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{4878}, 0, 0, -1, Turn.NONE,
-		new short[]{6689}, new short[]{7851},
-		ObjectID.HAUNTEDMINE_LIGHT_STAIRS_BOTTOM),
 
 	/** 2005 def 2078 "Banana Tree", mesh 1630, intact in the live cache. */
 	CLASSIC_BANANA_TREE_1630(Source.LIVE_CACHE, Placement.GAME_OBJECT, new int[]{1630}, 0, 0, -1, Turn.NONE,
@@ -1226,7 +1149,7 @@ enum RetroScenery
 	static final Set<RetroScenery> CLASSIC_FURNITURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BARREL_1460, CLASSIC_UNNAMED_4898_2));
 
 	/** The generated access scenery. */
-	static final Set<RetroScenery> CLASSIC_ACCESS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CART_TUNNEL_4887, CLASSIC_STAIRS_4878_2));
+	static final Set<RetroScenery> CLASSIC_ACCESS = Collections.unmodifiableSet(EnumSet.range(CLASSIC_CART_TUNNEL_4887, CLASSIC_LEVER_1774));
 
 	/** The generated nature scenery. */
 	static final Set<RetroScenery> CLASSIC_NATURE = Collections.unmodifiableSet(EnumSet.range(CLASSIC_BANANA_TREE_1630, CLASSIC_TREE_STUMP_1695_4));
