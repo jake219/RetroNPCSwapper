@@ -935,11 +935,16 @@ public class RetroScenerySwapper implements RenderCallback
 			return data;
 		}
 		short[] replace = scenery.getRecolorReplace();
-		ModelData copy = data.cloneColors().cloneTextures();
+		// A model with no textured face has no texture array to copy or swap; cloning it fails.
+		boolean textured = data.getFaceTextures() != null;
+		ModelData copy = textured ? data.cloneColors().cloneTextures() : data.cloneColors();
 		for (int pair = 0; pair < find.length; pair++)
 		{
 			copy.recolor(find[pair], replace[pair]);
-			copy.retexture(find[pair], replace[pair]);
+			if (textured)
+			{
+				copy.retexture(find[pair], replace[pair]);
+			}
 		}
 		return copy;
 	}
